@@ -3,6 +3,8 @@ package seng201.team0.models;
 public class Fuel_tanks implements Car_parts{
     private final String name;
     private final String flavourtext;
+    private Car Linked_car = null;
+
 
     private final int buy_price;
     private final int sell_price;
@@ -29,4 +31,6 @@ public class Fuel_tanks implements Car_parts{
     public boolean Is_Bought(){return is_bought;}
     public int Get_Weight(){return weight;}
  public int Get_Fuel_Add(){return fuel_add;}
+    public void Change_Linked_car(Car car){Linked_car = car;}
+
 }

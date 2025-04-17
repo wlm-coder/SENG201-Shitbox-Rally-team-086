@@ -3,6 +3,8 @@ package seng201.team0.models;
 public class Engine implements Car_parts{
     private final String name;
     private final String flavourtext;
+    private Car Linked_car = null;
+
 
     private final int buy_price;
     private final int sell_price;
@@ -37,6 +39,7 @@ public class Engine implements Car_parts{
  public long Get_Accel_Mod(){return Accel_Mod;}
     public long Get_Fuel_con_Mod(){return Fuel_con_mod;}
     public int Get_Speed_Mod(){return Speed_mod;}
+    public void Change_Linked_car(Car car){Linked_car = car;}
 
 
 }

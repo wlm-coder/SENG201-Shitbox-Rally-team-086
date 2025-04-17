@@ -100,11 +100,11 @@ public long get_braking(){
     }
     public void change_part(int partID, Car_parts part){
         // ID keys:1-Engine, 2-Tyres, 3-Fuel tanks, 4-Suspension, 5-Brakes. use this to change out a part on a car. if remove is used put the "stock" part in the input
-        if (partID==1){Installed_engine= (Engine) part;}
-        else if (partID==2){Installed_tyres= (Tyres) part;}
-        else if (partID==3){Installed_fueltanks= (Fuel_tanks) part;}
-        else if (partID==4){Installed_Suspension= (Suspension) part;}
-        else if (partID==5){Installed_brakes= (brakes) part;}
+        if (partID==1){Installed_engine.Change_Linked_car(null);Installed_engine= (Engine) part; Installed_engine.Change_Linked_car(Username.CurrentCar);}
+        else if (partID==2){Installed_tyres.Change_Linked_car(null);Installed_tyres= (Tyres) part; Installed_tyres.Change_Linked_car(Username.CurrentCar);}
+        else if (partID==3){Installed_fueltanks.Change_Linked_car(null);Installed_fueltanks= (Fuel_tanks) part; Installed_fueltanks.Change_Linked_car(Username.CurrentCar);}
+        else if (partID==4){Installed_Suspension.Change_Linked_car(null);Installed_Suspension= (Suspension) part; Installed_Suspension.Change_Linked_car(Username.CurrentCar);}
+        else if (partID==5){Installed_brakes.Change_Linked_car(null);Installed_brakes= (brakes) part; Installed_brakes.Change_Linked_car(Username.CurrentCar);}
     }
 
 

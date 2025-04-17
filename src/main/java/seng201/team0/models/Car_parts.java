@@ -7,6 +7,7 @@ public interface Car_parts {
     int Get_Sell_Price();
     int Get_Weight();
     boolean Is_Bought();
+    void Change_Linked_car(Car car);
 
 
 

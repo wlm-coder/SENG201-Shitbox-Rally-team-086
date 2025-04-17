@@ -3,6 +3,8 @@ package seng201.team0.models;
 public class Tyres implements Car_parts{
     private final String name;
     private final String flavourtext;
+    private Car Linked_car = null;
+
 
     private final int buy_price;
     private final int sell_price;
@@ -29,6 +31,8 @@ public Tyres(String tyre_name, String flavourtext, int buy_price, int sell_price
     public int Get_Sell_Price(){return sell_price;}
     public boolean Is_Bought(){return is_bought;}
     public int Get_Weight(){return weight;}
+    public void Change_Linked_car(Car car){Linked_car = car;}
+
 
     public long Get_on_road_mod() {return on_road_mod;}
     public long Get_off_road_mod() {return off_road_mod;}

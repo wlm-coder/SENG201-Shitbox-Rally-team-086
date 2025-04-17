@@ -4,6 +4,7 @@ public class brakes implements Car_parts{
 
     private final String name;
     private final String flavourtext;
+    private Car Linked_car = null;
 
     private final int buy_price;
     private final int sell_price;
@@ -28,6 +29,6 @@ public class brakes implements Car_parts{
     public int Get_Sell_Price(){return sell_price;}
     public boolean Is_Bought(){return is_bought;}
     public int Get_Weight(){return weight;}
-
     public long get_decel_mod(){return decel_mod;}
+    public void Change_Linked_car(Car car){Linked_car = car;}
 }

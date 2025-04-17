@@ -6,12 +6,12 @@ public class Username {
     private int difficulty;
     private int no_of_races;
     private int current_race_number=0;
-    private Car CurrentCar = null;
+    public static Car CurrentCar = null;
     private int money;
     private int Current_map_id;
     private int Current_map_time;
 
-    public Username( String name, int difficulty, int no_of_races, int difficulty){
+    public Username( String name, int difficulty, int no_of_races){
         this.name = name;
         this.difficulty = difficulty;
         this.no_of_races = no_of_races;
