@@ -1,0 +1,14 @@
+package seng201.team0.models;
+
+public interface Car_parts {
+    public String Get_Name();
+    String Get_Flavour_Text();
+    int Get_Buy_Price();
+    int Get_Sell_Price();
+    int Get_Weight();
+    boolean Is_Bought();
+
+
+
+}
+

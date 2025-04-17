@@ -1,0 +1,35 @@
+package seng201.team0.models;
+
+public class Username {
+
+    private String name;
+    private int difficulty;
+    private int no_of_races;
+    private int current_race_number=0;
+    private Car CurrentCar = null;
+    private int money;
+    private int Current_map_id;
+    private int Current_map_time;
+
+    public Username( String name, int difficulty, int no_of_races, int difficulty){
+        this.name = name;
+        this.difficulty = difficulty;
+        this.no_of_races = no_of_races;
+        difficulty_init(difficulty);
+    }
+// basic return functions
+    public String getName() {return name;}
+    public int getDifficulty() {return difficulty;}
+    public int getNo_of_races() {return no_of_races;}
+    public int getCurrent_race_number() {return current_race_number;}
+    public int getMoney() {return money;}
+    public int getCurrent_map_id() {return Current_map_id;}
+    public int getCurrent_map_time() {return Current_map_time;}
+    // more complex return function
+    private void difficulty_init(int difficulty){
+        if (difficulty == 1){money = 1000;}
+        else if (difficulty == 2){money =500;}
+        else{money =250;}
+    }
+
+}

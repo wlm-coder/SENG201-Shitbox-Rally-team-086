@@ -1,0 +1,37 @@
+package seng201.team0.models;
+
+public class Tyres implements Car_parts{
+    private final String name;
+    private final String flavourtext;
+
+    private final int buy_price;
+    private final int sell_price;
+    private boolean is_bought;
+    private final int weight;
+
+    private final long on_road_mod;
+    private final long off_road_mod;
+
+public Tyres(String tyre_name, String flavourtext, int buy_price, int sell_price, int weight, long on_road_mod, long off_road_mod) {
+    name = tyre_name;
+    this.flavourtext = flavourtext;
+    this.buy_price = buy_price;
+    this.sell_price = sell_price;
+    this.is_bought = false;
+    this.weight = weight;
+    this.on_road_mod = on_road_mod;
+    this.off_road_mod = off_road_mod;
+}
+
+    public String Get_Name(){return name;}
+    public String Get_Flavour_Text(){return flavourtext;}
+    public int Get_Buy_Price(){return buy_price;}
+    public int Get_Sell_Price(){return sell_price;}
+    public boolean Is_Bought(){return is_bought;}
+    public int Get_Weight(){return weight;}
+
+    public long Get_on_road_mod() {return on_road_mod;}
+    public long Get_off_road_mod() {return off_road_mod;}
+
+
+}
