@@ -99,14 +99,17 @@ public float get_braking(){
         if (!isit_Bought()){Is_Bought=true;}
         else{Is_Bought=false;}
     }
-    public void change_part(int partID, Car_parts part){
-        // ID keys:1-Engine, 2-Tyres, 3-Fuel tanks, 4-Suspension, 5-Brakes. use this to change out a part on a car. if remove is used put the "stock" part in the input
-        if (partID==1){Installed_engine.Change_Linked_car(null);Installed_engine= (Engine) part; Installed_engine.Change_Linked_car(Username.CurrentCar);}
-        else if (partID==2){Installed_tyres.Change_Linked_car(null);Installed_tyres= (Tyres) part; Installed_tyres.Change_Linked_car(Username.CurrentCar);}
-        else if (partID==3){Installed_fueltanks.Change_Linked_car(null);Installed_fueltanks= (Fuel_tanks) part; Installed_fueltanks.Change_Linked_car(Username.CurrentCar);}
-        else if (partID==4){Installed_Suspension.Change_Linked_car(null);Installed_Suspension= (Suspension) part; Installed_Suspension.Change_Linked_car(Username.CurrentCar);}
-        else if (partID==5){Installed_brakes.Change_Linked_car(null);Installed_brakes= (brakes) part; Installed_brakes.Change_Linked_car(Username.CurrentCar);}
-    }
+    public void change_part(Engine part){
+        Installed_engine.Change_Linked_car(null);Installed_engine= (Engine) part; Installed_engine.Change_Linked_car(Username.CurrentCar);}
+
+    public void change_part(Suspension part){
+        Installed_Suspension.Change_Linked_car(null);Installed_Suspension=  part; Installed_Suspension.Change_Linked_car(Username.CurrentCar);}
+    public void change_part(Tyres part){
+        Installed_tyres.Change_Linked_car(null);Installed_tyres=  part; Installed_tyres.Change_Linked_car(Username.CurrentCar);}
+    public void change_part(Fuel_tanks part){
+        Installed_fueltanks.Change_Linked_car(null);Installed_fueltanks=  part; Installed_fueltanks.Change_Linked_car(Username.CurrentCar);}
+    public void change_part(brakes part){
+        Installed_brakes.Change_Linked_car(null);Installed_brakes=  part; Installed_brakes.Change_Linked_car(Username.CurrentCar);}
 
 
 }
