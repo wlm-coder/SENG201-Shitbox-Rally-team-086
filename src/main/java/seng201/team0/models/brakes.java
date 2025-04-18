@@ -5,7 +5,7 @@ public class brakes implements Car_parts{
     private final String name;
     private final String flavourtext;
     private Car Linked_car = null;
-
+private String image;
     private final int buy_price;
     private final int sell_price;
     private boolean is_bought;
@@ -13,7 +13,7 @@ public class brakes implements Car_parts{
 
     private final long decel_mod;
 
-    public brakes(String tyre_name, String flavourtext, int buy_price, int sell_price, int weight, long decel_mod) {
+    public brakes(String tyre_name, String flavourtext, int buy_price, int sell_price, int weight, long decel_mod, String image) {
         name = tyre_name;
         this.flavourtext = flavourtext;
         this.buy_price = buy_price;
@@ -21,6 +21,7 @@ public class brakes implements Car_parts{
         this.is_bought = false;
         this.weight = weight;
         this.decel_mod = decel_mod;
+        this.image = image;
     }
 
     public String Get_Name(){return name;}
@@ -31,4 +32,5 @@ public class brakes implements Car_parts{
     public int Get_Weight(){return weight;}
     public long get_decel_mod(){return decel_mod;}
     public void Change_Linked_car(Car car){Linked_car = car;}
+    public String Get_image(){return image;}
 }

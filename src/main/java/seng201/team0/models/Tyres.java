@@ -4,7 +4,7 @@ public class Tyres implements Car_parts{
     private final String name;
     private final String flavourtext;
     private Car Linked_car = null;
-
+    private String image;
 
     private final int buy_price;
     private final int sell_price;
@@ -14,7 +14,7 @@ public class Tyres implements Car_parts{
     private final long on_road_mod;
     private final long off_road_mod;
 
-public Tyres(String tyre_name, String flavourtext, int buy_price, int sell_price, int weight, long on_road_mod, long off_road_mod) {
+public Tyres(String tyre_name, String flavourtext, int buy_price, int sell_price, int weight, long on_road_mod, long off_road_mod, String image) {
     name = tyre_name;
     this.flavourtext = flavourtext;
     this.buy_price = buy_price;
@@ -23,6 +23,7 @@ public Tyres(String tyre_name, String flavourtext, int buy_price, int sell_price
     this.weight = weight;
     this.on_road_mod = on_road_mod;
     this.off_road_mod = off_road_mod;
+    this.image = image;
 }
 
     public String Get_Name(){return name;}
@@ -36,6 +37,6 @@ public Tyres(String tyre_name, String flavourtext, int buy_price, int sell_price
 
     public long Get_on_road_mod() {return on_road_mod;}
     public long Get_off_road_mod() {return off_road_mod;}
-
+public String Get_image(){return image;}
 
 }

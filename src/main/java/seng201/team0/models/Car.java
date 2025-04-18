@@ -36,13 +36,13 @@ public class Car {
         this.Base_weight = Base_weight;
         this.Buy_price = Buy_price;
         this.Sell_Price = Sell_Price;
-        //creating "stock" parts for the car
-        String base_flavour_text= "Stock part of "+ Carname;
-        Installed_engine = new Engine(("stock "+Carname+" Engine"), base_flavour_text, 0,0,50,1,1,1);
-        Installed_Suspension= new Suspension(("stock "+Carname+" Suspension"), base_flavour_text, 0,0,0,1);
-        Installed_tyres= new Tyres(("stock "+Carname+" Tyres"), base_flavour_text,0,0,0,1,1);
-        Installed_fueltanks= new Fuel_tanks(("stock "+Carname+" Tyres"), base_flavour_text,0,0,0,0);
-        Installed_brakes = new brakes(("stock "+Carname+" Brakes"), base_flavour_text,0,0,0,1);
+        //linking "stock" parts for the car
+
+        Installed_engine = Stock_Engine;
+        Installed_Suspension= Stock_Suspension;
+        Installed_tyres= Stock_Tyres;
+        Installed_fueltanks= Stock_Fuel_Tanks;
+        Installed_brakes = Stock_brakes;
         Is_Bought=false;
     }
 
