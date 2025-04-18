@@ -11,10 +11,10 @@ public class Tyres implements Car_parts{
     private boolean is_bought;
     private final int weight;
 
-    private final long on_road_mod;
-    private final long off_road_mod;
+    private final float on_road_mod;
+    private final float off_road_mod;
 
-public Tyres(String tyre_name, String flavourtext, int buy_price, int sell_price, int weight, long on_road_mod, long off_road_mod, String image) {
+public Tyres(String tyre_name, String flavourtext, int buy_price, int sell_price, int weight, float on_road_mod, float off_road_mod, String image) {
     name = tyre_name;
     this.flavourtext = flavourtext;
     this.buy_price = buy_price;
@@ -35,8 +35,8 @@ public Tyres(String tyre_name, String flavourtext, int buy_price, int sell_price
     public void Change_Linked_car(Car car){Linked_car = car;}
 
 
-    public long Get_on_road_mod() {return on_road_mod;}
-    public long Get_off_road_mod() {return off_road_mod;}
+    public float Get_on_road_mod() {return on_road_mod;}
+    public float Get_off_road_mod() {return off_road_mod;}
 public String Get_image(){return image;}
 
 }

@@ -11,9 +11,9 @@ public class Suspension implements Car_parts{
     private boolean is_bought;
     private final int weight;
 
-    private final long Handling_mod;
+    private final float Handling_mod;
 
-    public Suspension(String tyre_name, String flavourtext, int buy_price, int sell_price, int weight, long handling_mod, String image) {
+    public Suspension(String tyre_name, String flavourtext, int buy_price, int sell_price, int weight, float handling_mod, String image) {
         name = tyre_name;
         this.flavourtext = flavourtext;
         this.buy_price = buy_price;
@@ -31,7 +31,7 @@ public class Suspension implements Car_parts{
     public boolean Is_Bought(){return is_bought;}
     public int Get_Weight(){return weight;}
     public void Change_Linked_car(Car car){Linked_car = car;}
-    public String Get_image(){return image();}
+    public String Get_image(){return image;}
 
-    public long Get_Handling_Mod(){return Handling_mod;}
+    public float Get_Handling_Mod(){return Handling_mod;}
 }

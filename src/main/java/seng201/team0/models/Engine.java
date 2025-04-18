@@ -11,11 +11,11 @@ public class Engine implements Car_parts{
     private boolean is_bought;
     private final int weight;
 
-    private final long Accel_Mod;
-    private final long Fuel_con_mod;
+    private final float Accel_Mod;
+    private final float Fuel_con_mod;
     private final int Speed_mod;
 
-    public Engine( String name, String flavourtext, int buy_price, int sell_price, int weight, long Accel_Mod, long Fuel_con_mod, int Speed_mod, String Image) {
+    public Engine( String name, String flavourtext, int buy_price, int sell_price, int weight, float Accel_Mod, float Fuel_con_mod, int Speed_mod, String Image) {
         this.name = name;
         this.flavourtext = flavourtext;
         this.buy_price = buy_price;
@@ -37,8 +37,8 @@ public class Engine implements Car_parts{
     public int Get_Weight(){return weight;}
 public String Get_image(){return Image;}
 
- public long Get_Accel_Mod(){return Accel_Mod;}
-    public long Get_Fuel_con_Mod(){return Fuel_con_mod;}
+ public float Get_Accel_Mod(){return Accel_Mod;}
+    public float Get_Fuel_con_Mod(){return Fuel_con_mod;}
     public int Get_Speed_Mod(){return Speed_mod;}
     public void Change_Linked_car(Car car){Linked_car = car;}
 

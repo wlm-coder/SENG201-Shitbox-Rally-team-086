@@ -2,13 +2,14 @@ package seng201.team0.models;
 public class Car {
     // internal(non linked) numbers
     private final String Carname;
-    private final long BaseSpeed;
-    private final long BaseHandling;
-    private final long base_Off_road;
-    private final long base_On_road;
+    private final float BaseSpeed;
+    private final float BaseHandling;
+    private final float base_Off_road;
+    private final float base_On_road;
     private final int Base_Fuel_tank_size;
-    private final long Base_reliability;
+    private final float Base_reliability;
     private final int Base_weight;
+    private float Current_fuel;
     //linked parts
     private Engine Installed_engine;
     private Tyres Installed_tyres;
@@ -22,8 +23,8 @@ public class Car {
     private final String Flavour_text;
 
     //init
-    public Car(String Carname, String Flavour_text, long BaseSpeed, long BaseHandling, long base_Off_road, long base_On_road,
-               int Base_Fuel_tank_size,long Base_reliability,int Base_weight, int Buy_price, int Sell_Price) {
+    public Car(String Carname, String Flavour_text, float BaseSpeed, float BaseHandling, float base_Off_road, float base_On_road,
+               int Base_Fuel_tank_size,float Base_reliability,int Base_weight, int Buy_price, int Sell_Price) {
         //basic parts
         this.Carname = Carname;
         this.Flavour_text = Flavour_text;
@@ -48,12 +49,12 @@ public class Car {
 
     // basic returns
     public String getCarname() {return Carname;}
-    public long getBaseSpeed() {return BaseSpeed;}
-    public long getBaseHandling() {return BaseHandling;}
-    public long getBase_Off_road() {return base_Off_road;}
-    public long getBase_On_road() {return base_On_road;}
+    public float getBaseSpeed() {return BaseSpeed;}
+    public float getBaseHandling() {return BaseHandling;}
+    public float getBase_Off_road() {return base_Off_road;}
+    public float getBase_On_road() {return base_On_road;}
     public int getBase_Fuel_tank_size() {return Base_Fuel_tank_size;}
-    public long getBase_reliability() {return Base_reliability;}
+    public float getBase_reliability() {return Base_reliability;}
     public int getBase_weight() {return Base_weight;}
     //garage returns
     public boolean isit_Bought() {return Is_Bought;}
@@ -67,29 +68,29 @@ public class Car {
     public String getInstalled_suspension(){return Installed_Suspension.Get_Name();}
     public String getInstalled_brakes(){return Installed_brakes.Get_Name();}
 //car final stat returns
-    public long get_final_max_speed(){
+    public float get_final_max_speed(){
         return (BaseSpeed*Installed_engine.Get_Speed_Mod());
     }
-    public long get_final_max_accel(){
+    public float get_final_max_accel(){
         return (Installed_engine.Get_Accel_Mod());
     }
     public int get_final_max_weight(){
         int max_weight = Base_weight+Installed_engine.Get_Weight()+Installed_brakes.Get_Weight()+Installed_fueltanks.Get_Weight()+Installed_tyres.Get_Weight()+Installed_Suspension.Get_Weight();
         return max_weight;}
 
-    public long get_final_off_road(){
+    public float get_final_off_road(){
         return getBase_Off_road()*Installed_tyres.Get_off_road_mod();
     }
-    public long get_final_on_road(){
+    public float get_final_on_road(){
         return getBase_On_road()*Installed_tyres.Get_on_road_mod();
     }
 public int get_final_fuel_tank_size(){
         return Base_Fuel_tank_size +Installed_fueltanks.Get_Fuel_Add();
 }
-public long get_final_handling(){
+public float get_final_handling(){
         return getBaseHandling()*Installed_Suspension.Get_Handling_Mod();
 }
-public long get_braking(){
+public float get_braking(){
         return Installed_brakes.get_decel_mod();
 }
 // changable things
