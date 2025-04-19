@@ -1,4 +1,8 @@
 package seng201.team0.models;
+
+import seng201.team0.gui.MainWindow;
+import seng201.team0.services.Username;
+
 public class Car {
     // internal(non linked) numbers
     private final String Carname;
@@ -39,11 +43,11 @@ public class Car {
         this.Sell_Price = Sell_Price;
         //linking "stock" parts for the car
 
-        Installed_engine = Stock_Engine;
-        Installed_Suspension= Stock_Suspension;
-        Installed_tyres= Stock_Tyres;
-        Installed_fueltanks= Stock_Fuel_Tanks;
-        Installed_brakes = Stock_brakes;
+        Installed_engine = MainWindow.Stock_Engine;
+        Installed_Suspension= MainWindow.Stock_Suspension;
+        Installed_tyres= MainWindow.Stock_Tyres;
+        Installed_fueltanks= MainWindow.Stock_Fuel_Tanks;
+        Installed_brakes = MainWindow.Stock_brakes;
         Is_Bought=false;
     }
 
@@ -94,6 +98,12 @@ public float get_braking(){
         return Installed_brakes.get_decel_mod();
 }
 // changable things
+    public void change_fuel_amounnt(float amount){
+        Current_fuel+=amount;
+        if (Current_fuel<=0){
+            throw new GameOver("fuel is below zero, end race");
+        }
+    }
     public void change_bought_state(){
         //changes if its bought or not
         if (!isit_Bought()){Is_Bought=true;}

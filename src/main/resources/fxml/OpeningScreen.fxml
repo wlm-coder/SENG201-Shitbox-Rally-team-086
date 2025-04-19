@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.OpeningScreen">
+    <columnConstraints>
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints maxHeight="202.99999237060547" minHeight="10.0" prefHeight="107.714293888637" vgrow="SOMETIMES" />
+        <RowConstraints maxHeight="202.99999237060547" minHeight="10.0" prefHeight="33.99999182564872" vgrow="SOMETIMES" />
+        <RowConstraints maxHeight="202.99999237060547" minHeight="10.0" prefHeight="49.42857142857143" vgrow="SOMETIMES" />
+        <RowConstraints maxHeight="180.71427263532365" minHeight="10.0" prefHeight="46.0" vgrow="SOMETIMES" />
+        <RowConstraints maxHeight="145.28570665631975" minHeight="10.0" prefHeight="65.71429879324779" vgrow="SOMETIMES" />
+        <RowConstraints maxHeight="136.14287458147322" minHeight="10.0" prefHeight="50.85712977818082" vgrow="SOMETIMES" />
+        <RowConstraints maxHeight="136.14287458147322" minHeight="10.0" prefHeight="110.42858014787947" vgrow="SOMETIMES" />
+    </rowConstraints>
+    <children>
+        <TextField fx:id="Username_input" alignment="CENTER" promptText="Enter Your Name" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        <Slider blockIncrement="1.0" majorTickUnit="1.0" max="15.0" min="5.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="10.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+        <MenuButton fx:id="Difficulty_chooser" alignment="CENTER" mnemonicParsing="false" prefHeight="41.0" prefWidth="79.0" text="Difficulty" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5">
+            <items>
+                <MenuItem mnemonicParsing="false" onMenuValidation="#Select_easy" text="Easy" />
+                <MenuItem mnemonicParsing="false" onMenuValidation="#Select_med" text="Medium" />
+                <MenuItem mnemonicParsing="false" onMenuValidation="#Select_hard" text="Hard" />
+            </items>
+        </MenuButton>
+        <Button fx:id="Start_button" mnemonicParsing="false" onMousePressed="#User_init" text="GO!" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.valignment="CENTER" />
+        <Label alignment="CENTER" contentDisplay="CENTER" text="Number of Races" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+        <Label text="Name" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+        <Label alignment="CENTER" text="GAME NAME" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
+    </children>
+</GridPane>

@@ -12,6 +12,10 @@ import seng201.team0.services.CounterService;
  */
 public class MainController {
 
+
+
+
+
     @FXML
     private Label defaultLabel;
 
@@ -41,4 +45,7 @@ public class MainController {
         int count = counterService.getCurrentCount();
         defaultLabel.setText(Integer.toString(count));
     }
-}
+    // this links to the main screen button
+
+    }
+
