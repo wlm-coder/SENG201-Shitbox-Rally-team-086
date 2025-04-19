@@ -2,15 +2,22 @@ package seng201.team0.gui;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
-import javafx.scene.control.MenuButton;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
-import javafx.scene.input.MouseEvent;
 
-public class OpeningScreen {
-    private int difficutly=0;
-    @FXML
-    private MenuButton Difficulty_chooser;
+import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
+import seng201.team0.services.CounterService;
+
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class OpeningScreen implements Initializable {
+    private int difficutly_int=0;
+    private String[] difficulty = {"Easy","Medium","Hard"};
+
 
     @FXML
     private Button Start_button;
@@ -18,39 +25,40 @@ public class OpeningScreen {
     @FXML
     private TextField Username_input;
 
-    @FXML
-    void Select_easy(ActionEvent event) {
-        Difficulty_chooser.setText("Easy");
-        difficutly = 1;
-    }
+
+
 
     @FXML
-    void Select_hard(ActionEvent event) {
-        Difficulty_chooser.setText("Hard");
-        difficutly = 3;
+    private ChoiceBox<String> ChoiceBox;
+
+    public void init(Stage stage) {
 
     }
 
-    @FXML
-    public void Select_med(ActionEvent event) {
-        Difficulty_chooser.setText("Medium");
-        difficutly = 2;
-
-    }
 
     @FXML
     void User_init(MouseEvent event) {
         if ((Username_input.getText().length()<5) || (Username_input.getText().length()>15)) {
             Start_button.setText("Please enter a Username Between 5 and 15 characters");
         }
-        else if (Difficulty_chooser.getText().equals("Difficulty")) {
+        else if (ChoiceBox.getValue().equals("Difficulty")) {
             Start_button.setText("Please enter a Difficulty");
         }
         else {
 
 
-            MainWindow.Init_Go(Username_input.getText(),difficutly);
+            MainWindow.Init_Go(Username_input.getText(),difficutly_int);
+            Start_button.setText("Works!!!");
         }
     }
-
+    private void Dif_button(ActionEvent event) {
+        if (ChoiceBox.getValue().equals("Easy")) {difficutly_int=1;}
+        else if (ChoiceBox.getValue().equals("Medium")) {difficutly_int=2;}
+        else if (ChoiceBox.getValue().equals("Hard")) {difficutly_int=3;}
+    }
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        ChoiceBox.getItems().addAll(difficulty);
+        ChoiceBox.setOnAction(this::Dif_button);
+    }
 }
