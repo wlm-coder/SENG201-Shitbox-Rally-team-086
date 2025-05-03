@@ -1,40 +1,80 @@
 package seng201.team0.race;
 
 public abstract class PhysicsObject {
-    private float pos_x;
-    private float pos_y;
-    private float vel_x;
-    private float vel_y;
-    private float acc_x;
-    private float acc_y;
+    private final double radius;
+    private final double mass;
+    private Vector2 position;
+    private Vector2 velocity;
+    private double frontAngle;
 
-    private float mass;
-
-    protected abstract void step();
-
-    protected void physicsStep(){
-        // Upgrade velocity from acceleration
-        vel_x += acc_x;
-        vel_y += acc_y;
-        acc_x = 0;
-        acc_y = 0;
-
-        // Update position from velocity
-        pos_x += vel_x;
-        pos_y += vel_y;
+    public PhysicsObject(double radius, double mass,double x,double y) {
+        this.radius = radius;
+        this.mass = mass;
+        this.position = new Vector2(x,y);
+        this.velocity = new Vector2(0,0);
+        this.frontAngle = 0;
+    }
+    public PhysicsObject(double radius, double mass,double x,double y, double angle) {
+        this.radius = radius;
+        this.mass = mass;
+        this.position = new Vector2(x,y);
+        this.velocity = new Vector2(0,0);
+        this.frontAngle = angle;
     }
 
-    public PhysicsObject applyForce(float x_force, float y_force){
-        acc_x += x_force/this.mass;
-        acc_y += y_force/this.mass;
+    public double getRadius(){
+        return radius;
+    }
+    public double getX(){
+        return position.getX();
+    }
+    public double getY(){
+        return position.getY();
+    }
+
+    public void applyForce(double fx, double fy){
+        double ax = fx/mass;
+        double ay = fy/mass;
+        velocity.move(ax,ay);
+    }
+
+    public PhysicsObject stepVelocity(double deltaTime){
+        position.move(
+                velocity.getX()*deltaTime,
+                velocity.getY()*deltaTime
+        );
         return this;
     }
 
-    public double distanceToObject(float other_x, float other_y) {
-        return Math.sqrt(Math.pow(pos_x-other_x,2f)+Math.pow(pos_y-other_y,2f));
+    public PhysicsObject applyFriction(double coefficient, double deltaTime){
+        this.velocity.sub(
+                this.velocity.getX()*coefficient*deltaTime,
+                this.velocity.getY()*coefficient*deltaTime
+        );
+        return this;
     }
-    public double distanceToObject(PhysicsObject otherObject) {
-        return distanceToObject(otherObject.pos_x,otherObject.pos_y);
+    public static double getEdgeDistanceBetweenBodies(PhysicsObject body1, PhysicsObject body2){
+        return getCOMDistanceBetweenBodies(body1,body2) - body1.getRadius() - body2.getRadius();
+    }
+    public static double getCOMDistanceBetweenBodies(PhysicsObject body1, PhysicsObject body2){
+        return Vector2.distance(body1.position,body2.position);
+    }
+    public Boolean doesCircleIntersectLine(Vector2 center, double cRadius) {
+        throw new RuntimeException("Not implemented!");
+    }
+    public double distanceToLine(Line2 l) {
+        return l.distanceTo(this.position);
     }
 
+    public double getFrontAngle() {
+        return frontAngle;
+    }
+
+    public void setFrontAngle(double frontAngle) {
+        this.frontAngle = frontAngle%Math.TAU;
+    }
+
+    public void addFrontAngle(double offset) {
+        this.frontAngle = (frontAngle+offset)%Math.TAU;
+    }
 }
