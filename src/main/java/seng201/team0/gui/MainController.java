@@ -46,6 +46,5 @@ public class MainController {
         defaultLabel.setText(Integer.toString(count));
     }
     // this links to the main screen button
-
     }
 
