@@ -1,6 +1,6 @@
 package seng201.team0.models;
 
-import seng201.team0.gui.MainWindow;
+import seng201.team0.gui.DataServiceController;
 import seng201.team0.services.Username;
 
 public class Car {
@@ -43,11 +43,11 @@ public class Car {
         this.Sell_Price = Sell_Price;
         //linking "stock" parts for the car
 
-        Installed_engine = MainWindow.Stock_Engine;
-        Installed_Suspension= MainWindow.Stock_Suspension;
-        Installed_tyres= MainWindow.Stock_Tyres;
-        Installed_fueltanks= MainWindow.Stock_Fuel_Tanks;
-        Installed_brakes = MainWindow.Stock_brakes;
+        Installed_engine = DataServiceController.Stock_Engine;
+        Installed_Suspension= DataServiceController.Stock_Suspension;
+        Installed_tyres= DataServiceController.Stock_Tyres;
+        Installed_fueltanks= DataServiceController.Stock_Fuel_Tanks;
+        Installed_brakes = DataServiceController.Stock_brakes;
         Is_Bought=false;
     }
 

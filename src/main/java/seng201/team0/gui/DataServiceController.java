@@ -1,0 +1,134 @@
+package seng201.team0.gui;
+
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import seng201.team0.models.*;
+
+import java.io.IOException;
+
+/**
+ * Class starts the javaFX application window
+ * @author seng201 teaching team
+ */
+
+
+
+
+
+
+public class DataServiceController extends Application {
+
+    /**
+     * Opens the gui with the fxml content specified in resources/fxml/main.fxml
+     * @param primaryStage The current fxml stage, handled by javaFX Application class
+     * @throws IOException if there is an issue loading fxml file
+     */
+
+// initialising all the STOCK parts
+    public static Engine Stock_Engine = new Engine("Stock engine", "stock engine", 0, 0, 0, 1, 1, 1, "location");
+    public static Suspension Stock_Suspension = new Suspension("Stock Suspension", "stock Suspension", 0, 0, 0, 1, "location");
+    public static Tyres Stock_Tyres = new Tyres("Stock Tyres", "stock Tyres", 0, 0, 0, 1, 1, "location");
+    public static Fuel_tanks Stock_Fuel_Tanks = new Fuel_tanks("Stock Fuel tanks", "stock Fuel tanks", 0, 0, 0, 0, "location");
+    public static brakes Stock_brakes = new brakes("Stock brakes", "stock brakes", 0, 0, 0, 1, "location");
+    // initialising all the CARS
+    public static Car Quatro = new Car("Antons Quatro","Once a Group B legend, Now your friends main car. works most of the time, and still can rally the windy gravel farm roads you always dreamed about",
+            100,100,100,100,50,100,100,100,100);
+    public static Car Mirage = new Car("Mums Mirage","Somehow this old thing Still works. Rolled at least once, and has more holes than rust. Not advised to be taken off paved roads for safety reasons",
+            100,100,100,100,100,25,100,100,100);
+    public static Car Porche = new Car("Dads 924","Found in an old shed and running a Van engine, this thing is not the fastest car on the road, however it is a sports car, and still is a menace behind the right driver."
+            ,100,100,100,100,100,75,100,100,100);
+    public static Car Supra = new Car("Marks Supra", "Famous through both a Movie series and an Anime, this thing packs one serious punch. Best driven to girlypop "
+            ,100,100,100,100,100,50,100,100,100);
+    public static Car Legacy = new Car("Tonies Legacy","A legendary mid 90s rally car that won several world championships. this one has been kitted out to blow car alarms while winning any rally thrown at it.",
+            100,100,100,100,100,90,100,100,100);
+    // initialising all the ENGINES
+    public static Engine V6 = new Engine("Inline V6", "the most basic engine you could think of, thrown into pretty much every car you could think of.",
+            100,100,100,1,1,1,"location");
+    public static Engine V8 = new Engine("Inline V8", "now this packs some serious power, mainly seen in Muscle cars and JDM but at a higher fuel consumption than a V6"
+            , 100, 100, 100, 1,1,1,"location");
+    public static Engine V10 = new Engine("Inline V10","Aproaching Supercar levels of power, might be hard to control in the wrong car.",
+            100,100,100,1,1,1,"location");
+    public static Engine Two_Rotor = new Engine("Two Rotor", "The spinning doritos sacrifices all resemblance of fuel efficiency for maximum power output.\n"
+            ,100,100,100,1,1,1,"location");
+    public static Engine Three_Rotor= new Engine("Three Engine","More rotors, more power, more fuel burnt\n"
+            ,100,100,100,1,1,1,"location");
+    public static Engine Four_Rotor = new Engine("Four Rotor","This engine Won the 1991 Le Man with its eye watering power, so just be a bit careful with it\n"
+            ,100,100,100,1,1,1,"location");
+    public static Engine Hybrid =  new Engine("Straight 4 Hybrid","if you want fuel efficiency, go with a hybrid\n",
+            100,100,100,1,1,1,"location");
+    public static Engine EE_Hybrid = new Engine("Straight 4 EE","an even more efficient variant of the Straight 4\n",
+            100,100,100,1,1,1,"location");
+    public static Engine Max_Hybrid = new Engine("Straight 6 Hybrid:\n", "The most efficient Hybrid engine on the market right now\n"
+            ,100,100,100,1,1,1,"location");
+    // initialising all the TYRES
+    public static Tyres gen_tyres = new Tyres("General Purpose Tyres","Nice, well made tyres for wherever you want to drive\n"
+            , 100,100,100,1,1,"location");
+    public static Tyres off_tyres = new Tyres("Off-Road Tyres", "If your not too sure if theres even going to be a road where your going, take these\n",
+            100,100,100,1,1,"location");
+    public static Tyres on_tyres = new Tyres("Street tyres","When you need grip, speed and not a lot of potholes\n",
+            100,100,100,1,1,"location");
+    // initialising all the FUEL TANKS
+    public static Fuel_tanks tank = new Fuel_tanks("Fuel Tanks","An extra tank or two in the back cant hurt!\n",
+            100,100,100,100,"location");
+    public static Fuel_tanks big_tank = new Fuel_tanks("Extra fuel tanks","maybe a custom one is in order\n",
+            100,100,100,100,"location");
+    public static Fuel_tanks massive_tank = new Fuel_tanks("Extra Extra Fuel Tanks","now this might be a bit much\n",
+            100,100,100,100,"location");
+    // initialising all the SUSPENSION
+    public static Suspension sus_street = new Suspension("Street Suspension", "A basic upgrade meant for a 17 year old\n",
+            100,100,100,100,"location");
+    public static Suspension track_sus = new Suspension("Track Suspension", "Suspension meant for the slightly more sophisticated Mechanic\n",
+            100,100,100,100,"location");
+    public static Suspension rally_sus = new Suspension("Rally Suspension","For when you really have money to burn\n"
+            ,100,100,100,100,"location");
+    //initialising all the BRAKES
+    public static brakes drum_brakes =  new brakes("Drum Brakes", "good old school brakes are better than bad modern ones",
+            100,100,100,100,"location");
+    public static brakes disc_brakes = new brakes("Disc Brakes", "more modern, efficient brakes that allow for faster decceleration\n",
+            100,100,100,100,"location");
+    public static brakes elec_brakes = new brakes("electric disk brakes", "highly complicated, perfectly engineered brakes\n",
+            100,100,100,100,"location");
+
+
+
+
+
+
+
+    @Override
+    public void start(Stage primaryStage) throws IOException {
+
+        FXMLLoader baseLoader = new FXMLLoader(getClass().getResource("/fxml/OpeningScreen.fxml"));
+        Parent root = baseLoader.load();
+
+        OpeningScreen baseController = baseLoader.getController();
+        baseController.init(primaryStage);
+
+        primaryStage.setTitle("SENG201 Example App");
+        Scene scene = new Scene(root, 600, 400);
+        primaryStage.setScene(scene);
+        primaryStage.show();
+
+
+    }
+public static void Init_Go(String Username, int Difficutly) {
+        
+
+
+
+}
+    /**
+     * Launches the FXML application, this must be called from another class (in this cass App.java) otherwise JavaFX
+     * errors out and does not run
+     * @param args command line arguments
+     */
+    public static void launchWrapper(String [] args) {
+        launch(args);
+    }
+
+
+
+}

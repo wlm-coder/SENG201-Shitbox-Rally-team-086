@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.GarageController">
+  <columnConstraints>
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="195.42852783203125" minWidth="10.0" prefWidth="153.85711669921875" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="408.57147652762274" minWidth="10.0" prefWidth="358.28574044363836" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="102.42858886718744" minWidth="10.0" prefWidth="83.57138061523438" />
+  </columnConstraints>
+  <rowConstraints>
+    <RowConstraints maxHeight="75.14286150251115" minHeight="10.0" prefHeight="47.71426882062639" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="281.1428740365165" minHeight="10.0" prefHeight="281.1428740365165" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="128.71430315290178" minHeight="10.0" prefHeight="20.142830984933028" vgrow="SOMETIMES" />
+  </rowConstraints>
+   <children>
+      <Label fx:id="MONEYYYYYY" text="MONEY" />
+      <ImageView fitHeight="495.0" fitWidth="662.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+      <ButtonBar prefHeight="90.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+        <buttons>
+            <Button fx:id="BuySell" mnemonicParsing="false" onAction="#BuySell" prefHeight="25.0" prefWidth="191.0" text="sell/buy" />
+          <Button fx:id="RaceButton" mnemonicParsing="false" onAction="#EquipRace" text="equip/select/race" />
+        </buttons>
+      </ButtonBar>
+      <Label alignment="CENTER" text="current car: " GridPane.columnIndex="1" GridPane.halignment="CENTER" />
+      <SplitPane dividerPositions="0.5" orientation="VERTICAL" prefHeight="200.0" prefWidth="160.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+        <items>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+               <children>
+                  <Label layoutX="45.0" layoutY="60.0" text="stats" />
+               </children>
+            </AnchorPane>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+               <children>
+                  <Label layoutX="43.0" layoutY="60.0" text="flavour text" />
+               </children>
+            </AnchorPane>
+        </items>
+      </SplitPane>
+      <SplitPane orientation="VERTICAL" prefHeight="200.0" prefWidth="160.0" GridPane.columnIndex="1">
+        <items>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+               <children>
+                  <Label fx:id="Current_Car" layoutX="151.0" layoutY="27.0" text="Current car" />
+               </children>
+            </AnchorPane>
+        </items>
+      </SplitPane>
+      <SplitPane dividerPositions="0.4692164179104478" prefHeight="160.0" prefWidth="200.0" GridPane.rowIndex="1">
+        <items>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+               <children>
+                  <ListView fx:id="Parts_Picker" layoutX="-76.0" layoutY="-5.0" prefHeight="167.0" prefWidth="200.0" />
+               </children>
+            </AnchorPane>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+               <children>
+                  <ListView fx:id="Typre_Picker" layoutX="-79.0" layoutY="27.0" prefHeight="200.0" prefWidth="200.0" />
+               </children>
+            </AnchorPane>
+        </items>
+      </SplitPane>
+   </children>
+</GridPane>

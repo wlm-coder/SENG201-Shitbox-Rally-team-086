@@ -9,8 +9,8 @@ import javafx.scene.control.TextField;
 
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-import seng201.team0.services.CounterService;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -37,7 +37,7 @@ public class OpeningScreen implements Initializable {
 
 
     @FXML
-    void User_init(MouseEvent event) {
+    void User_init(MouseEvent event) throws IOException {
         if ((Username_input.getText().length()<5) || (Username_input.getText().length()>15)) {
             Start_button.setText("Please enter a Username Between 5 and 15 characters");
         }
@@ -47,7 +47,8 @@ public class OpeningScreen implements Initializable {
         else {
 
 
-            MainWindow.Init_Go(Username_input.getText(),difficutly_int);
+            DataServiceController.Init_Go(Username_input.getText(),difficutly_int);
+            SceneSwitcher.switchToGarage();
             Start_button.setText("Works!!!");
         }
     }
