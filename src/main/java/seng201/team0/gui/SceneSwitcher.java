@@ -7,13 +7,17 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.event.Event;
 public class SceneSwitcher {
+    //HOW THIS WORKS: copy and paste the code, swap the name and the FXML directory to what you want, and put "(Stage)((Node)event.getSource()).getScene().getWindow()" as the import on the other side(VERY IMPORTANT)
+    // if you dont it will just create a new window instead of replacing it
     private static Stage stage;
     private static Scene scene;
     private static Parent root;
-    public static void switchToGarage() throws IOException {
+    public static void switchToGarage(Stage Import) throws IOException {
         root = FXMLLoader.load(SceneSwitcher.class.getResource("/fxml/Garage.fxml"));
-        stage = new Stage();
+        stage = Import;
+
         scene = new Scene(root);
         stage.setScene(scene);
         stage.show();

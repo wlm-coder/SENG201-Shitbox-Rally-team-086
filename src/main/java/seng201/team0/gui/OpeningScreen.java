@@ -3,6 +3,7 @@ package seng201.team0.gui;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
@@ -48,7 +49,7 @@ public class OpeningScreen implements Initializable {
 
 
             DataServiceController.Init_Go(Username_input.getText(),difficutly_int);
-            SceneSwitcher.switchToGarage();
+            SceneSwitcher.switchToGarage((Stage)((Node)event.getSource()).getScene().getWindow());
             Start_button.setText("Works!!!");
         }
     }

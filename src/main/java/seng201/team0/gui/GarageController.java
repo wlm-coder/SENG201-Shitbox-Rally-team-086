@@ -4,6 +4,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.beans.value.ChangeListener;
+import javafx.event.ActionEvent;
+import javafx.scene.control.Button;
 
 import javafx.beans.value.ObservableValue;
 import seng201.team0.models.*;
@@ -27,7 +29,7 @@ public class GarageController implements Initializable {
     private ListView<String> Parts_Picker;
 
     @FXML
-    private ListView<String> upgrades_Picker;
+    private ListView<String> Typre_Picker;
 
 
     // for all of the various part options
@@ -44,7 +46,7 @@ private List<Tyres> Tyres_list = List.of(DataServiceController.gen_tyres, DataSe
     @Override
 public void initialize(URL url, ResourceBundle resourceBundle) {
     Parts_Picker.getItems().addAll(parts_picker_list);
-    upgrades_Picker.getItems().addAll(Cars_List.stream().map(Car::getCarname).toList());
+    Typre_Picker.getItems().addAll(Cars_List.stream().map(Car::getCarname).toList());
         Parts_Picker.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
 
 
@@ -53,37 +55,46 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
             public void changed(ObservableValue<? extends String> arg0, String arg1, String arg2) {
                 if(Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Cars")){
                     Picker_List = Cars_List.stream().map(Car::getCarname).collect(Collectors.toList());
-                upgrades_Picker.getItems().clear();
-                upgrades_Picker.getItems().addAll(Picker_List);}
+                Typre_Picker.getItems().clear();
+                Typre_Picker.getItems().addAll(Picker_List);}
                 else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Engines")){
                     Picker_List = Engine_List.stream().map(Engine::Get_Name).collect(Collectors.toList());
-                    upgrades_Picker.getItems().clear();
-                    upgrades_Picker.getItems().addAll(Picker_List);}
+                    Typre_Picker.getItems().clear();
+                    Typre_Picker.getItems().addAll(Picker_List);}
                 else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Suspension")){
-                    upgrades_Picker.getItems().clear();
-                    upgrades_Picker.getItems().addAll(Picker_List);
+                    Typre_Picker.getItems().clear();
+                    Typre_Picker.getItems().addAll(Picker_List);
                 }
                 else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Fuel Tanks")){
                     Picker_List = Fuel_tanks_list.stream().map(Fuel_tanks::Get_Name).collect(Collectors.toList());
 
-                    upgrades_Picker.getItems().clear();
-                    upgrades_Picker.getItems().addAll(Picker_List);
+                    Typre_Picker.getItems().clear();
+                    Typre_Picker.getItems().addAll(Picker_List);
                 }
                 else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Tyres")){
                     Picker_List = Tyres_list.stream().map(Tyres::Get_Name).collect(Collectors.toList());
 
-                    upgrades_Picker.getItems().clear();
-                    upgrades_Picker.getItems().addAll(Picker_List);
+                    Typre_Picker.getItems().clear();
+                    Typre_Picker.getItems().addAll(Picker_List);
                 }
                 else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Brakes")){
                     Picker_List = Brakes_list.stream().map(brakes::Get_Name).collect(Collectors.toList());
-                    upgrades_Picker.getItems().clear();
-                    upgrades_Picker.getItems().addAll(Picker_List);
+                    Typre_Picker.getItems().clear();
+                    Typre_Picker.getItems().addAll(Picker_List);
                 }
                 }
             });
 
 
         }
+    @FXML
+    void BuySell(ActionEvent event) {
+
+    }
+
+    @FXML
+    void EquipRace(ActionEvent event) {
+
+    }
 
 }
