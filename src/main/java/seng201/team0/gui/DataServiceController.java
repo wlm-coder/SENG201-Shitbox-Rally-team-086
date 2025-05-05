@@ -10,8 +10,9 @@ import seng201.team0.models.*;
 import java.io.IOException;
 
 /**
- * Class starts the javaFX application window
- * @author seng201 teaching team
+ * This Controls all of the incoming and outcoming data instead of passing it from scene to scene.
+ * makes life a whole lot easier when dealing with the usenames and such
+ *
  */
 
 
