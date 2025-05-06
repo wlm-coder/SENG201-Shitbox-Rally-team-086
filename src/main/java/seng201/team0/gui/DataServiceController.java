@@ -36,15 +36,15 @@ public class DataServiceController extends Application {
     public static brakes Stock_brakes = new brakes("Stock brakes", "stock brakes", 0, 0, 0, 1, "location");
     // initialising all the CARS
     public static Car Quatro = new Car("Antons Quatro","Once a Group B legend, Now your friends main car. works most of the time, and still can rally the windy gravel farm roads you always dreamed about",
-            100,100,100,100,50,100,100,100,100);
+            100,100,100,100,50,100,100,100,100,"/Materials/quatro_garage.png");
     public static Car Mirage = new Car("Mums Mirage","Somehow this old thing Still works. Rolled at least once, and has more holes than rust. Not advised to be taken off paved roads for safety reasons",
-            100,100,100,100,100,25,100,100,100);
+            100,100,100,100,100,25,100,100,100,"/Materials/Mirage_image.png");
     public static Car Porche = new Car("Dads 924","Found in an old shed and running a Van engine, this thing is not the fastest car on the road, however it is a sports car, and still is a menace behind the right driver."
-            ,100,100,100,100,100,75,100,100,100);
+            ,100,100,100,100,100,75,100,100,100,"/Materials/924_image.png");
     public static Car Supra = new Car("Marks Supra", "Famous through both a Movie series and an Anime, this thing packs one serious punch. Best driven to girlypop "
-            ,100,100,100,100,100,50,100,100,100);
+            ,100,100,100,100,100,50,100,100,100,"/Materials/Supra_Image.png");
     public static Car Legacy = new Car("Tonies Legacy","A legendary mid 90s rally car that won several world championships. this one has been kitted out to blow car alarms while winning any rally thrown at it.",
-            100,100,100,100,100,90,100,100,100);
+            100,100,100,100,100,90,100,100,100,"/Materials/Subaru_Image.png");
     // initialising all the ENGINES
     public static Engine V6 = new Engine("Inline V6", "the most basic engine you could think of, thrown into pretty much every car you could think of.",
             100,100,100,1,1,1,"location");
@@ -108,7 +108,7 @@ public class DataServiceController extends Application {
         OpeningScreen baseController = baseLoader.getController();
         baseController.init(primaryStage);
 
-        primaryStage.setTitle("SENG201 Example App");
+        primaryStage.setTitle("Shitbox Rally");
         Scene scene = new Scene(root, 600, 400);
         primaryStage.setScene(scene);
         primaryStage.show();

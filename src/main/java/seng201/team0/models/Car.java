@@ -25,10 +25,11 @@ public class Car {
     private final int Buy_price;
     private final int Sell_Price;
     private final String Flavour_text;
+    private final String Image_path;
 
     //init
     public Car(String Carname, String Flavour_text, float BaseSpeed, float BaseHandling, float base_Off_road, float base_On_road,
-               int Base_Fuel_tank_size,float Base_reliability,int Base_weight, int Buy_price, int Sell_Price) {
+               int Base_Fuel_tank_size,float Base_reliability,int Base_weight, int Buy_price, int Sell_Price, String Image_path) {
         //basic parts
         this.Carname = Carname;
         this.Flavour_text = Flavour_text;
@@ -41,6 +42,7 @@ public class Car {
         this.Base_weight = Base_weight;
         this.Buy_price = Buy_price;
         this.Sell_Price = Sell_Price;
+        this.Image_path = Image_path;
         //linking "stock" parts for the car
 
         Installed_engine = DataServiceController.Stock_Engine;
@@ -60,6 +62,7 @@ public class Car {
     public int getBase_Fuel_tank_size() {return Base_Fuel_tank_size;}
     public float getBase_reliability() {return Base_reliability;}
     public int getBase_weight() {return Base_weight;}
+    public String getImage_path() {return Image_path;}
     //garage returns
     public boolean isit_Bought() {return Is_Bought;}
     public int getBuy_price() {return Buy_price;}

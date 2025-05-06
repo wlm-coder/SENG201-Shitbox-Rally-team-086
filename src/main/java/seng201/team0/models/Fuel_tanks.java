@@ -1,5 +1,7 @@
 package seng201.team0.models;
 
+import javafx.scene.image.Image;
+
 public class Fuel_tanks implements Car_parts{
     private final String name;
     private final String flavourtext;

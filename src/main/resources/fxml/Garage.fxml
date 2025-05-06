@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
@@ -23,8 +24,10 @@
     <RowConstraints maxHeight="128.71430315290178" minHeight="10.0" prefHeight="20.142830984933028" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
-      <Label fx:id="MONEYYYYYY" text="MONEY" />
-      <ImageView fitHeight="495.0" fitWidth="662.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+      <ImageView fx:id="Reference_Image" fitHeight="319.0" fitWidth="556.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+         <image>
+            <Image url="@../Materials/924_image.png" />
+         </image></ImageView>
       <ButtonBar prefHeight="90.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="CENTER">
         <buttons>
             <Button fx:id="BuySell" mnemonicParsing="false" onAction="#BuySell" prefHeight="25.0" prefWidth="191.0" text="sell/buy" />
@@ -36,12 +39,12 @@
         <items>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
                <children>
-                  <Label layoutX="45.0" layoutY="60.0" text="stats" />
+                  <Label fx:id="Stats" layoutX="1.0" prefHeight="137.0" prefWidth="85.0" text="stats" />
                </children>
             </AnchorPane>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
                <children>
-                  <Label layoutX="43.0" layoutY="60.0" text="flavour text" />
+                  <Label fx:id="Flavour_txt" layoutX="-2.0" layoutY="-5.0" prefHeight="147.0" prefWidth="85.0" text="flavour text" />
                </children>
             </AnchorPane>
         </items>
@@ -57,17 +60,18 @@
       </SplitPane>
       <SplitPane dividerPositions="0.4692164179104478" prefHeight="160.0" prefWidth="200.0" GridPane.rowIndex="1">
         <items>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="258.0" prefWidth="69.0">
                <children>
-                  <ListView fx:id="Parts_Picker" layoutX="-76.0" layoutY="-5.0" prefHeight="167.0" prefWidth="200.0" />
+                  <ListView fx:id="Parts_Picker" layoutX="-3.0" prefHeight="279.0" prefWidth="85.0" />
                </children>
             </AnchorPane>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
                <children>
-                  <ListView fx:id="Typre_Picker" layoutX="-79.0" layoutY="27.0" prefHeight="200.0" prefWidth="200.0" />
+                  <ListView fx:id="Typre_Picker" layoutX="-5.0" layoutY="-2.0" prefHeight="282.0" prefWidth="85.0" />
                </children>
             </AnchorPane>
         </items>
       </SplitPane>
+      <Label fx:id="MONEYYYYYY" text="MONEY" />
    </children>
 </GridPane>

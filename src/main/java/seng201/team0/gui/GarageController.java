@@ -1,4 +1,5 @@
 package seng201.team0.gui;
+
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
@@ -6,8 +7,12 @@ import javafx.scene.control.ListView;
 import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+
 
 import javafx.beans.value.ObservableValue;
+import seng201.team0.gui.DataServiceController;
 import seng201.team0.models.*;
 
 
@@ -17,7 +22,17 @@ import java.util.Objects;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
 
+
+
 public class GarageController implements Initializable {
+    enum parts {car, engine, suspension, fuel_tanks, tyres, brakes};
+    @FXML
+    private ImageView Reference_Image;
+
+    @FXML
+    private Button RaceButton;
+    @FXML
+    private Button BuySell;
 
     @FXML
     private Label Current_Car;
@@ -32,19 +47,30 @@ public class GarageController implements Initializable {
     private ListView<String> Typre_Picker;
 
 
+    @FXML
+    private Label Stats;
+
+    @FXML
+    private Label Flavour_txt;
+
+
     // for all of the various part options
     private String[] parts_picker_list = {"Cars", "Engines", "Suspension", "Fuel Tanks", "Tyres", "Brakes"};
-private List<Car> Cars_List = List.of(DataServiceController.Quatro, DataServiceController.Mirage, DataServiceController.Porche, DataServiceController.Supra, DataServiceController.Legacy);
-private List<Suspension> Suspension_List = List.of(DataServiceController.rally_sus, DataServiceController.sus_street, DataServiceController.track_sus);
-private List<Fuel_tanks> Fuel_tanks_list = List.of(DataServiceController.tank, DataServiceController.big_tank, DataServiceController.massive_tank);
-private List<Engine> Engine_List = List.of(DataServiceController.V6, DataServiceController.V8, DataServiceController.V10, DataServiceController.Two_Rotor, DataServiceController.Three_Rotor, DataServiceController.Four_Rotor, DataServiceController.Hybrid, DataServiceController.EE_Hybrid, DataServiceController.Max_Hybrid);
-private List<brakes> Brakes_list = List.of(DataServiceController.drum_brakes, DataServiceController.disc_brakes, DataServiceController.elec_brakes);
-private List<Tyres> Tyres_list = List.of(DataServiceController.gen_tyres, DataServiceController.off_tyres, DataServiceController.gen_tyres, DataServiceController.gen_tyres);
+public List<Car> Cars_List = List.of(DataServiceController.Quatro, DataServiceController.Mirage, DataServiceController.Porche, DataServiceController.Supra, DataServiceController.Legacy);
+public List<Suspension> Suspension_List = List.of(DataServiceController.rally_sus, DataServiceController.sus_street, DataServiceController.track_sus);
+public List<Fuel_tanks> Fuel_tanks_list = List.of(DataServiceController.tank, DataServiceController.big_tank, DataServiceController.massive_tank);
+public List<Engine> Engine_List = List.of(DataServiceController.V6, DataServiceController.V8, DataServiceController.V10, DataServiceController.Two_Rotor, DataServiceController.Three_Rotor, DataServiceController.Four_Rotor, DataServiceController.Hybrid, DataServiceController.EE_Hybrid, DataServiceController.Max_Hybrid);
+public List<brakes> Brakes_list = List.of(DataServiceController.drum_brakes, DataServiceController.disc_brakes, DataServiceController.elec_brakes);
+public List<Tyres> Tyres_list = List.of(DataServiceController.gen_tyres, DataServiceController.off_tyres, DataServiceController.on_tyres);
  private List<String> Picker_List;
+ private parts Part_Type;
+   private GarageServices garageServices = new GarageServices();
+
 
 
     @Override
 public void initialize(URL url, ResourceBundle resourceBundle) {
+        Reference_Image = new ImageView();
     Parts_Picker.getItems().addAll(parts_picker_list);
     Typre_Picker.getItems().addAll(Cars_List.stream().map(Car::getCarname).toList());
         Parts_Picker.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
@@ -53,40 +79,76 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
             // this is all for changing the second list view thing, i know it looks like yandere sim levels of if else statements but it works
             @Override
             public void changed(ObservableValue<? extends String> arg0, String arg1, String arg2) {
-                if(Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Cars")){
+                if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Cars")) {
                     Picker_List = Cars_List.stream().map(Car::getCarname).collect(Collectors.toList());
-                Typre_Picker.getItems().clear();
-                Typre_Picker.getItems().addAll(Picker_List);}
-                else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Engines")){
+                    Typre_Picker.getItems().clear();
+                    Typre_Picker.getItems().addAll(Picker_List);
+                    Part_Type = parts.car;
+                }
+                else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Engines")) {
                     Picker_List = Engine_List.stream().map(Engine::Get_Name).collect(Collectors.toList());
                     Typre_Picker.getItems().clear();
-                    Typre_Picker.getItems().addAll(Picker_List);}
-                else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Suspension")){
+                    Typre_Picker.getItems().addAll(Picker_List);
+                    Part_Type = parts.engine;
+
+                }
+                else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Suspension")) {
+                    Picker_List = Suspension_List.stream().map(Suspension::Get_Name).collect(Collectors.toList());
                     Typre_Picker.getItems().clear();
                     Typre_Picker.getItems().addAll(Picker_List);
+                    Part_Type = parts.suspension;
                 }
-                else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Fuel Tanks")){
+                else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Fuel Tanks")) {
                     Picker_List = Fuel_tanks_list.stream().map(Fuel_tanks::Get_Name).collect(Collectors.toList());
-
                     Typre_Picker.getItems().clear();
                     Typre_Picker.getItems().addAll(Picker_List);
+                    Part_Type = parts.fuel_tanks;
                 }
-                else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Tyres")){
+                else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Tyres")) {
                     Picker_List = Tyres_list.stream().map(Tyres::Get_Name).collect(Collectors.toList());
-
                     Typre_Picker.getItems().clear();
                     Typre_Picker.getItems().addAll(Picker_List);
+                    Part_Type = parts.tyres;
                 }
-                else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Brakes")){
+                else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Brakes")) {
                     Picker_List = Brakes_list.stream().map(brakes::Get_Name).collect(Collectors.toList());
                     Typre_Picker.getItems().clear();
                     Typre_Picker.getItems().addAll(Picker_List);
+                    Part_Type = parts.brakes;
                 }
-                }
+            }
+
             });
+        Typre_Picker.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> arg5, String arg3, String arg4){
+                int Index_Pos = Typre_Picker.getSelectionModel().getSelectedIndex();
+                switch (Part_Type){case parts.car:{
+                    Switch_item(Cars_List.get(Index_Pos));
+                break;}
+                case parts.engine:{
+                        Switch_item(Engine_List.get(Index_Pos));
+                break;}
+                    case parts.suspension:{
+                        Switch_item(Suspension_List.get(Index_Pos));
+                    break;}
+                    case parts.fuel_tanks:{
+                        Switch_item(Fuel_tanks_list.get(Index_Pos));
+                    break;}
+                    case parts.tyres:{
+                       Switch_item(Tyres_list.get(Index_Pos));
+                    break;}
+                    case parts.brakes:{
+                        Switch_item(Brakes_list.get(Index_Pos));
+                        break;
+                    }
+                }
+
+            }});
 
 
-        }
+    }
+
     @FXML
     void BuySell(ActionEvent event) {
 
@@ -96,5 +158,16 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
     void EquipRace(ActionEvent event) {
 
     }
-
+private void Switch_item(Car_parts part){
+    Stats.setText(part.Get_Name());
+    Flavour_txt.setText(part.Get_Flavour_Text());
+    Reference_Image.setImage(new Image(getClass().getResourceAsStream(part.Get_image())));
 }
+private void Switch_item(Car part){
+    Stats.setText(part.getCarname());
+    Flavour_txt.setText(part.getFlavour_text());
+    Reference_Image.setImage(new Image(getClass().getResourceAsStream(part.getImage_path())));
+}
+}
+
+

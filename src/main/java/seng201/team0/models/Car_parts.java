@@ -1,5 +1,7 @@
 package seng201.team0.models;
 
+import javafx.scene.image.Image;
+
 public interface Car_parts {
     public String Get_Name();
     String Get_image();

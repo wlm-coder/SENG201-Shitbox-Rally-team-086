@@ -1,5 +1,7 @@
 package seng201.team0.models;
 
+import javafx.scene.image.Image;
+
 public class brakes implements Car_parts{
 
     private final String name;
