@@ -6,6 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import seng201.team0.models.*;
+import seng201.team0.services.Username;
 
 import java.io.IOException;
 
@@ -36,7 +37,7 @@ public class DataServiceController extends Application {
     public static brakes Stock_brakes = new brakes("Stock brakes", "stock brakes", 0, 0, 0, 1, "location");
     // initialising all the CARS
     public static Car Quatro = new Car("Antons Quatro","Once a Group B legend, Now your friends main car. works most of the time, and still can rally the windy gravel farm roads you always dreamed about",
-            100,100,100,100,50,100,100,100,100,"/Materials/quatro_garage.png");
+            100,100,100,100,50,100,100,100,100,"/resources/Materials/quatro_garage.png");
     public static Car Mirage = new Car("Mums Mirage","Somehow this old thing Still works. Rolled at least once, and has more holes than rust. Not advised to be taken off paved roads for safety reasons",
             100,100,100,100,100,25,100,100,100,"/Materials/Mirage_image.png");
     public static Car Porche = new Car("Dads 924","Found in an old shed and running a Van engine, this thing is not the fastest car on the road, however it is a sports car, and still is a menace behind the right driver."
@@ -93,7 +94,8 @@ public class DataServiceController extends Application {
     public static brakes elec_brakes = new brakes("electric disk brakes", "highly complicated, perfectly engineered brakes\n",
             100,100,100,100,"location");
 
-
+    //any other things that will be initialised
+    public static Username User;
 
 
 
@@ -115,12 +117,13 @@ public class DataServiceController extends Application {
 
 
     }
-public static void Init_Go(String Username, int Difficutly) {
-        
+public static void Init_Go(String Username, int Difficutly, int races) {
+    User = new Username(Username, Difficutly, races);
 
 
 
 }
+
     /**
      * Launches the FXML application, this must be called from another class (in this cass App.java) otherwise JavaFX
      * errors out and does not run

@@ -48,7 +48,7 @@ public class OpeningScreen implements Initializable {
         else {
 
 
-            DataServiceController.Init_Go(Username_input.getText(),difficutly_int);
+            DataServiceController.Init_Go(Username_input.getText(),difficutly_int,difficutly_int);
             SceneSwitcher.switchToGarage((Stage)((Node)event.getSource()).getScene().getWindow());
             Start_button.setText("Works!!!");
         }

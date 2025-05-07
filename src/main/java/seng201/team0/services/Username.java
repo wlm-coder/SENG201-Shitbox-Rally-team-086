@@ -27,11 +27,14 @@ public class Username {
     public int getMoney() {return money;}
     public int getCurrent_map_id() {return Current_map_id;}
     public int getCurrent_map_time() {return Current_map_time;}
+    public Car getCurrentCar() {
+        return CurrentCar;}
     // more complex return function
-    private void difficulty_init(int difficulty){
+    public void difficulty_init(int difficulty){
         if (difficulty == 1){money = 1000;}
         else if (difficulty == 2){money =500;}
         else{money =250;}
     }
+    public void Change_Money(int change){money += change;}
 
 }
