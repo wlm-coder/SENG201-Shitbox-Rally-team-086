@@ -4,14 +4,16 @@ public class Vector2 {
     private double x;
     private double y;
 
-    Vector2(double x, double y) {
+    public Vector2(double x, double y) {
         this.x=x;
         this.y=y;
     }
-    Vector2(Vector2 v) {
+    public Vector2(Vector2 v) {
         this.x=v.getX();
         this.y=v.getY();
     }
+    public static Vector2 fromAngle(double theta, double radius){
+        return new Vector2(radius*Math.cos(theta),radius*Math.sin(theta));}
 
     public double getX() {return this.x;}
     public double getY() {return this.y;}
@@ -48,6 +50,14 @@ public class Vector2 {
         this.x -= x;
         this.y -= y;
     }
+    public Vector2 scale(double scaleFactor){
+        this.x *= scaleFactor;
+        this.y *= scaleFactor;
+        return this;
+    }
+    public double dot(Vector2 otherV){
+        return this.x * otherV.getY() - this.y * otherV.getX();
+    }
 
     public static Vector2 add(Vector2 v1, Vector2 v2) {
         return new Vector2(v1.getX()+v2.getX(),v1.getY()+v2.getY());
@@ -74,5 +84,11 @@ public class Vector2 {
     public void move(double x, double y) {
         this.x += x;
         this.y += y;
+    }
+
+    public Vector2 set(double x, double y) {
+        this.x = x;
+        this.y = y;
+        return this;
     }
 }
