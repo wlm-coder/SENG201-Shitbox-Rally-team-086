@@ -187,18 +187,8 @@ private void Switch_item(Car_parts part){
 private void Switch_item(Car car){
     Stats.setText(car.getCarname());
     Flavour_txt.setText(car.getFlavour_text());
-    System.out.println(Reference_Image.getImage());
-//    Reference_Image.setImage();
-    imagePathString = car.getImage_path();
-    try {
-        System.out.println(car.getImage_path());
-        Image img =new Image(imagePathString);
-        Reference_Image.setImage(img);
-        System.out.println(Reference_Image.getImage().getUrl());
-    }
-    catch (IllegalArgumentException e) {
-        System.out.println("error");
-    }
+    Image thing = new Image(getClass().getResourceAsStream(car.getImage_path()));
+    Reference_Image.setImage(thing);
     }
 private void Switch_buttons(Car car){
         if (car.isit_Bought()){BuySell.setText("Sell");
