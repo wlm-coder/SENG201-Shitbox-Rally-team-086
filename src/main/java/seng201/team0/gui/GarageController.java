@@ -77,11 +77,6 @@ private int Index_Pos;
 public void initialize(URL url, ResourceBundle resourceBundle) {
         MONEYYYYYY.setText(DataServiceController.User.getMoney()+"");
         imagePathString = DataServiceController.Mirage.getImage_path();
-        Reference_Image = new ImageView();
-        Reference_Image.setImage(new Image(imagePathString));
-//        Reference_Image.setImage(new Image("/Materials//Mirage_image.png") );
-//        Reference_Image.setImage(new Image(DataServiceController.Mirage.getImage_path()) );
-        //Reference_Image.isManaged();
         System.out.println(Reference_Image.getImage().getUrl());
 
         RaceButton.setDisable(true);

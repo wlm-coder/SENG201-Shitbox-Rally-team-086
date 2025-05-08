@@ -27,7 +27,7 @@
    <children>
       <ImageView fx:id="Reference_Image" fitHeight="319.0" fitWidth="556.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
          <image>
-            <Image url="@../Materials/quatro_garage.png" />
+            <Image url="/Materials/Mirage_image.png" />
          </image></ImageView>
       <ButtonBar prefHeight="90.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="CENTER">
         <buttons>
