@@ -13,6 +13,7 @@ import javafx.scene.image.ImageView;
 
 import javafx.beans.value.ObservableValue;
 import seng201.team0.gui.DataServiceController;
+
 import seng201.team0.models.*;
 
 
@@ -26,7 +27,8 @@ import java.util.stream.Collectors;
 
 
 public class GarageController implements Initializable {
-    enum parts {car, engine, suspension, fuel_tanks, tyres, brakes};
+    enum parts {car, engine, suspension, fuel_tanks, tyres, brakes}
+
     @FXML
     private ImageView Reference_Image;
 
@@ -59,7 +61,7 @@ public class GarageController implements Initializable {
 
 
     // for all of the various part options
-    private String[] parts_picker_list = {"Cars", "Engines", "Suspension", "Fuel Tanks", "Tyres", "Brakes"};
+    private final String[] parts_picker_list = {"Cars", "Engines", "Suspension", "Fuel Tanks", "Tyres", "Brakes"};
 public List<Car> Cars_List = List.of(DataServiceController.Quatro, DataServiceController.Mirage, DataServiceController.Porche, DataServiceController.Supra, DataServiceController.Legacy);
 public List<Suspension> Suspension_List = List.of(DataServiceController.rally_sus, DataServiceController.sus_street, DataServiceController.track_sus);
 public List<Fuel_tanks> Fuel_tanks_list = List.of(DataServiceController.tank, DataServiceController.big_tank, DataServiceController.massive_tank);
@@ -68,7 +70,7 @@ public List<brakes> Brakes_list = List.of(DataServiceController.drum_brakes, Dat
 public List<Tyres> Tyres_list = List.of(DataServiceController.gen_tyres, DataServiceController.off_tyres, DataServiceController.on_tyres);
  private List<String> Picker_List;
  private parts Part_Type;
-   private GarageServices garageServices = new GarageServices();
+
 private int Index_Pos;
 
 
@@ -171,21 +173,6 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
 
     @FXML
     void BuySell(ActionEvent event) {
-        switch (Part_Type) {case parts.car:{garageServices.Money_updater(Cars_List.get(Index_Pos));
-        Switch_buttons(Cars_List.get(Index_Pos));}
-            case parts.brakes:{garageServices.Money_updater(Brakes_list.get(Index_Pos));
-                Switch_buttons(Brakes_list.get(Index_Pos));}
-            case parts.engine:{garageServices.Money_updater(Engine_List.get(Index_Pos));
-            Switch_buttons(Engine_List.get(Index_Pos));}
-            case parts.tyres:{garageServices.Money_updater(Tyres_list.get(Index_Pos));
-            Switch_buttons(Tyres_list.get(Index_Pos));}
-            case parts.suspension:{garageServices.Money_updater(Suspension_List.get(Index_Pos));
-            Switch_buttons(Suspension_List.get(Index_Pos));}
-            case parts.fuel_tanks:{garageServices.Money_updater(Fuel_tanks_list.get(Index_Pos));
-            Switch_buttons(Fuel_tanks_list.get(Index_Pos));}
-        }
-
-
     }
     @FXML
     void EquipRace(ActionEvent event) {
