@@ -10,8 +10,6 @@ import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
-
 import javafx.beans.value.ObservableValue;
 import javafx.stage.Stage;
 import seng201.team0.gui.DataServiceController;
