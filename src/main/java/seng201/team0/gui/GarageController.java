@@ -2,6 +2,7 @@ package seng201.team0.gui;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.beans.value.ChangeListener;
@@ -12,12 +13,14 @@ import javafx.scene.image.ImageView;
 
 
 import javafx.beans.value.ObservableValue;
+import javafx.stage.Stage;
 import seng201.team0.gui.DataServiceController;
 
 import seng201.team0.models.*;
 import seng201.team0.services.Username;
 
 
+import java.io.IOException;
 import java.net.URL;
 import java.sql.Ref;
 import java.util.List;
@@ -85,7 +88,7 @@ private Car_parts temp_part;
     @Override
 public void initialize(URL url, ResourceBundle resourceBundle) {
         racesRemaining.setText(DataServiceController.User.getCurrent_race_number()+"/"+DataServiceController.User.getNo_of_races());
-        MONEYYYYYY.setText("Money " +DataServiceController.User.getMoney());
+        MONEYYYYYY.setText("Money: " +DataServiceController.User.getMoney());
         Current_Car.setText("Current Car: " + DataServiceController.User.getCurrentCar().getCarname());
         imagePathString = DataServiceController.Mirage.getImage_path();
         System.out.println(Reference_Image.getImage().getUrl());
@@ -197,7 +200,7 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
 
     }
     @FXML
-    void EquipRace(ActionEvent event) {
+    void EquipRace(ActionEvent event) throws IOException {
         //first checks if its a car, if not it will think its a part and will equip it onto the current car
         if((Part_Type == parts.car) && RaceButton.getText().equals("Select")){
             DataServiceController.User.change_current_car(Cars_List.get(Index_Pos));
@@ -205,7 +208,7 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
             RaceButton.setText("Race");
         }
         else if ((Part_Type == parts.car) && RaceButton.getText().equals("Race")){
-            RaceButton.setText("switch to Race");
+            SceneSwitcher.switchToRace((Stage)((Node)event.getSource()).getScene().getWindow());
         }
         else{
             try{       switch(Part_Type){
@@ -255,7 +258,7 @@ private void Switch_item(Car car){
     Reference_Image.setImage(thing);
     }
 private void Switch_buttons(Car car){
-    MONEYYYYYY.setText(DataServiceController.User.getMoney()+"");
+    MONEYYYYYY.setText("Money: " +DataServiceController.User.getMoney()+"");
 
     if (car.isit_Bought()){BuySell.setText("Sell");
             RaceButton.setDisable(false);
@@ -271,12 +274,14 @@ private void Switch_buttons(Car car){
 
 }
 private void Switch_buttons(Car_parts part){
-        MONEYYYYYY.setText(DataServiceController.User.getMoney()+"");
+        MONEYYYYYY.setText("Money: " +DataServiceController.User.getMoney()+"");
     if (part.Is_Bought()){
         BuySell.setText("Sell");
         if ((part.Get_Linked_car().equals(DataServiceController.User.getCurrentCar())&&! DataServiceController.User.getCurrentCar().equals(DataServiceController.Stock_Car)) ) {
             RaceButton.setText("Equipped");
             RaceButton.setDisable(true);
+            
+
         }
         else{
             RaceButton.setText("Equip");
