@@ -204,7 +204,7 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
         if((Part_Type == parts.car) && RaceButton.getText().equals("Select")){
             DataServiceController.User.change_current_car(Cars_List.get(Index_Pos));
             Current_Car.setText("Current Car: " + DataServiceController.User.getCurrentCar().getCarname());
-            RaceButton.setText("Race");
+            Switch_buttons(DataServiceController.User.getCurrentCar());
         }
         else if ((Part_Type == parts.car) && RaceButton.getText().equals("Race")){
             SceneSwitcher.switchToRace((Stage)((Node)event.getSource()).getScene().getWindow());
@@ -257,15 +257,21 @@ private void Switch_item(Car car){
     Reference_Image.setImage(thing);
     }
 private void Switch_buttons(Car car){
+        //switches all buttons and money for cars
     MONEYYYYYY.setText("Money: " +DataServiceController.User.getMoney()+"");
 
     if (car.isit_Bought()){BuySell.setText("Sell");
             RaceButton.setDisable(false);
             try{if(DataServiceController.User.getCurrentCar() == car) {
-                RaceButton.setText("Race");}
-            else {RaceButton.setText("Select");}}
+                RaceButton.setText("Race");
+                BuySell.setText("Cannot Sell Current Car");
+                BuySell.setDisable(true);
+            }
+            else {RaceButton.setText("Select");
+            BuySell.setDisable(false);}}
             catch(Exception e){
-            RaceButton.setText("Select");}}
+            RaceButton.setText("Select");
+            BuySell.setDisable(false);}}
         else {BuySell.setText("Buy");
             BuySell.setDisable(false);
             RaceButton.setText("Buy First");
@@ -273,6 +279,7 @@ private void Switch_buttons(Car car){
 
 }
 private void Switch_buttons(Car_parts part){
+        //switches the buttons and money for all car parts
         MONEYYYYYY.setText("Money: " +DataServiceController.User.getMoney()+"");
     if (part.Is_Bought()){
         BuySell.setText("Sell");
@@ -281,7 +288,6 @@ private void Switch_buttons(Car_parts part){
             RaceButton.setDisable(true);
             BuySell.setDisable(true);
             BuySell.setText("Cannot Sell Equipped Parts");
-            
 
         }
         else{
