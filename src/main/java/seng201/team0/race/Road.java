@@ -1,32 +1,67 @@
 package seng201.team0.race;
 
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.shape.Circle;
-import javafx.scene.shape.Line;
-import seng201.team0.gui.RaceController;
+import javafx.scene.shape.Rectangle;
 
 import java.util.ArrayList;
 
 public class Road {
     private final double roadRadius;
-    private final RaceController raceController;
+    private final AnchorPane plane;
 
-    ArrayList<Vector2> nodes;
-    ArrayList<RoadSegment> roads;
+    private final ArrayList<Vector2> nodes;
+    private final ArrayList<RoadSegment> roads;
 
-    public Road(ArrayList<Vector2> nodes, RaceController raceController, double roadRadius){
-        this.raceController = raceController;
+    public Road(ArrayList<Vector2> nodes, AnchorPane plane, ArrayList<Material> materials, double roadRadius){
+        if (plane == null) {
+            throw new RuntimeException("AnchorPane plane cannot be null!");
+        }
+
+        this.plane = plane;
         this.nodes = nodes;
         this.roads = new ArrayList<RoadSegment>(nodes.size()-1);
         this.roadRadius = roadRadius;
-        for (int i = 0; i<nodes.size()-1; i++) {
-            Vector2 node1 = nodes.get(i);
-            Vector2 node2 = nodes.get(i+1);
-            Line roadLine = new Line(node1.getX(),node1.getY(),node2.getX(),node2.getY());
-            // set the width of roadLine
-            Circle circle1 = new Circle(node1.getX(),node1.getY(),roadRadius);
-            Circle circle2 = new Circle(node2.getX(),node2.getY(),roadRadius);
 
-            this.roads.set(i,new RoadSegment(node1,node2, 20, "Asphalt",roadLine,circle1,circle2));
+        for (int i = 0; i < nodes.size() - 1; i++) {
+            Vector2 node1 = nodes.get(i);
+            Vector2 node2 = nodes.get(i + 1);
+            double segmentLength = Vector2.distance(node1, node2);
+            Rectangle rect = new Rectangle(0, 0, segmentLength, 2 * roadRadius);
+            Circle circle1 = new Circle(node1.getX(), node1.getY(), roadRadius);
+            Circle circle2 = new Circle(node2.getX(), node2.getY(), roadRadius);
+            plane.getChildren().addAll(rect, circle1, circle2);
+            Material roadMaterial = materials.get(i);
+            this.roads.add(new RoadSegment(i,node1, node2, roadRadius, roadMaterial, rect, circle1, circle2));
         }
+    }
+
+    public Road updateRoadSegements(Vector2 cameraLocation){
+        // Update the sprite location on screen of every road segment (The segment manages the moving of JavaFX shapes)
+        for (RoadSegment segment: roads){
+            segment.updateSpriteScreenLocation(cameraLocation);
+        }
+
+        return this;
+    }
+
+    public RoadSegment getClosestRoadToPosition(Vector2 position) {
+        // Get the closest road to a location by checking the distance to all roads.
+        RoadSegment closestSegment = roads.getFirst();
+        double closestDistance = closestSegment.getDistanceToCentriod(position);
+
+        for (RoadSegment segment: roads) {
+            double testDistance = segment.getDistanceToCentriod(position);
+            if (testDistance < closestDistance) {
+                closestSegment = segment;
+                closestDistance = testDistance;
+            }
+        }
+
+        return closestSegment;
+    }
+
+    public RoadSegment getRoadSegment(int i) {
+        return this.roads.get(i);
     }
 }

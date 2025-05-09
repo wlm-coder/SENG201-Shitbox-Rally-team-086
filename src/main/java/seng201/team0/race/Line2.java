@@ -5,7 +5,7 @@ public class Line2 {
     protected Vector2 pt2;
     protected final Vector2 center;
 
-    public Line2(double x1,double y1,double x2,double y2){
+    public Line2(double x1, double y1, double x2, double y2){
         this.pt1 = new Vector2(x1,y1);
         this.pt2 = new Vector2(x2,y2);
         this.center = Vector2.average(pt1,pt2);
