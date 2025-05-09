@@ -24,7 +24,7 @@ public class Car {
     private brakes Installed_brakes;
     // important stuff for the garage
     private boolean Is_Bought;
-    private final int Buy_price;
+    private int Buy_price;
     private final int Sell_Price;
     private final String Flavour_text;
     private final String Image_path;
@@ -141,6 +141,9 @@ public float get_braking(){
         return List.of(owned,weight,Handling,fuel,speed,accel,brakes,reliability,on_road,off_road);
 
 
+    }
+    public void updatePart(){
+        Buy_price+=10;
     }
 
 }

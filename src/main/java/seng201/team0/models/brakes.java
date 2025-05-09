@@ -11,7 +11,7 @@ public class brakes implements Car_parts{
     private final String flavourtext;
     private Car Linked_car = DataServiceController.Stock_Car;
 private String image;
-    private final int buy_price;
+    private int buy_price;
     private final int sell_price;
     private boolean is_bought;
     private final int weight;
@@ -48,5 +48,8 @@ private String image;
         String weight = "weight: ".concat(String.valueOf(Get_Weight()));
         String decel = "Decelleration: ".concat(String.valueOf(get_decel_mod()));
         return List.of(bought, car, weight, decel);
+    }
+    public void updatePart(){
+        buy_price+=10;
     }
 }

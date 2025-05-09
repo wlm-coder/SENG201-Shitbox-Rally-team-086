@@ -11,7 +11,7 @@ public class Fuel_tanks implements Car_parts{
     private Car Linked_car = DataServiceController.Stock_Car;
     private String image;
 
-    private final int buy_price;
+    private int buy_price;
     private final int sell_price;
     private boolean is_bought = false;
     private final int weight;
@@ -48,5 +48,8 @@ public String Get_image(){return image;}
         String weight = "weight: ".concat(String.valueOf(Get_Weight()));
         String fuel = "Extra fuel: ".concat(String.valueOf(Get_Fuel_Add()));
         return List.of(bought, car, weight, fuel);
+    }
+    public void updatePart(){
+        buy_price+=10;
     }
 }

@@ -66,16 +66,17 @@ public class GarageController implements Initializable {
 
 
     // for all of the various part options
+    private garage_Services services = DataServiceController.garageServices;
     private final String[] parts_picker_list = {"Cars", "Engines", "Suspension", "Fuel Tanks", "Tyres", "Brakes"};
-public List<Car> Cars_List = List.of(DataServiceController.Quatro, DataServiceController.Mirage, DataServiceController.Porche, DataServiceController.Supra, DataServiceController.Legacy);
-public List<Suspension> Suspension_List = List.of(DataServiceController.rally_sus, DataServiceController.sus_street, DataServiceController.track_sus);
-public List<Fuel_tanks> Fuel_tanks_list = List.of(DataServiceController.tank, DataServiceController.big_tank, DataServiceController.massive_tank);
-public List<Engine> Engine_List = List.of(DataServiceController.V6, DataServiceController.V8, DataServiceController.V10, DataServiceController.Two_Rotor, DataServiceController.Three_Rotor, DataServiceController.Four_Rotor, DataServiceController.Hybrid, DataServiceController.EE_Hybrid, DataServiceController.Max_Hybrid);
-public List<brakes> Brakes_list = List.of(DataServiceController.drum_brakes, DataServiceController.disc_brakes, DataServiceController.elec_brakes);
-public List<Tyres> Tyres_list = List.of(DataServiceController.gen_tyres, DataServiceController.off_tyres, DataServiceController.on_tyres);
+    //these are directly linked on purpose as there is a new garage created every time, but the parts lists stay the same.
+public List<Car> Cars_List = services.Cars_List;
+public List<Suspension> Suspension_List = services.Suspension_List;
+public List<Fuel_tanks> Fuel_tanks_list = services.Fuel_tanks_list;
+public List<Engine> Engine_List = services.Engine_List;
+public List<brakes> Brakes_list = services.Brakes_list;
+public List<Tyres> Tyres_list = services.Tyres_list;
  private List<String> Picker_List;
  private parts Part_Type;
-private garage_Services services = new garage_Services();
 //this one is just used for quickly saving the part info if its not the car
 private Car_parts temp_part;
 
@@ -278,6 +279,8 @@ private void Switch_buttons(Car_parts part){
         if ((part.Get_Linked_car().equals(DataServiceController.User.getCurrentCar())&&! DataServiceController.User.getCurrentCar().equals(DataServiceController.Stock_Car)) ) {
             RaceButton.setText("Equipped");
             RaceButton.setDisable(true);
+            BuySell.setDisable(true);
+            BuySell.setText("Cannot Sell Equipped Parts");
             
 
         }

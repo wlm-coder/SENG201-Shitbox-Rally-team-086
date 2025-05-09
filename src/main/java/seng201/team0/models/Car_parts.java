@@ -17,6 +17,7 @@ public interface Car_parts {
     void Change_Linked_car(Car car);
     Car Get_Linked_car();
     public List<String> get_stat_string();
+    void updatePart();
 
 
 

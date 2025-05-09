@@ -11,7 +11,7 @@ public class Tyres implements Car_parts{
     private Car Linked_car = DataServiceController.Stock_Car;
     private String image;
 
-    private final int buy_price;
+    private int buy_price;
     private final int sell_price;
     private boolean is_bought;
     private final int weight;
@@ -53,6 +53,9 @@ public String Get_image(){return image;}
         String on = "On road: ".concat(String.valueOf(Get_on_road_mod()));
         String off = "Off road: ".concat(String.valueOf(Get_off_road_mod()));
         return List.of(bought, car, weight, on, off);
+    }
+    public void updatePart(){
+        buy_price+=10;
     }
 
 }

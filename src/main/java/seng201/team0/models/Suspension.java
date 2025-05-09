@@ -11,7 +11,7 @@ public class Suspension implements Car_parts{
     private Car Linked_car = DataServiceController.Stock_Car;
     private String image;
 
-    private final int buy_price;
+    private int buy_price;
     private final int sell_price;
     private boolean is_bought;
     private final int weight;
@@ -49,5 +49,8 @@ public class Suspension implements Car_parts{
         String weight = "weight: ".concat(String.valueOf(Get_Weight()));
         String decel = "Handling: ".concat(String.valueOf(Get_Handling_Mod()));
         return List.of(bought, car, weight, decel);
+    }
+    public void updatePart(){
+        buy_price+=10;
     }
 }

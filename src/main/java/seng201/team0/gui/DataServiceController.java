@@ -98,7 +98,8 @@ public class DataServiceController extends Application {
 
     //any other things that will be initialised
     public static Username User;
-
+    //this is stored outside of the garage controller to allow it to be acsessed when shop items need to be updated.
+    public static garage_Services garageServices = new garage_Services();
 
 
 

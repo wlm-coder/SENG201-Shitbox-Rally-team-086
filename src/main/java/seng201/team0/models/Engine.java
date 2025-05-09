@@ -11,7 +11,7 @@ public class Engine implements Car_parts{
     private Car Linked_car = DataServiceController.Stock_Car;
     private String Image;
 
-    private final int buy_price;
+    private int buy_price;
     private final int sell_price;
     private boolean is_bought = false;
     private final int weight;
@@ -59,6 +59,9 @@ public String Get_image(){return Image;}
         String fuel = "Fuel Efficiency: ".concat(String.valueOf(Get_Fuel_con_Mod()));
         String accel = "Acceleration: ".concat(String.valueOf(Get_Accel_Mod()));
         return List.of(bought, car, weight, speed, fuel, accel);
+    }
+    public void updatePart(){
+        buy_price+=10;
     }
 
 
