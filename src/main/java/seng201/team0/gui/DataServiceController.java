@@ -98,7 +98,7 @@ public class DataServiceController extends Application {
 
     //any other things that will be initialised
     public static Username User;
-
+    public static garage_Services garageServices = new garage_Services();
 
 
 
