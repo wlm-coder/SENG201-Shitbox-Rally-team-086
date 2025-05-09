@@ -99,14 +99,11 @@ public class DataServiceController extends Application {
     //any other things that will be initialised
     public static Username User;
 
-
-
-
+    FXMLLoader baseLoader;
 
     @Override
     public void start(Stage primaryStage) throws IOException {
-
-        FXMLLoader baseLoader = new FXMLLoader(getClass().getResource("/fxml/OpeningScreen.fxml"));
+        baseLoader = new FXMLLoader(getClass().getResource("/fxml/OpeningScreen.fxml"));
         Parent root = baseLoader.load();
 
         OpeningScreen baseController = baseLoader.getController();

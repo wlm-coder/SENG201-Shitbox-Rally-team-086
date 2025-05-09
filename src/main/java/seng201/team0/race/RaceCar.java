@@ -1,5 +1,11 @@
 package seng201.team0.race;
 
+import javafx.scene.Node;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Line;
+import javafx.scene.shape.Rectangle;
+
 public class RaceCar {
     //Basic physics
     private final double radius;
@@ -8,6 +14,16 @@ public class RaceCar {
     private Vector2 position;
     private Vector2 velocity;
     private Vector2 acceleration;
+    private RoadSegment furthestTraveledRoad;
+
+    // Shapes
+    private Rectangle sprite;
+    private Line velocityXDebugLine;
+    private Line velocityYDebugLine;
+    private Line LookDirectionDebugLine;
+
+    double centerX;
+    double centerY;
 
     // Drifting
     private double frontAngle;
@@ -16,7 +32,7 @@ public class RaceCar {
     private static final double BASE_MAX_ACCEL = 10.0;
     private static final double GRIP_FACTOR = 10.0;
 
-    public RaceCar(double radius, double mass, Vector2 position, double angle, double traction) {
+    public RaceCar(double radius, double mass, Vector2 position, double angle, double traction, AnchorPane plane) {
         this.radius = radius;
         this.mass = mass;
         this.traction = traction;
@@ -24,6 +40,40 @@ public class RaceCar {
         this.velocity = new Vector2(0, 0);
         this.acceleration = new Vector2(0, 0);
         this.frontAngle = angle;
+
+        centerX = plane.getMaxWidth()/2;
+        centerY = plane.getMaxHeight()/2;
+
+        double width = 60; double height = 32;
+
+        this.sprite = new Rectangle(centerX-width/2,centerY-height/2,width,height); // x, y, width, height
+        this.sprite.setFill(Color.LIGHTBLUE);
+
+        this.velocityXDebugLine = new Line(centerX,centerY,0,0);
+        this.velocityYDebugLine = new Line(centerX,centerY,0,0);
+        this.LookDirectionDebugLine = new Line(centerX,centerY,0,0);
+        this.velocityXDebugLine.setStroke(Color.RED);
+        this.velocityYDebugLine.setStroke(Color.RED);
+        this.LookDirectionDebugLine.setStroke(Color.BLUE);
+        plane.getChildren().addAll(this.sprite,velocityXDebugLine,velocityYDebugLine,LookDirectionDebugLine);
+    }
+
+    public RaceCar updateSpriteRotation() {
+        this.sprite.setRotate(this.frontAngle*360/(Math.TAU));
+        this.velocityXDebugLine.setStartX(centerX);
+        this.velocityYDebugLine.setStartX(centerX);
+        this.LookDirectionDebugLine.setStartX(centerX);
+        this.velocityXDebugLine.setStartY(centerY);
+        this.velocityYDebugLine.setStartY(centerY);
+        this.LookDirectionDebugLine.setStartY(centerY);
+
+        this.velocityXDebugLine.setEndX(centerX+10*velocity.getX());
+        this.velocityYDebugLine.setEndX(centerX);
+        this.LookDirectionDebugLine.setEndX(centerX+10*Vector2.fromAngle(frontAngle,10).getX());
+        this.velocityXDebugLine.setEndY(centerY);
+        this.velocityYDebugLine.setEndY(centerY+10*velocity.getY());
+        this.LookDirectionDebugLine.setEndY(centerY+10*Vector2.fromAngle(frontAngle,10).getY());
+        return this;
     }
 
     public double getRadius() {
@@ -63,13 +113,17 @@ public class RaceCar {
     }
 
     public void update(double deltaTime) {
-        Vector2 F = Vector2.fromAngle(frontAngle, 1.0);
-        double dot = velocity.getX() * F.getX() + velocity.getY() * F.getY();
-        Vector2 V_parallel = new Vector2(F.getX() * dot, F.getY() * dot);
-        Vector2 V_perpendicular = Vector2.sub(new Vector2(velocity), V_parallel);
+        Vector2 F = Vector2.fromAngle(frontAngle, 1.0); // What direction is the front?
+
+        // Forward acceleration: scalar -> Vector
         Vector2 a_long_desired = new Vector2(F.getX() * requestedLongitudinalAccel, F.getY() * requestedLongitudinalAccel);
-        Vector2 a_lat_desired = new Vector2(V_perpendicular.getX() * (-GRIP_FACTOR), V_perpendicular.getY() * (-GRIP_FACTOR));
-        Vector2 a_desired = Vector2.add(a_long_desired, a_lat_desired);
+
+//        double dot = velocity.getX() * F.getX() + velocity.getY() * F.getY();
+//        Vector2 V_parallel = new Vector2(F.getX() * dot, F.getY() * dot);
+//        Vector2 V_perpendicular = Vector2.sub(new Vector2(velocity), V_parallel);
+//        Vector2 a_lat_desired = new Vector2(V_perpendicular.getX() * (-GRIP_FACTOR), V_perpendicular.getY() * (-GRIP_FACTOR));
+//        Vector2 a_desired = Vector2.add(a_long_desired, a_lat_desired);
+        Vector2 a_desired = a_long_desired;
         double max_accel = traction * currentSurfaceFriction * BASE_MAX_ACCEL;
         double driftCoefficient = getDriftCoefficient();
         double effective_max_accel = max_accel * (1.0 - driftCoefficient * 0.8);
@@ -83,15 +137,37 @@ public class RaceCar {
         velocity.move(acceleration.getX() * deltaTime, acceleration.getY() * deltaTime);
         position.move(velocity.getX() * deltaTime, velocity.getY() * deltaTime);
         requestedLongitudinalAccel = 0.0;
+        acceleration.set(0,0);
     }
 
     public double getDriftCoefficient() {
-        double speed = velocity.magnitude();
+        // Calcualte the drifting coeffecient to reduce maximum acceleration (Get the speed in which tyres spin out)
+        double speed = getSpeed();
         if (speed < 1e-6) {
             return 0;
         }
         Vector2 F = Vector2.fromAngle(frontAngle, 1.0);
         double cross = velocity.dot(F);
         return Math.abs(cross) / speed;
+    }
+
+    public Vector2 getPosition(){
+        return position;
+    }
+
+    public double getSpeed() {
+        return velocity.magnitude();
+    }
+
+    public Node getSprite() {
+        return sprite;
+    }
+
+    public void setFurthestTraveledRoad(RoadSegment furthestTraveledRoad) {
+        this.furthestTraveledRoad = furthestTraveledRoad;
+    }
+
+    public RoadSegment getFurthestTraveledRoad() {
+        return this.furthestTraveledRoad;
     }
 }
