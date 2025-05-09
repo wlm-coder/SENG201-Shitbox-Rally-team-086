@@ -9,11 +9,11 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.OpeningScreen">
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1002.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.OpeningScreen">
     <columnConstraints>
-        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        <ColumnConstraints hgrow="SOMETIMES" maxWidth="390.2857360839844" minWidth="10.0" prefWidth="338.2857360839844" />
-        <ColumnConstraints hgrow="SOMETIMES" maxWidth="193.71429443359375" minWidth="9.714263916015625" prefWidth="61.714263916015625" />
+        <ColumnConstraints hgrow="SOMETIMES" maxWidth="1306.571533203125" minWidth="10.0" prefWidth="692.2856096540179" />
+        <ColumnConstraints hgrow="SOMETIMES" maxWidth="1506.2857469831195" minWidth="10.0" prefWidth="534.1429617745537" />
+        <ColumnConstraints hgrow="SOMETIMES" maxWidth="810.7142857142858" minWidth="9.714263916015625" prefWidth="692.4287109375" />
     </columnConstraints>
     <rowConstraints>
         <RowConstraints maxHeight="202.99999237060547" minHeight="10.0" prefHeight="107.714293888637" vgrow="SOMETIMES" />
