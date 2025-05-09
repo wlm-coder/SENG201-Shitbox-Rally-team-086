@@ -12,8 +12,8 @@
 <GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.OpeningScreen">
     <columnConstraints>
         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        <ColumnConstraints hgrow="SOMETIMES" maxWidth="390.2857360839844" minWidth="10.0" prefWidth="338.2857360839844" />
+        <ColumnConstraints hgrow="SOMETIMES" maxWidth="193.71429443359375" minWidth="9.714263916015625" prefWidth="61.714263916015625" />
     </columnConstraints>
     <rowConstraints>
         <RowConstraints maxHeight="202.99999237060547" minHeight="10.0" prefHeight="107.714293888637" vgrow="SOMETIMES" />
@@ -21,16 +21,18 @@
         <RowConstraints maxHeight="202.99999237060547" minHeight="10.0" prefHeight="49.42857142857143" vgrow="SOMETIMES" />
         <RowConstraints maxHeight="180.71427263532365" minHeight="10.0" prefHeight="46.0" vgrow="SOMETIMES" />
         <RowConstraints maxHeight="145.28570665631975" minHeight="10.0" prefHeight="65.71429879324779" vgrow="SOMETIMES" />
-        <RowConstraints maxHeight="136.14287458147322" minHeight="10.0" prefHeight="50.85712977818082" vgrow="SOMETIMES" />
-        <RowConstraints maxHeight="136.14287458147322" minHeight="10.0" prefHeight="110.42858014787947" vgrow="SOMETIMES" />
+        <RowConstraints maxHeight="136.14287458147322" minHeight="10.0" prefHeight="83.1428636823382" vgrow="SOMETIMES" />
+        <RowConstraints maxHeight="136.14287458147322" minHeight="10.0" prefHeight="34.57142203194752" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="136.14287458147322" minHeight="10.0" prefHeight="110.42858014787947" vgrow="SOMETIMES" />
     </rowConstraints>
     <children>
-        <TextField fx:id="Username_input" alignment="CENTER" promptText="Enter Your Name" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-        <Slider blockIncrement="1.0" majorTickUnit="1.0" max="15.0" min="5.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="10.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-        <Button fx:id="Start_button" mnemonicParsing="false" onMousePressed="#User_init" text="GO!" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.valignment="CENTER" />
-        <Label alignment="CENTER" contentDisplay="CENTER" text="Number of Races" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+        <TextField fx:id="Username_input" alignment="CENTER" prefHeight="25.0" prefWidth="347.0" promptText="Enter Your Name" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        <Slider fx:id="raceNumber" blockIncrement="1.0" majorTickUnit="1.0" max="15.0" min="5.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="10.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+        <Button fx:id="Start_button" mnemonicParsing="false" onMousePressed="#User_init" text="GO!" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER" />
+        <Label alignment="CENTER" contentDisplay="CENTER" text="Number of Races" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="3" />
         <Label text="Name" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
         <Label alignment="CENTER" text="GAME NAME" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
       <ChoiceBox fx:id="ChoiceBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
+      <Label fx:id="popup" alignment="TOP_CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="209.0" text="Label" textAlignment="CENTER" textFill="RED" GridPane.columnIndex="1" GridPane.rowIndex="6" />
     </children>
 </GridPane>

@@ -4,9 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
@@ -23,10 +21,14 @@ public class OpeningScreen implements Initializable {
     @FXML
     private Button Start_button;
 
+
+    @FXML
+    private Slider raceNumber;
     @FXML
     private TextField Username_input;
 
-
+    @FXML
+    private Label popup;
 
 
     @FXML
@@ -40,17 +42,17 @@ public class OpeningScreen implements Initializable {
     @FXML
     void User_init(MouseEvent event) throws IOException {
         if ((Username_input.getText().length()<5) || (Username_input.getText().length()>15)) {
-            Start_button.setText("Please enter a Username Between 5 and 15 characters");
+            popup.setText("Please enter a Username Between 5 and 15 characters");
         }
         else if (ChoiceBox.getValue().equals("Difficulty")) {
-            Start_button.setText("Please enter a Difficulty");
+            popup.setText("Please enter a Difficulty");
         }
         else {
 
 
-            DataServiceController.Init_Go(Username_input.getText(),difficutly_int);
+            DataServiceController.Init_Go(Username_input.getText(),difficutly_int, (int) raceNumber.getValue());
             SceneSwitcher.switchToGarage((Stage)((Node)event.getSource()).getScene().getWindow());
-            Start_button.setText("Works!!!");
+            popup.setText("Works!!!");
         }
     }
     private void Dif_button(ActionEvent event) {
@@ -60,7 +62,9 @@ public class OpeningScreen implements Initializable {
     }
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        popup.setText("");
+        ChoiceBox.setValue("Difficulty");
         ChoiceBox.getItems().addAll(difficulty);
-        ChoiceBox.setOnAction(this::Dif_button);
+        ChoiceBox.setOnAction((this::Dif_button));
     }
 }

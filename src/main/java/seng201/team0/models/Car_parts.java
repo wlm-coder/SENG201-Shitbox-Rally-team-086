@@ -2,6 +2,8 @@ package seng201.team0.models;
 
 import javafx.scene.image.Image;
 
+import java.util.List;
+
 public interface Car_parts {
     public String Get_Name();
     String Get_image();
@@ -10,7 +12,11 @@ public interface Car_parts {
     int Get_Sell_Price();
     int Get_Weight();
     boolean Is_Bought();
+    void Buy();
+    void Sell();
     void Change_Linked_car(Car car);
+    Car Get_Linked_car();
+    public List<String> get_stat_string();
 
 
 
