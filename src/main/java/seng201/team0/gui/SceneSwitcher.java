@@ -30,6 +30,7 @@ public class SceneSwitcher {
     }
 
     public static void switchToRace(Stage Import) throws IOException {
+        System.out.println("SWITCHING TO RACE! VROM VROM");
         FXMLLoader fxmlLoader = new FXMLLoader(SceneSwitcher.class.getResource("/fxml/race.fxml"));
         root = fxmlLoader.load(); // Load root via the FXMLLoader instance
         stage = Import;

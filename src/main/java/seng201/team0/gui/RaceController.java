@@ -87,6 +87,10 @@ public class RaceController implements Initializable {
     private void load() {
         System.out.println("Loading RaceController");
 
+        if (plane == null) {
+            throw new RuntimeException("AnchorPane plane cannot be null!");
+        }
+
         this.screenSize = new Vector2(800,800);
         this.screenCenter = new Vector2(screenSize.getX()/2,screenSize.getY()/2);
 

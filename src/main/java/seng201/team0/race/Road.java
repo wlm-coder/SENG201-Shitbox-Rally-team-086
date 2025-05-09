@@ -14,6 +14,10 @@ public class Road {
     private final ArrayList<RoadSegment> roads;
 
     public Road(ArrayList<Vector2> nodes, AnchorPane plane, double roadRadius){
+        if (plane == null) {
+            throw new RuntimeException("AnchorPane plane cannot be null!");
+        }
+
         this.plane = plane;
         this.nodes = nodes;
         this.roads = new ArrayList<RoadSegment>(nodes.size()-1);
