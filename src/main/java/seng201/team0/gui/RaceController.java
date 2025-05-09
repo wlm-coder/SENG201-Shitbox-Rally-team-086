@@ -1,9 +1,6 @@
 package seng201.team0.gui;
 
-import seng201.team0.race.RaceCar;
-import seng201.team0.race.Road;
-import seng201.team0.race.RoadSegment;
-import seng201.team0.race.Vector2;
+import seng201.team0.race.*;
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -38,11 +35,13 @@ public class RaceController implements Initializable {
     Road trackRoute;
     RaceCar raceCar;
 
-    boolean w_pressed = false;
-    boolean s_pressed = false;
-    boolean a_pressed = false;
-    boolean d_pressed = false;
-    boolean shift_pressed = false;
+    private boolean w_pressed = false;
+    private boolean s_pressed = false;
+    private boolean a_pressed = false;
+    private boolean d_pressed = false;
+    private boolean shift_pressed = false;
+    private boolean y_pressed = false;
+    private boolean n_pressed = false;
 
     public void pressed(KeyEvent keyEvent) {
         System.out.println("Pressed");
@@ -52,6 +51,8 @@ public class RaceController implements Initializable {
             case A -> a_pressed = true;
             case D -> d_pressed = true;
             case SHIFT -> shift_pressed = true;
+            case Y -> y_pressed = true;
+            case N -> n_pressed = true;
         }
 
         System.out.println(keyEvent.getCode().getChar());
@@ -96,30 +97,32 @@ public class RaceController implements Initializable {
 
         lastNano = System.nanoTime();
         ArrayList<Vector2> points = new ArrayList<Vector2>();
-        points.add(new Vector2(0, 0));
-        points.add(new Vector2(1600, 1000));
-        points.add(new Vector2(1570, 1186));
-        points.add(new Vector2(1486, 1352));
-        points.add(new Vector2(1352, 1486));
-        points.add(new Vector2(1186, 1570));
-        points.add(new Vector2(1000, 1600));
-        points.add(new Vector2(814, 1570));
-        points.add(new Vector2(648, 1486));
-        points.add(new Vector2(514, 1352));
-        points.add(new Vector2(430, 1186));
-        points.add(new Vector2(400, 1000));
-        points.add(new Vector2(430, 814));
-        points.add(new Vector2(514, 648));
-        points.add(new Vector2(648, 514));
-        points.add(new Vector2(814, 430));
-        points.add(new Vector2(1000, 400));
-        points.add(new Vector2(1186, 430));
-        points.add(new Vector2(1352, 514));
-        points.add(new Vector2(1486, 648));
-        points.add(new Vector2(1570, 814));
+        ArrayList<Material> materials = new ArrayList<Material>();
+        points.add(new Vector2(0, 0)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(514, 648)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(648, 514)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(814, 430)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(1000, 400)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(1186, 430)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(1352, 514)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(1486, 648)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(1570, 814)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(1600, 1000)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(1570, 1186)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(1486, 1352)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(1352, 1486)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(1186, 1570)); materials.add(Material.GRAVEL);
+        points.add(new Vector2(1000, 1600)); materials.add(Material.GRAVEL);
+        points.add(new Vector2(814, 1570)); materials.add(Material.DIRT);
+        points.add(new Vector2(648, 1486)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(514, 1352)); materials.add(Material.DIRT);
+        points.add(new Vector2(430, 1186)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(400, 1000)); materials.add(Material.DIRT);
+        points.add(new Vector2(430, 814)); materials.add(Material.GRAVEL);
 
         this.trackRoute = new Road(
                 points,
+                materials,
                 plane,
                 80d
         );
