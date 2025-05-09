@@ -23,4 +23,13 @@ public class SceneSwitcher {
         stage.show();
     }
 
+    public static void switchToRace(Stage Import) throws IOException {
+        root = FXMLLoader.load(SceneSwitcher.class.getResource("/fxml/race.fxml"));
+        stage = Import;
+
+        scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+    }
+
 }
