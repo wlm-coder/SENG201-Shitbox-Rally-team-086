@@ -7,6 +7,7 @@ import javafx.scene.shape.Rectangle;
 public class RoadSegment extends Line2{
     final double radius;
     final double nodeLength;
+    private final int road_id;
     private Material material;
 
     // Sprite/render
@@ -14,9 +15,10 @@ public class RoadSegment extends Line2{
     private final Circle circle1Sprite;
     private final Circle circle2Sprite;
 
-    public RoadSegment(Vector2 pt1, Vector2 pt2, double radius, Material material,
+    public RoadSegment(int road_id, Vector2 pt1, Vector2 pt2, double radius, Material material,
                        Rectangle rectangleSprite, Circle circle1Sprite, Circle circle2Sprite) {
         super(pt1, pt2);
+        this.road_id = road_id;
         this.radius = radius;
         this.material = material;
         this.nodeLength = Vector2.distance(pt1, pt2);
@@ -71,4 +73,7 @@ public class RoadSegment extends Line2{
         return this;
     }
 
+    public int getRoad_id(){
+        return this.road_id;
+    }
 }

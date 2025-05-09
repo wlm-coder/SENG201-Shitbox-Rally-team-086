@@ -13,7 +13,7 @@ public class Road {
     private final ArrayList<Vector2> nodes;
     private final ArrayList<RoadSegment> roads;
 
-    public Road(ArrayList<Vector2> nodes, ArrayList<Material> materials, AnchorPane plane, double roadRadius){
+    public Road(ArrayList<Vector2> nodes, AnchorPane plane, ArrayList<Material> materials, double roadRadius){
         if (plane == null) {
             throw new RuntimeException("AnchorPane plane cannot be null!");
         }
@@ -32,7 +32,7 @@ public class Road {
             Circle circle2 = new Circle(node2.getX(), node2.getY(), roadRadius);
             plane.getChildren().addAll(rect, circle1, circle2);
             Material roadMaterial = materials.get(i);
-            this.roads.add(new RoadSegment(node1, node2, roadRadius, roadMaterial, rect, circle1, circle2));
+            this.roads.add(new RoadSegment(i,node1, node2, roadRadius, roadMaterial, rect, circle1, circle2));
         }
     }
 
@@ -59,5 +59,9 @@ public class Road {
         }
 
         return closestSegment;
+    }
+
+    public RoadSegment getRoadSegment(int i) {
+        return this.roads.get(i);
     }
 }

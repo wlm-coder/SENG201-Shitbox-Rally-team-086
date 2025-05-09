@@ -7,6 +7,9 @@ import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 
 public class RaceCar {
+    // Other stuff references (reduce arguements in methods)
+    private final Road road;
+
     //Basic physics
     private final double radius;
     private final double mass;
@@ -32,7 +35,7 @@ public class RaceCar {
     private static final double BASE_MAX_ACCEL = 10.0;
     private static final double GRIP_FACTOR = 10.0;
 
-    public RaceCar(double radius, double mass, Vector2 position, double angle, double traction, AnchorPane plane) {
+    public RaceCar(double radius, double mass, Vector2 position, double angle, double traction, AnchorPane plane, Road road) {
         this.radius = radius;
         this.mass = mass;
         this.traction = traction;
@@ -40,6 +43,9 @@ public class RaceCar {
         this.velocity = new Vector2(0, 0);
         this.acceleration = new Vector2(0, 0);
         this.frontAngle = angle;
+
+        this.road = road;
+        this.furthestTraveledRoad = road.getRoadSegment(0);
 
         centerX = plane.getMaxWidth()/2;
         centerY = plane.getMaxHeight()/2;
@@ -118,11 +124,6 @@ public class RaceCar {
         // Forward acceleration: scalar -> Vector
         Vector2 a_long_desired = new Vector2(F.getX() * requestedLongitudinalAccel, F.getY() * requestedLongitudinalAccel);
 
-//        double dot = velocity.getX() * F.getX() + velocity.getY() * F.getY();
-//        Vector2 V_parallel = new Vector2(F.getX() * dot, F.getY() * dot);
-//        Vector2 V_perpendicular = Vector2.sub(new Vector2(velocity), V_parallel);
-//        Vector2 a_lat_desired = new Vector2(V_perpendicular.getX() * (-GRIP_FACTOR), V_perpendicular.getY() * (-GRIP_FACTOR));
-//        Vector2 a_desired = Vector2.add(a_long_desired, a_lat_desired);
         Vector2 a_desired = a_long_desired;
         double max_accel = traction * currentSurfaceFriction * BASE_MAX_ACCEL;
         double driftCoefficient = getDriftCoefficient();
@@ -135,9 +136,17 @@ public class RaceCar {
             acceleration.set(a_desired);
         }
         velocity.move(acceleration.getX() * deltaTime, acceleration.getY() * deltaTime);
+        velocity.scale(1-.01*deltaTime);
         position.move(velocity.getX() * deltaTime, velocity.getY() * deltaTime);
         requestedLongitudinalAccel = 0.0;
         acceleration.set(0,0);
+
+        // Check if the car has reached the next road segment
+        RoadSegment closestRoad = this.road.getClosestRoadToPosition(this.position);
+        if (closestRoad.getRoad_id() == this.furthestTraveledRoad.getRoad_id() + 1) {
+            this.furthestTraveledRoad = closestRoad;
+            System.out.println("Car is now at road: " + closestRoad.getRoad_id());
+        }
     }
 
     public double getDriftCoefficient() {
