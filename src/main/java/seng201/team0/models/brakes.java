@@ -1,12 +1,15 @@
 package seng201.team0.models;
 
 import javafx.scene.image.Image;
+import seng201.team0.gui.DataServiceController;
+
+import java.util.List;
 
 public class brakes implements Car_parts{
 
     private final String name;
     private final String flavourtext;
-    private Car Linked_car = null;
+    private Car Linked_car = DataServiceController.Stock_Car;
 private String image;
     private final int buy_price;
     private final int sell_price;
@@ -35,4 +38,15 @@ private String image;
     public long get_decel_mod(){return decel_mod;}
     public void Change_Linked_car(Car car){Linked_car = car;}
     public String Get_image(){return image;}
+    public void Buy(){is_bought = true;}
+    public void Sell(){is_bought = false;}
+    public Car Get_Linked_car(){try{return Linked_car;}catch(NullPointerException e){return DataServiceController.Stock_Car;}}
+    @Override
+    public List<String> get_stat_string(){
+        String bought = "bought: ".concat(String.valueOf(is_bought));
+        String car = "Is on: ".concat(String.valueOf(Get_Linked_car().getCarname()));
+        String weight = "weight: ".concat(String.valueOf(Get_Weight()));
+        String decel = "Decelleration: ".concat(String.valueOf(get_decel_mod()));
+        return List.of(bought, car, weight, decel);
+    }
 }

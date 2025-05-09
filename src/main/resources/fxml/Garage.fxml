@@ -27,7 +27,7 @@
    <children>
       <ImageView fx:id="Reference_Image" fitHeight="319.0" fitWidth="556.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
          <image>
-            <Image url="/Materials/Mirage_image.png" />
+            <Image url="@../Materials/Mirage_image.png" />
          </image></ImageView>
       <ButtonBar prefHeight="90.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="CENTER">
         <buttons>
@@ -40,17 +40,14 @@
         <items>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
                <children>
-                  <Label fx:id="Stats" alignment="TOP_LEFT" prefHeight="137.0" prefWidth="85.0" text="stats" wrapText="true">
-                     <font>
-                        <Font size="11.0" />
-                     </font></Label>
+                  <ListView fx:id="stats" layoutX="-4.0" prefHeight="137.0" prefWidth="110.0" />
                </children>
             </AnchorPane>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="170.0" prefWidth="108.0">
                <children>
                   <Label fx:id="Flavour_txt" alignment="TOP_LEFT" graphicTextGap="3.0" layoutX="-2.0" layoutY="5.0" prefHeight="168.0" prefWidth="110.0" text="flavour text" wrapText="true">
                      <font>
-                        <Font size="11.0" />
+                        <Font size="10.0" />
                      </font></Label>
                </children>
             </AnchorPane>
@@ -60,7 +57,7 @@
         <items>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
                <children>
-                  <Label fx:id="Current_Car" layoutX="151.0" layoutY="27.0" text="Current car" />
+                  <Label fx:id="Current_Car" alignment="CENTER" contentDisplay="CENTER" layoutX="60.0" layoutY="26.0" prefHeight="17.0" prefWidth="211.0" text="Current car" textAlignment="CENTER" />
                </children>
             </AnchorPane>
         </items>
@@ -80,5 +77,6 @@
         </items>
       </SplitPane>
       <Label fx:id="MONEYYYYYY" text="MONEY" />
+      <Label fx:id="racesRemaining" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="113.0" text="Label" textAlignment="CENTER" GridPane.columnIndex="2" />
    </children>
 </GridPane>

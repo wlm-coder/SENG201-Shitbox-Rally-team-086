@@ -3,6 +3,8 @@ package seng201.team0.models;
 import seng201.team0.gui.DataServiceController;
 import seng201.team0.services.Username;
 
+import java.util.List;
+
 public class Car {
     // internal(non linked) numbers
     private final String Carname;
@@ -54,7 +56,7 @@ public class Car {
     }
 
     // basic returns
-    public String getCarname() {return Carname;}
+    public String getCarname() {try{return Carname;}catch (NullPointerException e){return "No car";}}
     public float getBaseSpeed() {return BaseSpeed;}
     public float getBaseHandling() {return BaseHandling;}
     public float getBase_Off_road() {return base_Off_road;}
@@ -113,16 +115,32 @@ public float get_braking(){
         else{Is_Bought=false;}
     }
     public void change_part(Engine part){
-        Installed_engine.Change_Linked_car(null);Installed_engine= (Engine) part; Installed_engine.Change_Linked_car(Username.CurrentCar);}
-
+        Installed_engine.Change_Linked_car(DataServiceController.Stock_Car);
+        Installed_engine= (Engine) part;
+        Installed_engine.Change_Linked_car(Username.CurrentCar);}
     public void change_part(Suspension part){
-        Installed_Suspension.Change_Linked_car(null);Installed_Suspension=  part; Installed_Suspension.Change_Linked_car(Username.CurrentCar);}
+        Installed_Suspension.Change_Linked_car(DataServiceController.Stock_Car);Installed_Suspension=  part; Installed_Suspension.Change_Linked_car(Username.CurrentCar);}
     public void change_part(Tyres part){
-        Installed_tyres.Change_Linked_car(null);Installed_tyres=  part; Installed_tyres.Change_Linked_car(Username.CurrentCar);}
+        Installed_tyres.Change_Linked_car(DataServiceController.Stock_Car);Installed_tyres=  part; Installed_tyres.Change_Linked_car(Username.CurrentCar);}
     public void change_part(Fuel_tanks part){
-        Installed_fueltanks.Change_Linked_car(null);Installed_fueltanks=  part; Installed_fueltanks.Change_Linked_car(Username.CurrentCar);}
+        Installed_fueltanks.Change_Linked_car(DataServiceController.Stock_Car);Installed_fueltanks=  part; Installed_fueltanks.Change_Linked_car(Username.CurrentCar);}
     public void change_part(brakes part){
-        Installed_brakes.Change_Linked_car(null);Installed_brakes=  part; Installed_brakes.Change_Linked_car(Username.CurrentCar);}
+        Installed_brakes.Change_Linked_car(DataServiceController.Stock_Car);Installed_brakes=  part; Installed_brakes.Change_Linked_car(Username.CurrentCar);}
+// returning the final stats as a list for the garage
+    public List<String> get_stat_string(){
+        String owned = "Owned: ".concat(String.valueOf(isit_Bought()));
+        String weight = "weight: ".concat(String.valueOf(get_final_max_weight()));
+        String Handling = "Handling: ".concat(String.valueOf(get_final_handling()));
+        String fuel = "Tank size: ".concat(String.valueOf(get_final_fuel_tank_size()));
+        String speed = "Max Speed: ".concat(String.valueOf(get_final_max_speed()));
+        String accel = "Acceleration: ".concat(String.valueOf(get_final_max_accel()));
+        String brakes = "Braking: ".concat(String.valueOf(get_braking()));
+        String reliability = "Reliablility ".concat(String.valueOf(getBase_reliability()));
+        String on_road = "On road: ".concat(String.valueOf(get_final_on_road()));
+        String off_road = "Off road: ".concat(String.valueOf(get_final_off_road()));
+        return List.of(owned,weight,Handling,fuel,speed,accel,brakes,reliability,on_road,off_road);
 
+
+    }
 
 }

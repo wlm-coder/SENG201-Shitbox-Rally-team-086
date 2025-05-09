@@ -1,16 +1,19 @@
 package seng201.team0.models;
 
 import javafx.scene.image.Image;
+import seng201.team0.gui.DataServiceController;
+
+import java.util.List;
 
 public class Engine implements Car_parts{
     private final String name;
     private final String flavourtext;
-    private Car Linked_car = null;
+    private Car Linked_car = DataServiceController.Stock_Car;
     private String Image;
 
     private final int buy_price;
     private final int sell_price;
-    private boolean is_bought;
+    private boolean is_bought = false;
     private final int weight;
 
     private final float Accel_Mod;
@@ -43,6 +46,20 @@ public String Get_image(){return Image;}
     public float Get_Fuel_con_Mod(){return Fuel_con_mod;}
     public int Get_Speed_Mod(){return Speed_mod;}
     public void Change_Linked_car(Car car){Linked_car = car;}
+    public void Buy(){is_bought = true;}
+    public void Sell(){is_bought = false;}
+    public Car Get_Linked_car(){return Linked_car;}
+    @Override
+    public List<String> get_stat_string(){
+        String bought = "bought: ".concat(String.valueOf(is_bought));
+        String car = "Is on: ".concat(String.valueOf(Get_Linked_car().getCarname()));
+
+        String weight = "weight: ".concat(String.valueOf(Get_Weight()));
+        String speed = "Horsepower: ".concat(String.valueOf(Get_Speed_Mod()));
+        String fuel = "Fuel Efficiency: ".concat(String.valueOf(Get_Fuel_con_Mod()));
+        String accel = "Acceleration: ".concat(String.valueOf(Get_Accel_Mod()));
+        return List.of(bought, car, weight, speed, fuel, accel);
+    }
 
 
 }

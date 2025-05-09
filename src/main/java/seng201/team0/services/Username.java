@@ -1,5 +1,6 @@
 package seng201.team0.services;
 
+import seng201.team0.gui.DataServiceController;
 import seng201.team0.models.Car;
 
 public class Username {
@@ -7,8 +8,8 @@ public class Username {
     private String name;
     private int difficulty;
     private int no_of_races;
-    private int current_race_number=0;
-    public static Car CurrentCar = null;
+    private int current_race_number=1;
+    public static Car CurrentCar = DataServiceController.Stock_Car;
     private int money;
     private int Current_map_id;
     private int Current_map_time;
@@ -29,6 +30,7 @@ public class Username {
     public int getCurrent_map_time() {return Current_map_time;}
     public Car getCurrentCar() {
         return CurrentCar;}
+    public void change_current_car(Car car){CurrentCar=car;}
     // more complex return function
     public void difficulty_init(int difficulty){
         if (difficulty == 1){money = 1000;}

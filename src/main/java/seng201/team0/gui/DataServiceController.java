@@ -35,6 +35,8 @@ public class DataServiceController extends Application {
     public static Tyres Stock_Tyres = new Tyres("Stock Tyres", "stock Tyres", 0, 0, 0, 1, 1, "location");
     public static Fuel_tanks Stock_Fuel_Tanks = new Fuel_tanks("Stock Fuel tanks", "stock Fuel tanks", 0, 0, 0, 0, "location");
     public static brakes Stock_brakes = new brakes("Stock brakes", "stock brakes", 0, 0, 0, 1, "location");
+    // this is used in case the current car is null
+    public static Car Stock_Car = new Car("No car", "No car", 0, 0, 0, 0, 0, 0, 0, 0, 0, "location");
     // initialising all the CARS
     public static Car Quatro = new Car("Antons Quatro","Once a Group B legend, Now your friends main car. works most of the time, and still can rally the windy gravel farm roads you always dreamed about",
             100,100,100,100,50,100,100,100,100,"/Materials/quatro_garage.png");
