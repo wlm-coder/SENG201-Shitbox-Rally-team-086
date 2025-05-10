@@ -8,14 +8,14 @@ import java.util.List;
 public class Car {
     // internal(non linked) numbers
     private final String carName;
-    private final float baseSpeed;
-    private final float baseHandling;
-    private final float baseOffRoad;
-    private final float baseOnRoad;
+    private final double baseSpeed;
+    private final double baseHandling;
+    private final double baseOffRoad;
+    private final double baseOnRoad;
     private final int baseFuelTankSize;
-    private final float baseReliability;
+    private final double baseReliability;
     private final int baseWeight;
-    private float currentFuel;
+    private double currentFuel;
     //linked parts
     private Engine installedEngine;
     private Tyres installedTyres;
@@ -30,8 +30,8 @@ public class Car {
     private final String imagePath;
 
     //init
-    public Car(String carName, String flavourText, float BaseSpeed, float BaseHandling, float baseOffRoad, float baseOnRoad,
-               int baseFuelTankSize, float baseReliability, int baseWeight, int buyPrice, int sellPrice, String imagePath) {
+    public Car(String carName, String flavourText, double BaseSpeed, double BaseHandling, double baseOffRoad, double baseOnRoad,
+               int baseFuelTankSize, double baseReliability, int baseWeight, int buyPrice, int sellPrice, String imagePath) {
         //basic parts
         this.carName = carName;
         this.flavourText = flavourText;
@@ -57,12 +57,12 @@ public class Car {
 
     // basic returns
     public String getCarName() {try{return carName;}catch (NullPointerException e){return "No car";}}
-    public float getBaseSpeed() {return baseSpeed;}
-    public float getBaseHandling() {return baseHandling;}
-    public float getBaseOffRoad() {return baseOffRoad;}
-    public float getBaseOnRoad() {return baseOnRoad;}
+    public double getBaseSpeed() {return baseSpeed;}
+    public double getBaseHandling() {return baseHandling;}
+    public double getBaseOffRoad() {return baseOffRoad;}
+    public double getBaseOnRoad() {return baseOnRoad;}
     public int getBaseFuelTankSize() {return baseFuelTankSize;}
-    public float getBaseReliability() {return baseReliability;}
+    public double getBaseReliability() {return baseReliability;}
     public int getBaseWeight() {return baseWeight;}
     public String getImagePath() {return imagePath;}
     //garage returns
@@ -77,33 +77,33 @@ public class Car {
     public String getInstalled_suspension(){return installedSuspension.getName();}
     public String getInstalledBrakes(){return installedBrakes.getName();}
 //car final stat returns
-    public float getFinalMaxSpeed(){
+    public double getFinalMaxSpeed(){
         return (baseSpeed * installedEngine.getSpeedMod());
     }
-    public float getFinalMaxAccel(){
+    public double getFinalMaxAccel(){
         return (installedEngine.getAccelMod());
     }
     public int getFinalMaxWeight(){
         int max_weight = baseWeight + installedEngine.getWeight()+ installedBrakes.getWeight()+ installedFueltanks.getWeight()+ installedTyres.getWeight()+ installedSuspension.getWeight();
         return max_weight;}
 
-    public float getFinalOffRoad(){
+    public double getFinalOffRoad(){
         return getBaseOffRoad()* installedTyres.getOffRoadMod();
     }
-    public float getFinalOnRoad(){
+    public double getFinalOnRoad(){
         return getBaseOnRoad()* installedTyres.getOnRoadMod();
     }
 public int getFinalFuelTankSize(){
         return baseFuelTankSize + installedFueltanks.getFuelAdd();
 }
-public float getFinalHandling(){
+public double getFinalHandling(){
         return getBaseHandling()* installedSuspension.getHandlingMod();
 }
-public float getBraking(){
+public double getBraking(){
         return installedBrakes.getDecelMod();
 }
 // changable things
-    public void change_fuel_amounnt(float amount){
+    public void change_fuel_amounnt(double amount){
         currentFuel +=amount;
         if (currentFuel <=0){
             throw new GameOver("fuel is below zero, end race");
@@ -144,7 +144,8 @@ public float getBraking(){
         String reliability = "Reliablility ".concat(String.valueOf(getBaseReliability()));
         String on_road = "On road: ".concat(String.valueOf(getFinalOnRoad()));
         String off_road = "Off road: ".concat(String.valueOf(getFinalOffRoad()));
-        return List.of(owned,weight,Handling,fuel,speed,accel,brakes,reliability,on_road,off_road);
+        String range = "Range: ".concat(String.valueOf(getFinalFuelTankSize()*installedEngine.getFuelConMod())+" KM");
+        return List.of(owned,weight,Handling,fuel,range,speed,accel,brakes,reliability,on_road,off_road);
 
 
     }

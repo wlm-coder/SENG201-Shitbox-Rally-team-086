@@ -263,7 +263,7 @@ private void Switch_buttons(Car car){
         //switches all buttons and money for cars
     MONEYYYYYY.setText("Money: " +DataServiceController.User.getMoney()+"");
 
-    if (car.isitBought()){BuySell.setText("Sell");
+    if (car.isitBought()){BuySell.setText("Sell ("+car.getSellPrice()+")");
             RaceButton.setDisable(false);
             try{if(DataServiceController.User.getCurrentCar() == car) {
                 RaceButton.setText("Race");
@@ -275,7 +275,7 @@ private void Switch_buttons(Car car){
             catch(Exception e){
             RaceButton.setText("Select");
             BuySell.setDisable(false);}}
-        else {BuySell.setText("Buy");
+        else {BuySell.setText("Buy ("+car.getBuyPrice()+")");
             BuySell.setDisable(false);
             RaceButton.setText("Buy First");
         RaceButton.setDisable(true);}
@@ -285,7 +285,7 @@ private void Switch_buttons(Car_parts part){
         //switches the buttons and money for all car parts
         MONEYYYYYY.setText("Money: " +DataServiceController.User.getMoney()+"");
     if (part.isBought()){
-        BuySell.setText("Sell");
+        BuySell.setText("Sell ("+part.getSellPrice()+")");
         if ((part.getLinkedCar().equals(DataServiceController.User.getCurrentCar())&&! DataServiceController.User.getCurrentCar().equals(DataServiceController.Stock_Car)) ) {
             RaceButton.setText("Equipped");
             RaceButton.setDisable(true);
@@ -300,7 +300,7 @@ private void Switch_buttons(Car_parts part){
             Switch_item(part);
     }
     }
-    else {BuySell.setText("Buy");
+    else {BuySell.setText("Buy ("+part.getBuyPrice()+")");
         RaceButton.setDisable(true);
     RaceButton.setText("Buy First");
     BuySell.setDisable(false);}

@@ -19,10 +19,10 @@ public class Tyres implements Car_parts{
     private boolean isBought;
     private final int weight;
 
-    private final float onRoadMod;
-    private final float offRoadMod;
+    private final double onRoadMod;
+    private final double offRoadMod;
 
-public Tyres(String tyre_name, String flavourtext, int buyPrice, int sellPrice, int weight, float onRoadMod, float offRoadMod, String image) {
+public Tyres(String tyre_name, String flavourtext, int buyPrice, int sellPrice, int weight, double onRoadMod, double offRoadMod, String image) {
     name = tyre_name;
     this.flavourtext = flavourtext;
     this.buyPrice = buyPrice;
@@ -44,8 +44,8 @@ public Tyres(String tyre_name, String flavourtext, int buyPrice, int sellPrice, 
         linkedCar = car;}
     public Car getLinkedCar(){try{return linkedCar;}catch(NullPointerException e){return DataServiceController.Stock_Car;}}
 
-    public float getOnRoadMod() {return onRoadMod;}
-    public float getOffRoadMod() {return offRoadMod;}
+    public double getOnRoadMod() {return onRoadMod;}
+    public double getOffRoadMod() {return offRoadMod;}
 public String getImage(){return image;}
     public void buy(){
         isBought = true;}
