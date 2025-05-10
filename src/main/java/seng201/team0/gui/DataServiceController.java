@@ -11,9 +11,11 @@ import seng201.team0.services.Username;
 import java.io.IOException;
 
 /**
- * This Controls all of the incoming and outcoming data instead of passing it from scene to scene.
- * makes life a whole lot easier when dealing with the usenames and such
- *
+ * Data Service Controller, or DSC
+ * Controls all of the incoming and outcoming data instead of passing it from scene to scene.
+ * makes life a whole lot easier when dealing with the usenames and such, as its only init'ed once
+ * at the start and can be modified by any scene
+ * @author sam
  */
 
 
@@ -98,11 +100,14 @@ public class DataServiceController extends Application {
 
     //any other things that will be initialised
     public static Username User;
-    public static garage_Services garageServices = new garage_Services();
+    public static GarageServices garageServices = new GarageServices();
 
 
-
-
+    /**
+     * this is where the actual app is loaded from when its passed from APP
+     * @param primaryStage
+     * @throws IOException
+     */
     @Override
     public void start(Stage primaryStage) throws IOException {
 
@@ -113,13 +118,20 @@ public class DataServiceController extends Application {
         baseController.init(primaryStage);
 
         primaryStage.setTitle("Shitbox Rally");
-        Scene scene = new Scene(root, 600, 400);
+        Scene scene = new Scene(root, 960, 540);
         primaryStage.setScene(scene);
         primaryStage.show();
 
 
     }
-public static void Init_Go(String Username, int Difficutly, int races) {
+
+    /**
+     * Initialsied the Users account to be acseesed through the DSC
+     * @param Username
+     * @param Difficutly
+     * @param races
+     */
+    public static void Init_Go(String Username, int Difficutly, int races) {
     User = new Username(Username, Difficutly, races);
 
 

@@ -13,6 +13,12 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * the Opening Screen. thats it. picks your name, difficuly and number of races.
+ *
+ *
+ */
+
 public class OpeningScreen implements Initializable {
     private int difficutly_int=0;
     private String[] difficulty = {"Easy","Medium","Hard"};

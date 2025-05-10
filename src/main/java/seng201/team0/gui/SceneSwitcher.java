@@ -12,14 +12,17 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.event.Event;
 import seng201.team0.gui.RaceController;
-
+/**HOW THIS WORKS: copy and paste the code, swap the name and the FXML directory to what you want, and put "(Stage)((Node)event.getSource()).getScene().getWindow()" as the import on the other side(VERY IMPORTANT)
+ /* if you dont it will just create a new window instead of replacing it
+ /*all of these methods are pretty self explanatory, so just follow what they say
+ */
 public class SceneSwitcher {
-    //HOW THIS WORKS: copy and paste the code, swap the name and the FXML directory to what you want, and put "(Stage)((Node)event.getSource()).getScene().getWindow()" as the import on the other side(VERY IMPORTANT)
-    // if you dont it will just create a new window instead of replacing it
+
     private static Stage stage;
     private static Scene scene;
     private static Parent root;
     public static void switchToGarage(Stage Import) throws IOException {
+        //switches to garage
         root = FXMLLoader.load(SceneSwitcher.class.getResource("/fxml/Garage.fxml"));
         stage = Import;
         scene = new Scene(root, 1920, 1080);
@@ -30,12 +33,13 @@ public class SceneSwitcher {
     }
 
     public static void switchToRace(Stage Import) throws IOException {
+        //switches to the fun race bit
         System.out.println("SWITCHING TO RACE! VROM VROM");
         FXMLLoader fxmlLoader = new FXMLLoader(SceneSwitcher.class.getResource("/fxml/race.fxml"));
         root = fxmlLoader.load(); // Load root via the FXMLLoader instance
         stage = Import;
 
-        scene = new Scene(root, 1920, 1080);
+        scene = new Scene(root, 960, 540);
         stage.setFullScreen(true);
         stage.setResizable(false);
 

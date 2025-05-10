@@ -12,21 +12,22 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.beans.value.ObservableValue;
 import javafx.stage.Stage;
-import seng201.team0.gui.DataServiceController;
 
 import seng201.team0.models.*;
-import seng201.team0.services.Username;
 
 
 import java.io.IOException;
 import java.net.URL;
-import java.sql.Ref;
 import java.util.List;
 import java.util.Objects;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
 
-
+/**
+ * The main Garage controller. a lot of stuff is directly done here
+ * instead of dealing with the service as its a new one every time you load it
+ * if stuff needs to be permanant its stored throught the DSC and all its services
+ */
 
 public class GarageController implements Initializable {
     enum parts {car, engine, suspension, fuel_tanks, tyres, brakes}
@@ -66,15 +67,15 @@ public class GarageController implements Initializable {
 
 
     // for all of the various part options
-    private garage_Services services = DataServiceController.garageServices;
+    private GarageServices services = DataServiceController.garageServices;
     private final String[] parts_picker_list = {"Cars", "Engines", "Suspension", "Fuel Tanks", "Tyres", "Brakes"};
     //these are directly linked on purpose as there is a new garage created every time, but the parts lists stay the same.
-public List<Car> Cars_List = services.Cars_List;
-public List<Suspension> Suspension_List = services.Suspension_List;
-public List<Fuel_tanks> Fuel_tanks_list = services.Fuel_tanks_list;
-public List<Engine> Engine_List = services.Engine_List;
-public List<brakes> Brakes_list = services.Brakes_list;
-public List<Tyres> Tyres_list = services.Tyres_list;
+public List<Car> Cars_List = services.carList;
+public List<Suspension> Suspension_List = services.suspensionList;
+public List<Fuel_tanks> Fuel_tanks_list = services.fuelTanksList;
+public List<Engine> Engine_List = services.engineList;
+public List<brakes> Brakes_list = services.brakesList;
+public List<Tyres> Tyres_list = services.tyresList;
  private List<String> Picker_List;
  private parts Part_Type;
 //this one is just used for quickly saving the part info if its not the car
@@ -86,10 +87,10 @@ private Car_parts temp_part;
 
     @Override
 public void initialize(URL url, ResourceBundle resourceBundle) {
-        racesRemaining.setText(DataServiceController.User.getCurrent_race_number()+"/"+DataServiceController.User.getNo_of_races());
+        racesRemaining.setText(DataServiceController.User.getCurrentRaceNumber()+"/"+DataServiceController.User.getNoOfRaces());
         MONEYYYYYY.setText("Money: " +DataServiceController.User.getMoney());
-        Current_Car.setText("Current Car: " + DataServiceController.User.getCurrentCar().getCarname());
-        imagePathString = DataServiceController.Mirage.getImage_path();
+        Current_Car.setText("Current Car: " + DataServiceController.User.getCurrentCar().getCarName());
+        imagePathString = DataServiceController.Mirage.getImagePath();
         System.out.println(Reference_Image.getImage().getUrl());
         RaceButton.setDisable(true);
         BuySell.setDisable(true);
@@ -102,14 +103,14 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
             @Override
             public void changed(ObservableValue<? extends String> arg0, String arg1, String arg2) {
                 if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Cars")) {
-                    Picker_List = Cars_List.stream().map(Car::getCarname).collect(Collectors.toList());
+                    Picker_List = Cars_List.stream().map(Car::getCarName).collect(Collectors.toList());
                     Typre_Picker.getItems().clear();
                     Typre_Picker.getItems().addAll(Picker_List);
                     Part_Type = parts.car;
                     Car_Preloader(Cars_List);
                 }
                 else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Engines")) {
-                    Picker_List = Engine_List.stream().map(Engine::Get_Name).collect(Collectors.toList());
+                    Picker_List = Engine_List.stream().map(Engine::getName).collect(Collectors.toList());
                     Typre_Picker.getItems().clear();
                     Typre_Picker.getItems().addAll(Picker_List);
                     Part_Type = parts.engine;
@@ -117,7 +118,7 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
 
                 }
                 else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Suspension")) {
-                    Picker_List = Suspension_List.stream().map(Suspension::Get_Name).collect(Collectors.toList());
+                    Picker_List = Suspension_List.stream().map(Suspension::getName).collect(Collectors.toList());
                     Typre_Picker.getItems().clear();
                     Typre_Picker.getItems().addAll(Picker_List);
                     Part_Type = parts.suspension;
@@ -125,21 +126,21 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
 
                 }
                 else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Fuel Tanks")) {
-                    Picker_List = Fuel_tanks_list.stream().map(Fuel_tanks::Get_Name).collect(Collectors.toList());
+                    Picker_List = Fuel_tanks_list.stream().map(Fuel_tanks::getName).collect(Collectors.toList());
                     Typre_Picker.getItems().clear();
                     Typre_Picker.getItems().addAll(Picker_List);
                     Part_Type = parts.fuel_tanks;
                     Preloader(Fuel_tanks_list.getFirst());
                 }
                 else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Tyres")) {
-                    Picker_List = Tyres_list.stream().map(Tyres::Get_Name).collect(Collectors.toList());
+                    Picker_List = Tyres_list.stream().map(Tyres::getName).collect(Collectors.toList());
                     Typre_Picker.getItems().clear();
                     Typre_Picker.getItems().addAll(Picker_List);
                     Part_Type = parts.tyres;
                     Preloader(Tyres_list.getFirst());
                 }
                 else if (Objects.equals(Parts_Picker.getSelectionModel().getSelectedItem(), "Brakes")) {
-                    Picker_List = Brakes_list.stream().map(brakes::Get_Name).collect(Collectors.toList());
+                    Picker_List = Brakes_list.stream().map(brakes::getName).collect(Collectors.toList());
                     Typre_Picker.getItems().clear();
                     Typre_Picker.getItems().addAll(Picker_List);
                     Part_Type = parts.brakes;
@@ -189,11 +190,11 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
     @FXML
     void BuySell(ActionEvent event) {
         if(Part_Type == parts.car){
-            services.buy_Item(Cars_List.get(Index_Pos));
+            services.buyItem(Cars_List.get(Index_Pos));
             Switch_buttons(Cars_List.get(Index_Pos));
             Switch_item(Cars_List.get(Index_Pos));
         }
-        else{services.buy_Item(temp_part);
+        else{services.buyItem(temp_part);
         Switch_item(temp_part);
         Switch_buttons(temp_part);}
 
@@ -202,8 +203,8 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
     void EquipRace(ActionEvent event) throws IOException {
         //first checks if its a car, if not it will think its a part and will equip it onto the current car
         if((Part_Type == parts.car) && RaceButton.getText().equals("Select")){
-            DataServiceController.User.change_current_car(Cars_List.get(Index_Pos));
-            Current_Car.setText("Current Car: " + DataServiceController.User.getCurrentCar().getCarname());
+            DataServiceController.User.changeCurrentCar(Cars_List.get(Index_Pos));
+            Current_Car.setText("Current Car: " + DataServiceController.User.getCurrentCar().getCarName());
             Switch_buttons(DataServiceController.User.getCurrentCar());
         }
         else if ((Part_Type == parts.car) && RaceButton.getText().equals("Race")){
@@ -242,25 +243,27 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
 
 
     }
-private void Switch_item(Car_parts part){
+    private void Switch_item(Car_parts part){
+        //switches all of the text stuff for car parts
     stats.getItems().clear();
-    stats.getItems().addAll(part.get_stat_string());
-    Flavour_txt.setText(part.Get_Flavour_Text());
-    Image thing = new Image(getClass().getResourceAsStream(part.Get_image()));
+    stats.getItems().addAll(part.getStatString());
+    Flavour_txt.setText(part.getFlavourText());
+    Image thing = new Image(getClass().getResourceAsStream(part.getImage()));
     Reference_Image.setImage(thing);
 }
 private void Switch_item(Car car){
+        //switches all of the text stuff for cars
     stats.getItems().clear();
-    stats.getItems().addAll(car.get_stat_string());
-    Flavour_txt.setText(car.getFlavour_text());
-    Image thing = new Image(getClass().getResourceAsStream(car.getImage_path()));
+    stats.getItems().addAll(car.getStatString());
+    Flavour_txt.setText(car.getFlavourText());
+    Image thing = new Image(getClass().getResourceAsStream(car.getImagePath()));
     Reference_Image.setImage(thing);
     }
 private void Switch_buttons(Car car){
         //switches all buttons and money for cars
     MONEYYYYYY.setText("Money: " +DataServiceController.User.getMoney()+"");
 
-    if (car.isit_Bought()){BuySell.setText("Sell");
+    if (car.isitBought()){BuySell.setText("Sell");
             RaceButton.setDisable(false);
             try{if(DataServiceController.User.getCurrentCar() == car) {
                 RaceButton.setText("Race");
@@ -281,9 +284,9 @@ private void Switch_buttons(Car car){
 private void Switch_buttons(Car_parts part){
         //switches the buttons and money for all car parts
         MONEYYYYYY.setText("Money: " +DataServiceController.User.getMoney()+"");
-    if (part.Is_Bought()){
+    if (part.isBought()){
         BuySell.setText("Sell");
-        if ((part.Get_Linked_car().equals(DataServiceController.User.getCurrentCar())&&! DataServiceController.User.getCurrentCar().equals(DataServiceController.Stock_Car)) ) {
+        if ((part.getLinkedCar().equals(DataServiceController.User.getCurrentCar())&&! DataServiceController.User.getCurrentCar().equals(DataServiceController.Stock_Car)) ) {
             RaceButton.setText("Equipped");
             RaceButton.setDisable(true);
             BuySell.setDisable(true);
