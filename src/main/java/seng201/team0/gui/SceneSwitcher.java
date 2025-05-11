@@ -34,12 +34,12 @@ public class SceneSwitcher {
 
     public static void switchToRace(Stage Import) throws IOException {
         //switches to the fun race bit
-        System.out.println("SWITCHING TO RACE! VROM VROM");
+        System.out.println("Loading race scene");
         FXMLLoader fxmlLoader = new FXMLLoader(SceneSwitcher.class.getResource("/fxml/race.fxml"));
         root = fxmlLoader.load(); // Load root via the FXMLLoader instance
         stage = Import;
 
-        scene = new Scene(root, 960, 540);
+        scene = new Scene(root, 1920, 1080);
         stage.setFullScreen(true);
         stage.setResizable(false);
 
