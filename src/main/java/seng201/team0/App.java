@@ -1,6 +1,6 @@
 package seng201.team0;
 //* this is where everything is loaded from
-import seng201.team0.gui.DataServiceController;
+import seng201.team0.services.DataServiceController;
 
 /**
  * Default entry point class

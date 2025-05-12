@@ -1,12 +1,12 @@
-package seng201.team0.gui;
+package seng201.team0.services;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import seng201.team0.gui.OpeningScreen;
 import seng201.team0.models.*;
-import seng201.team0.services.Username;
 
 import java.io.IOException;
 import java.util.List;

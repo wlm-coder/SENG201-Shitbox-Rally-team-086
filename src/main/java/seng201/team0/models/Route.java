@@ -4,6 +4,12 @@ import seng201.team0.race.Road;
 
 import java.util.List;
 
+/**
+ * how the routes are controlled. a subset of maps, they both link to the next routes and the ending points
+ * use Roads to control what the rotues look like
+ * @author sam
+ *
+ */
 public class Route {
     private String routeName;
     private String routeImagePath;

@@ -1,5 +1,4 @@
 package seng201.team0.gui;
-import javafx.application.Application;
 import javafx.scene.Node;
 import seng201.team0.models.Route;
 import javafx.fxml.FXML;
@@ -9,10 +8,11 @@ import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import seng201.team0.models.Map;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
+import seng201.team0.services.DataServiceController;
+import seng201.team0.services.SceneSwitcher;
 
 
 import java.io.IOException;
@@ -20,6 +20,9 @@ import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
+/**
+ * Route selector controller, acsessed from either the map screen or when finishing a route
+ */
 public class RouteController implements Initializable {
 
     @FXML

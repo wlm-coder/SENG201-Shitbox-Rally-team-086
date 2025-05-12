@@ -12,12 +12,18 @@ import seng201.team0.models.Map;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
+import seng201.team0.services.DataServiceController;
+import seng201.team0.services.SceneSwitcher;
 
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
+
+/**
+ * controls the map selector screen. acsessed from the garage
+ */
 
 public class MapController implements Initializable {
 

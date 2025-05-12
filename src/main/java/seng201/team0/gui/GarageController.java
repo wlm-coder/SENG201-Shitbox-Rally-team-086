@@ -14,6 +14,9 @@ import javafx.beans.value.ObservableValue;
 import javafx.stage.Stage;
 
 import seng201.team0.models.*;
+import seng201.team0.services.DataServiceController;
+import seng201.team0.services.GarageServices;
+import seng201.team0.services.SceneSwitcher;
 
 
 import java.io.IOException;

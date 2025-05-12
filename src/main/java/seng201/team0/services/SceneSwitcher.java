@@ -1,16 +1,13 @@
-package seng201.team0.gui;
+package seng201.team0.services;
 
 import java.io.IOException;
-import javafx.event.ActionEvent;
+
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import javafx.event.Event;
 import seng201.team0.gui.RaceController;
 /**HOW THIS WORKS: copy and paste the code, swap the name and the FXML directory to what you want, and put "(Stage)((Node)event.getSource()).getScene().getWindow()" as the import on the other side(VERY IMPORTANT)
  /* if you dont it will just create a new window instead of replacing it

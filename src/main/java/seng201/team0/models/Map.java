@@ -3,6 +3,11 @@ package seng201.team0.models;
 
 import java.util.List;
 
+/**
+ * Class for generating a map and all associated stats
+ * @author sam
+ */
+
 public class Map {
     private String mapImagePath;
     private Route firstRoute;

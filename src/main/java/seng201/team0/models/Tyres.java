@@ -1,6 +1,6 @@
 package seng201.team0.models;
 
-import seng201.team0.gui.DataServiceController;
+import seng201.team0.services.DataServiceController;
 
 import java.util.List;
 
