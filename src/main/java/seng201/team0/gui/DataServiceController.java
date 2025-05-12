@@ -9,6 +9,7 @@ import seng201.team0.models.*;
 import seng201.team0.services.Username;
 
 import java.io.IOException;
+import java.util.List;
 
 /**
  * Data Service Controller, or DSC
@@ -101,6 +102,7 @@ public class DataServiceController extends Application {
     //any other things that will be initialised
     public static Username User;
     public static GarageServices garageServices = new GarageServices();
+    private String reasonForGameOver;
 
 
     /**
@@ -138,6 +140,7 @@ public class DataServiceController extends Application {
 
 }
 
+
     /**
      * Launches the FXML application, this must be called from another class (in this cass App.java) otherwise JavaFX
      * errors out and does not run
@@ -146,7 +149,14 @@ public class DataServiceController extends Application {
     public static void launchWrapper(String [] args) {
         launch(args);
     }
+    public void setReasonForGameOver(String reasonForGameOver) {reasonForGameOver=this.reasonForGameOver;}
+    public String getReasonForGameOver() {return reasonForGameOver;}
+    public List<Map> mapList(){
 
+        //i know this is broken, it'll be broken until the maps are added
+        return maps;
+    }
 
 
 }
+

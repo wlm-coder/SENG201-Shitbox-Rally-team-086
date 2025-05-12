@@ -63,4 +63,25 @@ public class SceneSwitcher {
         stage.show();
 
     }
+    public static void switchToMap(Stage Import) throws IOException {
+        //switches to garage
+        root = FXMLLoader.load(SceneSwitcher.class.getResource("/fxml/MapScreen.fxml"));
+        stage = Import;
+        scene = new Scene(root, 1920, 1080);
+        stage.setFullScreen(true);
+        stage.setResizable(false);
+        stage.setScene(scene);
+        stage.show();
+    }
+    public static void switchToRoute(Stage Import) throws IOException {
+        //switches to garage
+        root = FXMLLoader.load(SceneSwitcher.class.getResource("/fxml/RouteScreen.fxml"));
+        stage = Import;
+        scene = new Scene(root, 1920, 1080);
+        stage.setFullScreen(true);
+        stage.setResizable(false);
+        stage.setScene(scene);
+        stage.show();
+    }
+
 }

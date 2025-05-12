@@ -91,7 +91,6 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
         MONEYYYYYY.setText("Money: " +DataServiceController.User.getMoney());
         Current_Car.setText("Current Car: " + DataServiceController.User.getCurrentCar().getCarName());
         imagePathString = DataServiceController.Mirage.getImagePath();
-        System.out.println(Reference_Image.getImage().getUrl());
         RaceButton.setDisable(true);
         BuySell.setDisable(true);
 

@@ -1,0 +1,27 @@
+package seng201.team0.gui;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class GameOverController {
+
+    @FXML
+    private Label userName5;
+
+@Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+    userName5.setText(getGameOver);
+
+
+    }
+public String getGameOver(){
+    String user = DataServiceController.User.getName();
+    String races = String.valueOf(DataServiceController.User.getNoOfRaces());
+    String money = String.valueOf(DataServiceController.User.getMoney());
+    String reason = DataServiceController.
+    return "Game Over! Your name was " + user + ". You finished " + races + " races and earned " + money + " coins.";
+
+}}

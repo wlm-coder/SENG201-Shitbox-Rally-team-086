@@ -2,6 +2,8 @@ package seng201.team0.services;
 
 import seng201.team0.gui.DataServiceController;
 import seng201.team0.models.Car;
+import seng201.team0.models.Map;
+import seng201.team0.models.Route;
 
 /**
  * Username stores all of the users information instead of in the DSC
@@ -19,6 +21,9 @@ public class Username {
     private int money;
     private int currentMapId;
     private int currentMapTime;
+    private Route currentRoute;
+    private Map currentMap;
+
 
     public Username( String name, int difficulty, int noOfRaces){
         this.name = name;
@@ -45,5 +50,9 @@ public class Username {
         else{money =250;}
     }
     public void changeMoney(int change){money += change;}
+    public void changeCurrentMap(Map map){currentMap = map;}
+    public void changeCurrentRoute(Route route){currentRoute = route;}
+    public Map getCurrentMap(){return currentMap;}
+    public Route getCurrentRoute(){return currentRoute;}
 
 }
