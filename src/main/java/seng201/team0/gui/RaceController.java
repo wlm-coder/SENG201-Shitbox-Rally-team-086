@@ -1,5 +1,7 @@
 package seng201.team0.gui;
 
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 import seng201.team0.race.*;
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
@@ -29,6 +31,8 @@ public class RaceController implements Initializable {
     public Label fuel_label;
     @FXML
     public Label fps_label;
+    @FXML
+    public Label stopwatch_label;
 
     AnimationTimer gameLoop;
     double deltaTime;
@@ -38,6 +42,8 @@ public class RaceController implements Initializable {
 
     Road trackRoute;
     RaceCar raceCar;
+
+    double stopwatchTimer = 0;
 
     boolean w_pressed = false;
     boolean s_pressed = false;
@@ -155,6 +161,28 @@ public class RaceController implements Initializable {
     private void updateScreenText() {
         this.velocity_text.setText("Velocity: " + Math.round(raceCar.getSpeed() * 10) + " km/h");
         this.xy_position.setText("XY: " + Math.round(raceCar.getX()) + " " + Math.round(raceCar.getY()));
+
+        //Stopwatch timer
+        int milliPlace = (int) Math.floor((stopwatchTimer*100)%100);
+        int secondsPlace = (int) Math.floor(stopwatchTimer%60);
+        int minutesPlace = (int) Math.floor(stopwatchTimer/60);
+        this.stopwatch_label.setText(minutesPlace+":"+secondsPlace+":"+milliPlace);
+
+        // Manage the fuel label
+        double fuel = raceCar.getCurrentFuel(); double maxFuel = raceCar.getMAX_FUEL();
+        this.fuel_label.setText("Fuel: "+fuel+"/"+maxFuel);
+        if (fuel > maxFuel*.5){
+            fuel_label.setTextFill(Color.rgb(87,87,87));
+        } else if (fuel > maxFuel*.15) {
+            fuel_label.setTextFill(Color.LIGHTGOLDENRODYELLOW);
+        } else {
+            fuel_label.setTextFill(Color.DARKRED);
+        }
+
+        // Update fps label
+        this.fps_label.setText(
+                "FPS: " + Math.round(10 / deltaTime) / 10
+        );
     }
 
     private void update() {
@@ -162,10 +190,8 @@ public class RaceController implements Initializable {
         deltaTime = (newNano - lastNano) / 1e9; // Time is seconds
         lastNano = newNano;
 
-        // Update fps label
-        this.fps_label.setText(
-                "FPS: " + Math.round(10/deltaTime)/10
-        );
+        // Increase the stopwatch
+        stopwatchTimer += deltaTime;
 
         if (w_pressed) {
             this.raceCar.accelerateForwards(2.0);

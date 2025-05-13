@@ -33,6 +33,7 @@ public class Road {
             Circle circle1 = new Circle(node1.getX(), node1.getY(), roadRadius);
             Circle circle2 = new Circle(node2.getX(), node2.getY(), roadRadius);
             plane.getChildren().addAll(rect, circle1, circle2);
+            rect.toBack(); circle1.toBack(); circle2.toBack();
             Material roadMaterial = materials.get(i);
             this.roads.add(new RoadSegment(i,node1, node2, roadRadius, roadMaterial, rect, circle1, circle2));
         }

@@ -248,4 +248,11 @@ public class RaceCar {
         return this.currentFuel > 0.1;
     }
 
+    public double getCurrentFuel(){
+        return this.currentFuel;
+    }
+    public double getMAX_FUEL(){
+        return this.MAX_FUEL;
+    }
+
 }
