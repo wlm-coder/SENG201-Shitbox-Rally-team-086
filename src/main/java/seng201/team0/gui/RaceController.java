@@ -20,11 +20,15 @@ public class RaceController implements Initializable {
     @FXML
     private AnchorPane plane;
     @FXML
-    private Label race_name_text;
+    private Label race_name_label;
     @FXML
     private Label velocity_text;
     @FXML
     public Label xy_position;
+    @FXML
+    public Label fuel_label;
+    @FXML
+    public Label fps_label;
 
     AnimationTimer gameLoop;
     double deltaTime;
@@ -50,8 +54,8 @@ public class RaceController implements Initializable {
             case SHIFT -> shift_pressed = true;
         }
 
-        if (keyEvent.getCode() == KeyCode.SEMICOLON ){
-            raceCar.getPosition().set(0,0); // Developer code to reset car to starting line
+        if (keyEvent.getCode() == KeyCode.SEMICOLON) {
+            raceCar.getPosition().set(0, 0); // Developer code to reset car to starting line
         }
     }
 
@@ -66,7 +70,7 @@ public class RaceController implements Initializable {
     }
 
     @Override
-    public void initialize(URL url, ResourceBundle resourceBundle){
+    public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Initialize RaceController");
         gameLoop = new AnimationTimer() {
             @Override
@@ -85,33 +89,54 @@ public class RaceController implements Initializable {
             throw new RuntimeException("AnchorPane plane cannot be null!");
         }
 
-        this.screenSize = new Vector2(1920,1080);
-        this.screenCenter = new Vector2(screenSize.getX()/2,screenSize.getY()/2);
+        this.screenSize = new Vector2(1920, 1080);
+        this.screenCenter = new Vector2(screenSize.getX() / 2, screenSize.getY() / 2);
 
         lastNano = System.nanoTime();
         ArrayList<Vector2> points = new ArrayList<Vector2>();
         ArrayList<Material> materials = new ArrayList<Material>();
-        points.add(new Vector2(0, 0)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(1600, 1000)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(1570, 1186)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(1486, 1352)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(1352, 1486)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(1186, 1570)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(1000, 1600)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(814, 1570)); materials.add(Material.DIRT);
-        points.add(new Vector2(648, 1486)); materials.add(Material.DIRT);
-        points.add(new Vector2(514, 1352)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(430, 1186)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(400, 1000)); materials.add(Material.GRAVEL);
-        points.add(new Vector2(430, 814)); materials.add(Material.GRAVEL);
-        points.add(new Vector2(514, 648)); materials.add(Material.GRAVEL);
-        points.add(new Vector2(648, 514)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(814, 430)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(1000, 400)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(1186, 430)); materials.add(Material.GRAVEL);
-        points.add(new Vector2(1352, 514)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(1486, 648)); materials.add(Material.ASPHALT);
-        points.add(new Vector2(1570, 814)); materials.add(Material.ASPHALT);
+        points.add(new Vector2(0, 0));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(1600, 1000));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(1570, 1186));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(1486, 1352));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(1352, 1486));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(1186, 1570));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(1000, 1600));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(814, 1570));
+        materials.add(Material.DIRT);
+        points.add(new Vector2(648, 1486));
+        materials.add(Material.DIRT);
+        points.add(new Vector2(514, 1352));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(430, 1186));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(400, 1000));
+        materials.add(Material.GRAVEL);
+        points.add(new Vector2(430, 814));
+        materials.add(Material.GRAVEL);
+        points.add(new Vector2(514, 648));
+        materials.add(Material.GRAVEL);
+        points.add(new Vector2(648, 514));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(814, 430));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(1000, 400));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(1186, 430));
+        materials.add(Material.GRAVEL);
+        points.add(new Vector2(1352, 514));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(1486, 648));
+        materials.add(Material.ASPHALT);
+        points.add(new Vector2(1570, 814));
+        materials.add(Material.ASPHALT);
 
         this.trackRoute = new Road(
                 points,
@@ -121,40 +146,54 @@ public class RaceController implements Initializable {
         );
 
 
-        this.raceCar = new RaceCar(10,1000,new Vector2(0,0),0,1, plane, this.trackRoute);
+        this.raceCar = new RaceCar(10, 1000, new Vector2(0, 0), 0, 1, plane, this.trackRoute);
 
 
         System.out.println("End of RaceController Loading");
     }
 
-    private void updateScreenText(){
-        this.velocity_text.setText("Velocity: " + Math.round(raceCar.getSpeed()*10)+ " km/h");
+    private void updateScreenText() {
+        this.velocity_text.setText("Velocity: " + Math.round(raceCar.getSpeed() * 10) + " km/h");
         this.xy_position.setText("XY: " + Math.round(raceCar.getX()) + " " + Math.round(raceCar.getY()));
     }
 
-    private void update(){
+    private void update() {
         long newNano = System.nanoTime();
-        deltaTime = 100*(newNano-lastNano)/1e9;
+        deltaTime = (newNano - lastNano) / 1e9; // Time is seconds
         lastNano = newNano;
 
-        if (w_pressed){
-            this.raceCar.accelerateForwards(.040);
+        // Update fps label
+        this.fps_label.setText(
+                "FPS: " + Math.round(10/deltaTime)/10
+        );
+
+        if (w_pressed) {
+            this.raceCar.accelerateForwards(2.0);
         }
-        if (s_pressed){
-            this.raceCar.accelerateForwards(-.025);
+        if (s_pressed) {
+            this.raceCar.accelerateForwards(-1.25);
         }
         if (a_pressed) {
-            this.raceCar.addFrontAngle(-.01); // In radians
+            this.raceCar.addFrontAngle(-.008); // In radians
         }
         if (d_pressed) {
-            this.raceCar.addFrontAngle(+.01); // In radians
+            this.raceCar.addFrontAngle(+.008); // In radians
         }
 
         this.raceCar.update(deltaTime);
 
         // Update screen information
         updateScreenText();
-        this.raceCar.updateSpriteRotation();
         trackRoute.updateRoadSegements(Vector2.sub(raceCar.getPosition(), screenCenter));
+
+        // Check if player has ran out of fuel
+        if (!this.raceCar.doesHaveFuel()) {
+            System.out.println("Ran out of fuel");
+        }
+
+        // Check if player has reached the end of the race
+        if (Vector2.distance(raceCar.getPosition(), this.trackRoute.getFinishPosition()) < this.trackRoute.getRoadRadius()) {
+            System.out.println("Player has finished the race");
+        }
     }
 }

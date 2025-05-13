@@ -7,11 +7,13 @@ import javafx.scene.shape.Rectangle;
 import java.util.ArrayList;
 
 public class Road {
-    private final double roadRadius;
+    protected final double roadRadius;
     private final AnchorPane plane;
 
     private final ArrayList<Vector2> nodes;
     private final ArrayList<RoadSegment> roads;
+
+    protected final Vector2 finishPosition;
 
     public Road(ArrayList<Vector2> nodes, AnchorPane plane, ArrayList<Material> materials, double roadRadius){
         if (plane == null) {
@@ -34,6 +36,7 @@ public class Road {
             Material roadMaterial = materials.get(i);
             this.roads.add(new RoadSegment(i,node1, node2, roadRadius, roadMaterial, rect, circle1, circle2));
         }
+        this.finishPosition = nodes.getLast();
     }
 
     public Road updateRoadSegements(Vector2 cameraLocation){
@@ -63,5 +66,23 @@ public class Road {
 
     public RoadSegment getRoadSegment(int i) {
         return this.roads.get(i);
+    }
+
+    /** Get the next road after position i (so i+1) unless i+1 is beyond the number of roads, then just get the last road.
+     * */
+    public RoadSegment getNextRoadSegment(int i){
+        if (i+1< roads.size()){
+            return this.roads.get(i+1);
+        } else {
+            return this.roads.getLast();
+        }
+    }
+
+    public Vector2 getFinishPosition() {
+        return finishPosition;
+    }
+
+    public double getRoadRadius(){
+        return roadRadius;
     }
 }

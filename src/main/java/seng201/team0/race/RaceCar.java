@@ -32,8 +32,11 @@ public class RaceCar {
     private double frontAngle;
     private double currentSurfaceFriction = 1.0;
     private double requestedLongitudinalAccel = 0.0;
-    private static final double BASE_MAX_ACCEL = 10.0;
-    private static final double GRIP_FACTOR = 10.0;
+    private final double GRIP_FACTOR = 100.0;
+    private static final double BASE_MAX_ACCEL = 100.0;
+
+    private final double MAX_FUEL;
+    private double currentFuel;
 
     public RaceCar(double radius, double mass, Vector2 position, double angle, double traction, AnchorPane plane, Road road) {
         this.radius = radius;
@@ -47,39 +50,118 @@ public class RaceCar {
         this.road = road;
         this.furthestTraveledRoad = road.getRoadSegment(0);
 
-        centerX = plane.getMaxWidth()/2;
-        centerY = plane.getMaxHeight()/2;
+        this.MAX_FUEL = 100; // This is arbitary
+        this.currentFuel = 80; // this should be changed such that it has the same gas as the last race
 
-        double width = 60; double height = 32;
+        centerX = plane.getMaxWidth() / 2;
+        centerY = plane.getMaxHeight() / 2;
 
-        this.sprite = new Rectangle(centerX-width/2,centerY-height/2,width,height); // x, y, width, height
+        double width = 60;
+        double height = 32;
+
+        this.sprite = new Rectangle(centerX - width / 2, centerY - height / 2, width, height); // x, y, width, height
         this.sprite.setFill(Color.LIGHTBLUE);
 
-        this.velocityXDebugLine = new Line(centerX,centerY,0,0);
-        this.velocityYDebugLine = new Line(centerX,centerY,0,0);
-        this.LookDirectionDebugLine = new Line(centerX,centerY,0,0);
+        this.velocityXDebugLine = new Line(centerX, centerY, 0, 0);
+        this.velocityYDebugLine = new Line(centerX, centerY, 0, 0);
+        this.LookDirectionDebugLine = new Line(centerX, centerY, 0, 0);
         this.velocityXDebugLine.setStroke(Color.RED);
         this.velocityYDebugLine.setStroke(Color.RED);
         this.LookDirectionDebugLine.setStroke(Color.BLUE);
-        plane.getChildren().addAll(this.sprite,velocityXDebugLine,velocityYDebugLine,LookDirectionDebugLine);
+        plane.getChildren().addAll(this.sprite, velocityXDebugLine, velocityYDebugLine, LookDirectionDebugLine);
     }
 
-    public RaceCar updateSpriteRotation() {
-        this.sprite.setRotate(this.frontAngle*360/(Math.TAU));
+    public void update(double deltaTime) {
+        updatePhysics(deltaTime); // Do the physics thing
+
+        // Check if the car has reached the next road segment (This is to ensure the car is doing the race in order)
+        RoadSegment targetRoad = road.getNextRoadSegment(this.furthestTraveledRoad.getRoad_id());
+        if (targetRoad.isPointOnRoad(this.position)) {
+            if (this.furthestTraveledRoad != targetRoad) { // A little progress message for debugging
+                System.out.println("Car is now at road: " + targetRoad.getRoad_id());
+            }
+            this.furthestTraveledRoad = targetRoad;
+        }
+
+        // Update on screen stuff
+        this.updateSpriteRotation();
+        this.updateDebugLines();
+    }
+
+
+    /**
+     * The kinematics for the car
+     * @param deltaTime the amount of time stepped since the last update.
+     */
+    public void updatePhysics(double deltaTime) {
+        // Determine the unit vector corresponding to the vehicle's forward heading.
+        Vector2 frontUnit = Vector2.fromAngle(frontAngle, 1.0);
+
+        // Compute desired longitudinal acceleration vector from throttle input.
+        Vector2 aLongDesired = new Vector2(
+                frontUnit.getX() * requestedLongitudinalAccel,
+                frontUnit.getY() * requestedLongitudinalAccel
+        );
+
+        // Nominal desired acceleration (longitudinal only in current implementation).
+        Vector2 aDesired = aLongDesired;
+
+        // Calculate the theoretical maximum acceleration based on material's traction and surface friction.
+        double maxAccel = traction * currentSurfaceFriction * BASE_MAX_ACCEL;
+
+        // Calculate drift factor (0 = no slip, 1 = full drift) to adjust effective acceleration.
+        double driftCoefficient = getDriftCoefficient();
+        double effectiveMaxAccel = maxAccel * (1.0 - 0.8 * driftCoefficient);
+
+        // If the car is trying to accelerate faster than traction allows, clamp it.
+        double desiredMag = aDesired.magnitude();
+        if (desiredMag > effectiveMaxAccel) {
+            double scale = effectiveMaxAccel / desiredMag;
+            acceleration.set(
+                    aDesired.getX() * scale,
+                    aDesired.getY() * scale
+            );
+        } else {
+            acceleration.set(aDesired);
+        }
+
+        // Step velocity by acceleration
+        velocity.move(acceleration.getX(), acceleration.getY());
+
+        // Apply air resistance
+        velocity.scale(Math.max(1.0 - 0.4 * deltaTime, 0.0));
+
+        // Step the position by velocity
+        position.move(
+                velocity.getX() * deltaTime,
+                velocity.getY() * deltaTime
+        );
+
+        // Reset throttle request and clear temporary acceleration.
+        requestedLongitudinalAccel = 0.0;
+        acceleration.set(0.0, 0.0);
+    }
+
+
+
+    private void updateSpriteRotation() {
+        this.sprite.setRotate(this.frontAngle * 360 / (Math.TAU));
+    }
+
+    private void updateDebugLines() {
+        double doubleLineLength = 0.5;
         this.velocityXDebugLine.setStartX(centerX);
         this.velocityYDebugLine.setStartX(centerX);
         this.LookDirectionDebugLine.setStartX(centerX);
         this.velocityXDebugLine.setStartY(centerY);
         this.velocityYDebugLine.setStartY(centerY);
         this.LookDirectionDebugLine.setStartY(centerY);
-
-        this.velocityXDebugLine.setEndX(centerX+10*velocity.getX());
+        this.velocityXDebugLine.setEndX(centerX + doubleLineLength * velocity.getX());
         this.velocityYDebugLine.setEndX(centerX);
-        this.LookDirectionDebugLine.setEndX(centerX+10*Vector2.fromAngle(frontAngle,10).getX());
+        this.LookDirectionDebugLine.setEndX(centerX + doubleLineLength * Vector2.fromAngle(frontAngle, doubleLineLength).getX());
         this.velocityXDebugLine.setEndY(centerY);
-        this.velocityYDebugLine.setEndY(centerY+10*velocity.getY());
-        this.LookDirectionDebugLine.setEndY(centerY+10*Vector2.fromAngle(frontAngle,10).getY());
-        return this;
+        this.velocityYDebugLine.setEndY(centerY + doubleLineLength * velocity.getY());
+        this.LookDirectionDebugLine.setEndY(centerY + doubleLineLength * Vector2.fromAngle(frontAngle, doubleLineLength).getY());
     }
 
     public double getRadius() {
@@ -110,44 +192,26 @@ public class RaceCar {
         this.currentSurfaceFriction = friction;
     }
 
-    public void accelerateForwards(double accelMagnitude) {
-        requestedLongitudinalAccel = accelMagnitude;
+    public boolean accelerateForwards(double accelMagnitude) {
+        double fuelDepletion = .001 * Math.abs(accelMagnitude); // The amount of fuel that will be consumed by this action
+        if (this.currentFuel > fuelDepletion) {
+            requestedLongitudinalAccel = accelMagnitude;
+            this.currentFuel -= fuelDepletion;
+            return true;
+        } else if (this.currentFuel > 0) {
+            double accRatio = this.currentFuel / fuelDepletion;
+            this.currentFuel = 0;
+            this.requestedLongitudinalAccel = accelMagnitude * accRatio;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public void brake(double decelMagnitude) {
         requestedLongitudinalAccel = -decelMagnitude;
     }
 
-    public void update(double deltaTime) {
-        Vector2 F = Vector2.fromAngle(frontAngle, 1.0); // What direction is the front?
-
-        // Forward acceleration: scalar -> Vector
-        Vector2 a_long_desired = new Vector2(F.getX() * requestedLongitudinalAccel, F.getY() * requestedLongitudinalAccel);
-
-        Vector2 a_desired = a_long_desired;
-        double max_accel = traction * currentSurfaceFriction * BASE_MAX_ACCEL;
-        double driftCoefficient = getDriftCoefficient();
-        double effective_max_accel = max_accel * (1.0 - driftCoefficient * 0.8);
-        double a_desired_mag = a_desired.magnitude();
-        if (a_desired_mag > effective_max_accel) {
-            double scale = effective_max_accel / a_desired_mag;
-            acceleration.set(a_desired.getX() * scale, a_desired.getY() * scale);
-        } else {
-            acceleration.set(a_desired);
-        }
-        velocity.move(acceleration.getX() * deltaTime, acceleration.getY() * deltaTime);
-        velocity.scale(1-.01*deltaTime);
-        position.move(velocity.getX() * deltaTime, velocity.getY() * deltaTime);
-        requestedLongitudinalAccel = 0.0;
-        acceleration.set(0,0);
-
-        // Check if the car has reached the next road segment
-        RoadSegment closestRoad = this.road.getClosestRoadToPosition(this.position);
-        if (closestRoad.getRoad_id() == this.furthestTraveledRoad.getRoad_id() + 1) {
-            this.furthestTraveledRoad = closestRoad;
-            System.out.println("Car is now at road: " + closestRoad.getRoad_id());
-        }
-    }
 
     public double getDriftCoefficient() {
         // Calcualte the drifting coeffecient to reduce maximum acceleration (Get the speed in which tyres spin out)
@@ -160,7 +224,7 @@ public class RaceCar {
         return Math.abs(cross) / speed;
     }
 
-    public Vector2 getPosition(){
+    public Vector2 getPosition() {
         return position;
     }
 
@@ -179,4 +243,9 @@ public class RaceCar {
     public RoadSegment getFurthestTraveledRoad() {
         return this.furthestTraveledRoad;
     }
+
+    public boolean doesHaveFuel() {
+        return this.currentFuel > 0.1;
+    }
+
 }
