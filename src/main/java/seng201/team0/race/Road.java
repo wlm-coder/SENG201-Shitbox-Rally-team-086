@@ -86,4 +86,8 @@ public class Road {
     public double getRoadRadius(){
         return roadRadius;
     }
+
+    public ArrayList<RoadSegment> getRoadSegments(){
+        return this.roads;
+    }
 }

@@ -13,11 +13,16 @@ public class RaceCar {
     //Basic physics
     private final double radius;
     private final double mass;
-    private final double traction;
+    private final double vehicleTraction;
     private Vector2 position;
     private Vector2 velocity;
     private Vector2 acceleration;
     private RoadSegment furthestTraveledRoad;
+    private RoadSegment currentRoadSegment = null;
+
+    // Rotational Physics
+    private double frontAngle;
+    private double angularVelocity = 0;
 
     // Shapes
     private Rectangle sprite;
@@ -29,8 +34,8 @@ public class RaceCar {
     double centerY;
 
     // Drifting
-    private double frontAngle;
-    private double currentSurfaceFriction = 1.0;
+    private double currentSurfaceTractionCoeffecient = 1.0;
+    private double currentSurfaceSlippingCoeffecient = 1.0;
     private double requestedLongitudinalAccel = 0.0;
     private final double GRIP_FACTOR = 100.0;
     private static final double BASE_MAX_ACCEL = 100.0;
@@ -38,14 +43,17 @@ public class RaceCar {
     private final double MAX_FUEL;
     private double currentFuel;
 
-    public RaceCar(double radius, double mass, Vector2 position, double angle, double traction, AnchorPane plane, Road road) {
+    public RaceCar(double radius, double mass, Vector2 position, double angle, double vehicleTraction,
+                   AnchorPane plane, Road road) {
         this.radius = radius;
         this.mass = mass;
-        this.traction = traction;
+        this.vehicleTraction = vehicleTraction;
         this.position = new Vector2(position);
         this.velocity = new Vector2(0, 0);
         this.acceleration = new Vector2(0, 0);
+
         this.frontAngle = angle;
+        this.angularVelocity = 0;
 
         this.road = road;
         this.furthestTraveledRoad = road.getRoadSegment(0);
@@ -83,6 +91,20 @@ public class RaceCar {
             this.furthestTraveledRoad = targetRoad;
         }
 
+        // Loop through all the road segments and see what road the car is atop of
+        this.currentRoadSegment = null;
+        for (RoadSegment segment : this.road.getRoadSegments()) {
+            if (segment.isPointOnRoad(this.position)) {
+                currentRoadSegment = segment;
+            }
+        }
+        if (currentRoadSegment != null) {
+            this.currentSurfaceTractionCoeffecient = currentRoadSegment.getMaterial().getTractionCoeffecient();
+        } else {// Off roading baby!
+            this.currentSurfaceTractionCoeffecient = Material.OFF_ROAD.getTractionCoeffecient();
+        }
+        System.out.println(currentSurfaceTractionCoeffecient);
+
         // Update on screen stuff
         this.updateSpriteRotation();
         this.updateDebugLines();
@@ -91,6 +113,7 @@ public class RaceCar {
 
     /**
      * The kinematics for the car
+     *
      * @param deltaTime the amount of time stepped since the last update.
      */
     public void updatePhysics(double deltaTime) {
@@ -107,7 +130,7 @@ public class RaceCar {
         Vector2 aDesired = aLongDesired;
 
         // Calculate the theoretical maximum acceleration based on material's traction and surface friction.
-        double maxAccel = traction * currentSurfaceFriction * BASE_MAX_ACCEL;
+        double maxAccel = vehicleTraction * currentSurfaceTractionCoeffecient * BASE_MAX_ACCEL;
 
         // Calculate drift factor (0 = no slip, 1 = full drift) to adjust effective acceleration.
         double driftCoefficient = getDriftCoefficient();
@@ -137,11 +160,15 @@ public class RaceCar {
                 velocity.getY() * deltaTime
         );
 
+        // Step the angle by angular velocity
+        frontAngle = (frontAngle + angularVelocity * deltaTime) % Math.TAU;
+        angularVelocity *= (1-1.5*deltaTime); // Angular dragdwa
+
+
         // Reset throttle request and clear temporary acceleration.
         requestedLongitudinalAccel = 0.0;
         acceleration.set(0.0, 0.0);
     }
-
 
 
     private void updateSpriteRotation() {
@@ -176,32 +203,20 @@ public class RaceCar {
         return position.getY();
     }
 
-    public double getFrontAngle() {
-        return frontAngle;
-    }
-
-    public void setFrontAngle(double frontAngle) {
-        this.frontAngle = frontAngle % (2 * Math.PI);
-    }
-
-    public void addFrontAngle(double offset) {
-        this.frontAngle = (frontAngle + offset) % (2 * Math.PI);
-    }
-
-    public void setSurfaceFriction(double friction) {
-        this.currentSurfaceFriction = friction;
+    public void addTurnAngle(double offset) {
+        this.angularVelocity += offset;
     }
 
     public boolean accelerateForwards(double accelMagnitude) {
         double fuelDepletion = .001 * Math.abs(accelMagnitude); // The amount of fuel that will be consumed by this action
         if (this.currentFuel > fuelDepletion) {
-            requestedLongitudinalAccel = accelMagnitude;
+            requestedLongitudinalAccel += accelMagnitude;
             this.currentFuel -= fuelDepletion;
             return true;
         } else if (this.currentFuel > 0) {
             double accRatio = this.currentFuel / fuelDepletion;
             this.currentFuel = 0;
-            this.requestedLongitudinalAccel = accelMagnitude * accRatio;
+            this.requestedLongitudinalAccel += accelMagnitude * accRatio;
             return true;
         } else {
             return false;
@@ -209,7 +224,7 @@ public class RaceCar {
     }
 
     public void brake(double decelMagnitude) {
-        requestedLongitudinalAccel = -decelMagnitude;
+        requestedLongitudinalAccel += -decelMagnitude;
     }
 
 
@@ -248,11 +263,11 @@ public class RaceCar {
         return this.currentFuel > 0.1;
     }
 
-    public double getCurrentFuel(){
+    public double getCurrentFuel() {
         return this.currentFuel;
     }
-    public double getMAX_FUEL(){
+
+    public double getMAX_FUEL() {
         return this.MAX_FUEL;
     }
-
 }
