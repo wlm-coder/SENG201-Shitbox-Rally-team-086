@@ -6,12 +6,21 @@
 
 <AnchorPane fx:id="plane" maxHeight="1080" maxWidth="1920" minHeight="1080.0" minWidth="1920.0" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.RaceController">
    <children>
-      <Label fx:id="race_name_label" layoutX="14.0" layoutY="14.0" prefHeight="17.0" prefWidth="112.0" text="RaceName" textFill="#57575b" />
-      <Label fx:id="velocity_text" layoutX="15.0" layoutY="33.0" prefHeight="17.0" prefWidth="112.0" text="Velocity: ## km/h" textFill="#57575b" />
-      <Label layoutX="14.0" layoutY="51.0" prefHeight="17.0" prefWidth="112.0" text="XY: ## ##" textFill="#57575b" fx:id="xy_position" />
-      <Label fx:id="fuel_label" layoutX="15.0" layoutY="75.0" prefHeight="17.0" prefWidth="112.0" text="Fuel: ##" textFill="#57575b" />
-      <Label fx:id="fps_label" layoutX="1794.0" layoutY="14.0" prefHeight="17.0" prefWidth="112.0" text="FPS: ##" textFill="#57575b" />
-      <Label fx:id="stopwatch_label" alignment="CENTER" layoutX="760.0" layoutY="15.0" prefHeight="107.0" prefWidth="401.0" text="00:00:00" textFill="#57575b">
+      <Label fx:id="race_name_label" alignment="CENTER" layoutX="838.0" layoutY="14.0" prefHeight="55.0" prefWidth="246.0" text="RaceName" textFill="#57575b">
+         <font>
+            <Font size="38.0" />
+         </font></Label>
+      <Label fx:id="velocity_text" alignment="CENTER" layoutX="280.0" layoutY="77.0" prefHeight="55.0" prefWidth="322.0" text="## km/h" textFill="#57575b">
+         <font>
+            <Font size="38.0" />
+         </font></Label>
+      <Label layoutX="1794.0" layoutY="1049.0" prefHeight="17.0" prefWidth="112.0" text="XY: ## ##" textFill="#57575b" fx:id="xy_position" />
+      <Label fx:id="fuel_label" alignment="CENTER" layoutX="1421.0" layoutY="77.0" prefHeight="55.0" prefWidth="257.0" text="## L" textFill="#57575b">
+         <font>
+            <Font size="38.0" />
+         </font></Label>
+      <Label fx:id="fps_label" layoutX="1794.0" layoutY="1032.0" prefHeight="17.0" prefWidth="112.0" text="FPS: ##" textFill="#57575b" />
+      <Label fx:id="stopwatch_label" alignment="CENTER" layoutX="760.0" layoutY="51.0" prefHeight="107.0" prefWidth="401.0" text="00:00:00" textFill="#57575b">
          <font>
             <Font size="64.0" />
          </font>
