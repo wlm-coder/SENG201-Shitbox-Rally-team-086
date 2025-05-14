@@ -16,6 +16,9 @@ import java.io.IOException;
  * makes life a whole lot easier when dealing with the usenames and such, as its only init'ed once
  * at the start and can be modified by any scene
  * @author sam
+ *
+ * Global variables - William
+ * @author William
  */
 
 

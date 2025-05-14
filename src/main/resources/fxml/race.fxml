@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="plane" maxHeight="1080" maxWidth="1920" minHeight="1080.0" minWidth="1920.0" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.RaceController">
+<AnchorPane fx:id="plane" maxHeight="1080" maxWidth="1920" minHeight="1080.0" minWidth="1920.0" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.RaceController">
    <children>
       <AnchorPane maxHeight="1080" maxWidth="1920" minHeight="1080.0" minWidth="1920.0" prefHeight="1080.0" prefWidth="1920.0">
          <children>
+            <ImageView fx:id="racecar_image" fitHeight="100.0" fitWidth="200.0" layoutX="869.0" layoutY="492.0">
+               <image>
+                  <Image url="@../Materials/Legacy_topdown.png" />
+               </image>
+            </ImageView>
             <Label fx:id="race_name_label" alignment="CENTER" layoutX="809.0" layoutY="25.0" prefHeight="55.0" prefWidth="246.0" text="RaceName" textFill="#57575b">
                <font>
                   <Font size="38.0" />
