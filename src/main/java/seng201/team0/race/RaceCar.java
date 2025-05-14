@@ -275,4 +275,12 @@ public class RaceCar {
     public boolean isCarOnTrack(){
         return (this.currentRoadSegment!=null);
     }
+
+    public boolean isStationary() {
+        return (this.velocity.magnitude() < 1);
+    }
+
+    public void pumpFuel(double fuelAmount) {
+        this.currentFuel = Math.clamp(this.currentFuel+fuelAmount,0,this.MAX_FUEL);
+    }
 }

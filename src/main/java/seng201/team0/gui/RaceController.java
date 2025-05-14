@@ -15,6 +15,7 @@ import javafx.scene.layout.AnchorPane;
 import java.net.URL;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.ResourceBundle;
 
 public class RaceController implements Initializable {
@@ -36,6 +37,12 @@ public class RaceController implements Initializable {
     public Label stopwatch_label;
     @FXML
     public Label finished_label;
+    @FXML
+    public Label gas_distance_label;
+    @FXML
+    public Label finish_subtext_label;
+
+    Random random = new Random(); // Randomizer for random events.
 
     AnimationTimer gameLoop;
     double deltaTime;
@@ -49,6 +56,7 @@ public class RaceController implements Initializable {
     RaceCar raceCar;
 
     double stopwatchTimer = 0;
+    double distanceToClosestGasStation = 0;
 
     // Booleans for when a key is being pressed
     boolean w_pressed = false;
@@ -57,9 +65,10 @@ public class RaceController implements Initializable {
     boolean d_pressed = false;
     boolean q_pressed = false;
     boolean e_pressed = false;
-    boolean shift_pressed = false;
     boolean y_pressed = false;
     boolean n_pressed = false;
+    boolean shift_pressed = false;
+    boolean space_pressed = false;
 
     boolean in_menu = false;
     boolean finished = false;
@@ -73,9 +82,10 @@ public class RaceController implements Initializable {
             case D -> d_pressed = true;
             case Q -> q_pressed = true;
             case E -> e_pressed = true;
-            case SHIFT -> shift_pressed = true;
             case Y -> y_pressed = true;
             case N -> n_pressed = true;
+            case SHIFT -> shift_pressed = true;
+            case SPACE -> space_pressed = true;
         }
 
         if (keyEvent.getCode() == KeyCode.SEMICOLON) {
@@ -91,9 +101,10 @@ public class RaceController implements Initializable {
             case D -> d_pressed = false;
             case Q -> q_pressed = false;
             case E -> e_pressed = false;
-            case SHIFT -> shift_pressed = false;
             case Y -> y_pressed = false;
             case N -> n_pressed = false;
+            case SHIFT -> shift_pressed = false;
+            case SPACE -> space_pressed = false;
         }
     }
 
@@ -113,6 +124,7 @@ public class RaceController implements Initializable {
     private void load() {
         System.out.println("Start of RaceController loading");
 
+
         if (plane == null) {
             throw new RuntimeException("AnchorPane plane cannot be null!");
         }
@@ -125,13 +137,13 @@ public class RaceController implements Initializable {
 
         // Add the gas stations
         this.gasStations = new ArrayList<GasStation>();
-        this.gasStations.add(new GasStation(new Vector2(380, 800), 100, plane));
-        this.gasStations.add(new GasStation(new Vector2(1570, 814), 100, plane));
+        this.gasStations.add(new GasStation(new Vector2(380, 800), 200, plane));
+        this.gasStations.add(new GasStation(new Vector2(1570, 814), 200, plane));
 
         ArrayList<Vector2> points = new ArrayList<>();
         ArrayList<Material> materials = new ArrayList<>();
 
-// — Start / Finish straight (asphalt)
+        // — Add racetrack
         points.add( new Vector2( 0, 0 ) );   materials.add(Material.ASPHALT);
         points.add( new Vector2( 1000, 0 ) );   materials.add(Material.ASPHALT);
         points.add( new Vector2( 2000, 1000 ) );   materials.add(Material.ASPHALT);
@@ -142,6 +154,10 @@ public class RaceController implements Initializable {
         points.add( new Vector2( 3600, 2800 ) );   materials.add(Material.DIRT);
         points.add( new Vector2( 3700, 2900 ) );   materials.add(Material.ASPHALT);
         points.add( new Vector2( 3900, 3600 ) );   materials.add(Material.ASPHALT);
+        points.add( new Vector2( 4100, 4200 ) );   materials.add(Material.ASPHALT);
+        points.add( new Vector2( 3900, 4800 ) );   materials.add(Material.ASPHALT);
+        points.add( new Vector2( 3700, 5100 ) );   materials.add(Material.ASPHALT);
+        points.add( new Vector2( 3400, 4150 ) );   materials.add(Material.ASPHALT);
 
         this.trackRoute = new Road(
                 points,
@@ -158,7 +174,7 @@ public class RaceController implements Initializable {
     }
 
     private void updateScreenText() {
-        this.velocity_text.setText(Math.round(raceCar.getSpeed() * 10) + " km/h");
+        this.velocity_text.setText(Math.round(raceCar.getSpeed() / 10) + " km/h");
         this.xy_position.setText("XY: " + Math.round(raceCar.getX()) + " " + Math.round(raceCar.getY()));
 
         //Stopwatch timer
@@ -178,6 +194,8 @@ public class RaceController implements Initializable {
         } else {
             fuel_label.setTextFill(Color.DARKRED);
         }
+        // Manage fuel distance label
+        gas_distance_label.setText(String.format("Next Gas: %.1f km", distanceToClosestGasStation/1000));
 
         // Update fps label
         double avgDelta = frameTimes.stream()
@@ -193,8 +211,10 @@ public class RaceController implements Initializable {
 //        finished_label.setOpacity(0);
         if (finished) {
             finished_label.setOpacity(1);
+            finish_subtext_label.setOpacity(1);
         } else {
             finished_label.setOpacity(0);
+            finish_subtext_label.setOpacity(0);
         }
     }
 
@@ -207,12 +227,32 @@ public class RaceController implements Initializable {
             frameTimes.removeFirst();
         }
 
+        handleRandomEvents(); // Might trigger a menu
+
         if (!in_menu) {
+            // Check if the player is at a petrol station
+            boolean atopGasStation = false;
+            distanceToClosestGasStation = 99999;
+            for (GasStation gasStation : gasStations){
+                if (gasStation.isPositionOnGasStation(raceCar.getPosition())){
+                    atopGasStation = true;
+                }
+                double distanceToGas = Vector2.distance(gasStation.getPosition(), raceCar.getPosition());
+                if (distanceToGas < distanceToClosestGasStation){
+                    distanceToClosestGasStation = distanceToGas;
+                }
+            }
+            if (atopGasStation && raceCar.isStationary()) {
+                raceCar.pumpFuel(15*Math.abs(Math.cos(stopwatchTimer))*deltaTime);
+            }
+
             // Increase the stopwatch
-            if (raceCar.isCarOnTrack()){
-                stopwatchTimer += deltaTime;
+            stopwatchTimer += deltaTime;
+            if (!raceCar.isCarOnTrack() && !atopGasStation){
+                stopwatchTimer += deltaTime; // Time goes twice as fast when off-roading
+                stopwatch_label.setTextFill(Color.DARKRED);
             } else {
-                stopwatchTimer += 2*deltaTime; // Double time if the player is off the track
+                stopwatch_label.setTextFill(Color.DARKGRAY);
             }
 
             handleUserInput();
@@ -232,6 +272,9 @@ public class RaceController implements Initializable {
                     this.raceCar.brake(5);
                 }
             }
+
+
+
         }
 
         // Update screen information
@@ -263,7 +306,34 @@ public class RaceController implements Initializable {
             this.raceCar.addTurnAngle(+.024);
         }
         if (shift_pressed) {
-            this.raceCar.brake(.03);
+            this.raceCar.brake(.023);
+        }
+    }
+
+    public void handleRandomEvents(){
+        // Only do random events after 10 seconds, because that would be hella annoying before that.
+        if (this.stopwatchTimer > 3 && !in_menu) {
+            if (random.nextInt(10000) < 10){
+                System.out.println("RANDOM EVENT");
+
+                in_menu = true;
+
+                switch (random.nextInt(0,3)){
+                    case 1 : // Passenger
+                        System.out.println("Random event 1");
+                        break;
+                    case 2: // Car breaks down
+                        System.out.println("Random event 2");
+                        break;
+                    case 3:
+                        System.out.println("Random event 3");
+                        break;
+                    case 4:
+                        System.out.println("Random event 4");
+                        break;
+                }
+
+            }
         }
     }
 }

@@ -62,4 +62,8 @@ public class GasStation {
         rectangleSprite2.setX(screenX - halfW2);
         rectangleSprite2.setY(screenY - halfH2);
     }
+
+    public Vector2 getPosition() {
+        return position;
+    }
 }
