@@ -103,7 +103,6 @@ public class RaceCar {
         } else {// Off roading baby!
             this.currentSurfaceTractionCoeffecient = Material.OFF_ROAD.getTractionCoeffecient();
         }
-        System.out.println(currentSurfaceTractionCoeffecient);
 
         // Update on screen stuff
         this.updateSpriteRotation();
@@ -224,7 +223,7 @@ public class RaceCar {
     }
 
     public void brake(double decelMagnitude) {
-        requestedLongitudinalAccel += -decelMagnitude;
+        this.velocity.scale(1/(1+decelMagnitude));
     }
 
 
@@ -269,5 +268,11 @@ public class RaceCar {
 
     public double getMAX_FUEL() {
         return this.MAX_FUEL;
+    }
+//    public RoadSegment getCurrentRoadSegment(){
+//        return this.currentRoadSegment;
+//    }
+    public boolean isCarOnTrack(){
+        return (this.currentRoadSegment!=null);
     }
 }

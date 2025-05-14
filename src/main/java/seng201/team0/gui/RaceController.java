@@ -13,6 +13,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 
 import java.net.URL;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
@@ -33,10 +34,14 @@ public class RaceController implements Initializable {
     public Label fps_label;
     @FXML
     public Label stopwatch_label;
+    @FXML
+    public Label finished_label;
 
     AnimationTimer gameLoop;
     double deltaTime;
     double lastNano;
+    private static final int FPS_SAMPLES = 100;
+    private final ArrayDeque<Double> frameTimes = new ArrayDeque<>(FPS_SAMPLES);
     Vector2 screenSize;
     Vector2 screenCenter;
 
@@ -57,6 +62,8 @@ public class RaceController implements Initializable {
     boolean n_pressed = false;
 
     boolean in_menu = false;
+    boolean finished = false;
+    double finishTime = 0d;
 
     public void pressed(KeyEvent keyEvent) {
         switch (keyEvent.getCode()) {
@@ -131,7 +138,10 @@ public class RaceController implements Initializable {
         points.add( new Vector2( 2500, 1400 ) );   materials.add(Material.ASPHALT);
         points.add( new Vector2( 2500, 1400 ) );   materials.add(Material.DIRT);
         points.add( new Vector2( 3500, 2400 ) );   materials.add(Material.DIRT);
-        points.add( new Vector2( 3500, 2400 ) );   materials.add(Material.DIRT);
+        points.add( new Vector2( 3600, 2400 ) );   materials.add(Material.DIRT);
+        points.add( new Vector2( 3600, 2800 ) );   materials.add(Material.DIRT);
+        points.add( new Vector2( 3700, 2900 ) );   materials.add(Material.ASPHALT);
+        points.add( new Vector2( 3900, 3600 ) );   materials.add(Material.ASPHALT);
 
         this.trackRoute = new Road(
                 points,
@@ -164,29 +174,48 @@ public class RaceController implements Initializable {
         if (fuel > maxFuel * .5) {
             fuel_label.setTextFill(Color.rgb(87, 87, 87));
         } else if (fuel > maxFuel * .15) {
-            fuel_label.setTextFill(Color.LIGHTGOLDENRODYELLOW);
+            fuel_label.setTextFill(Color.DARKGOLDENROD);
         } else {
             fuel_label.setTextFill(Color.DARKRED);
         }
 
         // Update fps label
-        this.fps_label.setText(
-                "FPS: " + Math.round(10 / deltaTime) / 10
-        );
+        double avgDelta = frameTimes.stream()
+                .mapToDouble(Double::doubleValue)
+                .average()
+                .orElse(deltaTime);  // fallback
+
+        double avgFps = 1.0 / avgDelta;
+        this.fps_label.setText(String.format("FPS: %.1f", avgFps));
+
+
+        // Finished screen
+//        finished_label.setOpacity(0);
+        if (finished) {
+            finished_label.setOpacity(1);
+        } else {
+            finished_label.setOpacity(0);
+        }
     }
 
     private void update() {
         long newNano = System.nanoTime();
         deltaTime = (newNano - lastNano) / 1e9; // Time is seconds
         lastNano = newNano;
-
+        frameTimes.addLast(deltaTime);
+        if (frameTimes.size() > FPS_SAMPLES) {
+            frameTimes.removeFirst();
+        }
 
         if (!in_menu) {
             // Increase the stopwatch
-            stopwatchTimer += deltaTime;
+            if (raceCar.isCarOnTrack()){
+                stopwatchTimer += deltaTime;
+            } else {
+                stopwatchTimer += 2*deltaTime; // Double time if the player is off the track
+            }
 
             handleUserInput();
-
             this.raceCar.update(deltaTime);
 
             // Check if player has ran out of fuel
@@ -196,7 +225,12 @@ public class RaceController implements Initializable {
 
             // Check if player has reached the end of the race
             if (Vector2.distance(raceCar.getPosition(), this.trackRoute.getFinishPosition()) < this.trackRoute.getRoadRadius()) {
-                System.out.println("Player has finished the race");
+                if (!finished){
+                    finished = true;
+                    finishTime = lastNano/1e9;
+                    System.out.println("Player has finished the race with time: "+finishTime+" seconds");
+                    this.raceCar.brake(5);
+                }
             }
         }
 
@@ -229,7 +263,7 @@ public class RaceController implements Initializable {
             this.raceCar.addTurnAngle(+.024);
         }
         if (shift_pressed) {
-            this.raceCar.brake(3.0);
+            this.raceCar.brake(.03);
         }
     }
 }
