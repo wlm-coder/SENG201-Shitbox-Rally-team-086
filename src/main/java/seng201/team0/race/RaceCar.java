@@ -1,10 +1,14 @@
 package seng201.team0.race;
 
 import javafx.scene.Node;
+import javafx.scene.image.ImageView;
+import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
+import seng201.team0.gui.DataServiceController;
+import seng201.team0.models.Car;
 
 public class RaceCar {
     // Other stuff references (reduce arguements in methods)
@@ -20,12 +24,15 @@ public class RaceCar {
     private RoadSegment furthestTraveledRoad;
     private RoadSegment currentRoadSegment = null;
 
+    // Car stats (From DataServiceController)
+    double fuelEffeciency;
+
     // Rotational Physics
     private double frontAngle;
     private double angularVelocity = 0;
 
     // Shapes
-    private Rectangle sprite;
+    private ImageView sprite;
     private Line velocityXDebugLine;
     private Line velocityYDebugLine;
     private Line LookDirectionDebugLine;
@@ -44,7 +51,7 @@ public class RaceCar {
     private double currentFuel;
 
     public RaceCar(double radius, double mass, Vector2 position, double angle, double vehicleTraction,
-                   AnchorPane plane, Road road) {
+                   AnchorPane plane, ImageView racecar_image, Road road) {
         this.radius = radius;
         this.mass = mass;
         this.vehicleTraction = vehicleTraction;
@@ -64,11 +71,8 @@ public class RaceCar {
         centerX = plane.getMaxWidth() / 2;
         centerY = plane.getMaxHeight() / 2;
 
-        double width = 60;
-        double height = 32;
+        this.sprite = racecar_image;
 
-        this.sprite = new Rectangle(centerX - width / 2, centerY - height / 2, width, height); // x, y, width, height
-        this.sprite.setFill(Color.LIGHTBLUE);
 
         this.velocityXDebugLine = new Line(centerX, centerY, 0, 0);
         this.velocityYDebugLine = new Line(centerX, centerY, 0, 0);
@@ -77,6 +81,20 @@ public class RaceCar {
         this.velocityYDebugLine.setStroke(Color.RED);
         this.LookDirectionDebugLine.setStroke(Color.BLUE);
         plane.getChildren().addAll(this.sprite, velocityXDebugLine, velocityYDebugLine, LookDirectionDebugLine);
+
+        //
+        Car currentCarData = DataServiceController.User.getCurrentCar();
+        currentCarData.getFinalFuelTankSize(); // Fuel tank size (75 -> 210+250)
+        currentCarData.getFinalOnRoad(); // Get traction on a road (.5 -> 15)
+        currentCarData.getFinalOffRoad(); // Get traction off a road (.5 -> 15)
+        currentCarData.getFinalHandling(); // Turning speed (1.5 -> 15)
+        currentCarData.getFinalMaxAccel(); // Maximum acceleration (0.9 -> 18) Acceleration multiplier
+        currentCarData.getFinalMaxSpeed(); // Maximum car top speed (100 -> 1350) km/h
+        currentCarData.getFinalMaxWeight(); // Gets the car's weight (75 -> 211) (750kg, 2110kg)
+        currentCarData.getBraking(); // Get brakes
+
+        this.fuelEffeciency = currentCarData.getFuelEfficiency(); // Get the fuel efficiency (0.7-4) Higher is better economy
+
     }
 
     public void update(double deltaTime) {
@@ -172,7 +190,9 @@ public class RaceCar {
 
     private void updateSpriteRotation() {
         this.sprite.setRotate(this.frontAngle * 360 / (Math.TAU));
+        this.sprite.toFront();
     }
+
 
     private void updateDebugLines() {
         double doubleLineLength = 0.5;
@@ -208,6 +228,7 @@ public class RaceCar {
 
     public boolean accelerateForwards(double accelMagnitude) {
         double fuelDepletion = .001 * Math.abs(accelMagnitude); // The amount of fuel that will be consumed by this action
+
         if (this.currentFuel > fuelDepletion) {
             requestedLongitudinalAccel += accelMagnitude;
             this.currentFuel -= fuelDepletion;
