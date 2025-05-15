@@ -2,11 +2,9 @@ package seng201.team0.race;
 
 import javafx.scene.Node;
 import javafx.scene.image.ImageView;
-import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
-import javafx.scene.shape.Rectangle;
 import seng201.team0.services.DataServiceController;
 import seng201.team0.models.Car;
 
@@ -17,7 +15,6 @@ public class RaceCar {
     //Basic physics
     private final double radius;
     private final double mass;
-    private final double vehicleTraction;
     private Vector2 position;
     private Vector2 velocity;
     private Vector2 acceleration;
@@ -42,19 +39,32 @@ public class RaceCar {
 
     // Drifting
     private double currentSurfaceTractionCoeffecient = 1.0;
-    private double currentSurfaceSlippingCoeffecient = 1.0;
     private double requestedLongitudinalAccel = 0.0;
-    private final double GRIP_FACTOR = 100.0;
-    private static final double BASE_MAX_ACCEL = 100.0;
+    private final double baseMaxAccelerationMultiplier;
+    private final double vehicleTractionOnRoad;
+    private final double vehicleTractionOffRoad;
+    private final double hanlding;
+    private final double baseMaxSpeed;
+    private final double brakingMultiplier;
 
     private final double MAX_FUEL;
     private double currentFuel;
 
     public RaceCar(double radius, double mass, Vector2 position, double angle, double vehicleTraction,
                    AnchorPane plane, ImageView racecar_image, Road road) {
+
+        Car currentCarData = DataServiceController.User.getCurrentCar();
+
         this.radius = radius;
-        this.mass = mass;
-        this.vehicleTraction = vehicleTraction;
+        this.mass = currentCarData.getFinalMaxWeight(); // Gets the car's weight (75 -> 211) (750kg, 2110kg)
+
+        vehicleTractionOnRoad = currentCarData.getFinalOnRoad();// Get traction on a road (.5 -> 15)
+        vehicleTractionOffRoad = currentCarData.getFinalOffRoad();// Get traction off a road (.5 -> 15)
+        hanlding = currentCarData.getFinalHandling(); // Turning speed (1.5 -> 15)
+        baseMaxAccelerationMultiplier = currentCarData.getFinalMaxAccel(); // Maximum acceleration (0.9 -> 18) Acceleration multiplier
+        baseMaxSpeed = currentCarData.getFinalMaxSpeed(); // Maximum car top speed (100 -> 1350) km/h
+        brakingMultiplier = currentCarData.getBraking(); // Get brakes (2 -> 8)
+
         this.position = new Vector2(position);
         this.velocity = new Vector2(0, 0);
         this.acceleration = new Vector2(0, 0);
@@ -62,11 +72,12 @@ public class RaceCar {
         this.frontAngle = angle;
         this.angularVelocity = 0;
 
+        this.MAX_FUEL = currentCarData.getFinalFuelTankSize(); // Fuel tank size (75 -> 210+250); // This is arbitary
+        this.currentFuel = this.MAX_FUEL; // this should be changed such that it has the same gas as the last race
+
         this.road = road;
         this.furthestTraveledRoad = road.getRoadSegment(0);
 
-        this.MAX_FUEL = 100; // This is arbitary
-        this.currentFuel = 80; // this should be changed such that it has the same gas as the last race
 
         centerX = plane.getMaxWidth() / 2;
         centerY = plane.getMaxHeight() / 2;
@@ -81,17 +92,6 @@ public class RaceCar {
         this.velocityYDebugLine.setStroke(Color.RED);
         this.LookDirectionDebugLine.setStroke(Color.BLUE);
         plane.getChildren().addAll(this.sprite, velocityXDebugLine, velocityYDebugLine, LookDirectionDebugLine);
-
-        //
-        Car currentCarData = DataServiceController.User.getCurrentCar();
-        currentCarData.getFinalFuelTankSize(); // Fuel tank size (75 -> 210+250)
-        currentCarData.getFinalOnRoad(); // Get traction on a road (.5 -> 15)
-        currentCarData.getFinalOffRoad(); // Get traction off a road (.5 -> 15)
-        currentCarData.getFinalHandling(); // Turning speed (1.5 -> 15)
-        currentCarData.getFinalMaxAccel(); // Maximum acceleration (0.9 -> 18) Acceleration multiplier
-        currentCarData.getFinalMaxSpeed(); // Maximum car top speed (100 -> 1350) km/h
-        currentCarData.getFinalMaxWeight(); // Gets the car's weight (75 -> 211) (750kg, 2110kg)
-        currentCarData.getBraking(); // Get brakes
 
         this.fuelEffeciency = currentCarData.getFuelEfficiency(); // Get the fuel efficiency (0.7-4) Higher is better economy
 
@@ -147,11 +147,7 @@ public class RaceCar {
         Vector2 aDesired = aLongDesired;
 
         // Calculate the theoretical maximum acceleration based on material's traction and surface friction.
-        double maxAccel = vehicleTraction * currentSurfaceTractionCoeffecient * BASE_MAX_ACCEL;
-
-        // Calculate drift factor (0 = no slip, 1 = full drift) to adjust effective acceleration.
-        double driftCoefficient = getDriftCoefficient();
-        double effectiveMaxAccel = maxAccel * (1.0 - 0.8 * driftCoefficient);
+        double effectiveMaxAccel = calculateEffectiveMaxAccel();
 
         // If the car is trying to accelerate faster than traction allows, clamp it.
         double desiredMag = aDesired.magnitude();
@@ -179,12 +175,26 @@ public class RaceCar {
 
         // Step the angle by angular velocity
         frontAngle = (frontAngle + angularVelocity * deltaTime) % Math.TAU;
-        angularVelocity *= (1-1.5*deltaTime); // Angular dragdwa
+        angularVelocity *= (1 - 1.5 * deltaTime); // Angular dragdwa
 
 
         // Reset throttle request and clear temporary acceleration.
         requestedLongitudinalAccel = 0.0;
         acceleration.set(0.0, 0.0);
+    }
+
+    private double calculateEffectiveMaxAccel() {
+        double maxAccel;
+        if (this.isCarOnTrack()) {
+            maxAccel = vehicleTractionOnRoad * currentSurfaceTractionCoeffecient * baseMaxAccelerationMultiplier;
+        } else {
+            maxAccel = vehicleTractionOffRoad * currentSurfaceTractionCoeffecient * baseMaxAccelerationMultiplier;
+        }
+
+        // Calculate drift factor (0 = no slip, 1 = full drift) to adjust effective acceleration.
+        double driftCoefficient = getDriftCoefficient();
+        double effectiveMaxAccel = maxAccel * (1.0 - 0.8 * driftCoefficient);
+        return effectiveMaxAccel;
     }
 
 
@@ -244,7 +254,7 @@ public class RaceCar {
     }
 
     public void brake(double decelMagnitude) {
-        this.velocity.scale(1/(1+decelMagnitude));
+        this.velocity.scale(1 / (1 + decelMagnitude * brakingMultiplier * currentSurfaceTractionCoeffecient));
     }
 
 
@@ -290,11 +300,12 @@ public class RaceCar {
     public double getMAX_FUEL() {
         return this.MAX_FUEL;
     }
-//    public RoadSegment getCurrentRoadSegment(){
+
+    //    public RoadSegment getCurrentRoadSegment(){
 //        return this.currentRoadSegment;
 //    }
-    public boolean isCarOnTrack(){
-        return (this.currentRoadSegment!=null);
+    public boolean isCarOnTrack() {
+        return (this.currentRoadSegment != null);
     }
 
     public boolean isStationary() {
@@ -302,6 +313,6 @@ public class RaceCar {
     }
 
     public void pumpFuel(double fuelAmount) {
-        this.currentFuel = Math.clamp(this.currentFuel+fuelAmount,0,this.MAX_FUEL);
+        this.currentFuel = Math.clamp(this.currentFuel + fuelAmount, 0, this.MAX_FUEL);
     }
 }
