@@ -24,10 +24,9 @@ public class SceneSwitcher {
 
         stage = Import;
         scene = new Scene(root, 1920, 1080);
-        stage.setFullScreen(true);
         stage.setResizable(false);
         stage.setScene(scene);
-        stage.centerOnScreen();
+        stage.setFullScreen(true);
         stage.show();
     }
 

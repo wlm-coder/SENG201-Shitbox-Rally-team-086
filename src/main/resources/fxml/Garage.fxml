@@ -25,7 +25,7 @@
     <RowConstraints fillHeight="false" maxHeight="100.0" minHeight="100.0" prefHeight="100.0" vgrow="NEVER" />
   </rowConstraints>
    <children>
-      <ImageView fx:id="Reference_Image" depthTest="DISABLE" fitHeight="862.0" fitWidth="1672.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="CENTER" GridPane.vgrow="NEVER">
+      <ImageView fx:id="Reference_Image" depthTest="DISABLE" fitHeight="1070.0" fitWidth="2057.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="CENTER" GridPane.vgrow="NEVER">
          <image>
             <Image url="@../Materials/Mirage_image.png" />
          </image>
@@ -47,22 +47,8 @@
             </AnchorPane>
         </items>
       </SplitPane>
-      <SplitPane dividerPositions="0.4692164179104478" opacity="0.61" prefHeight="160.0" prefWidth="200.0" GridPane.rowIndex="1">
-        <items>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="258.0" prefWidth="69.0">
-               <children>
-                  <ListView fx:id="Parts_Picker" layoutX="-3.0" prefHeight="518.0" prefWidth="190.0" />
-               </children>
-            </AnchorPane>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
-               <children>
-                  <ListView fx:id="Typre_Picker" layoutX="-5.0" layoutY="-2.0" prefHeight="512.0" prefWidth="225.0" />
-               </children>
-            </AnchorPane>
-        </items>
-      </SplitPane>
-      <Label fx:id="racesRemaining" alignment="CENTER" contentDisplay="CENTER" prefHeight="45.0" prefWidth="136.0" text="Label" textAlignment="CENTER" GridPane.columnIndex="2" />
-      <Label fx:id="MONEYYYYYY" alignment="CENTER" prefHeight="35.0" prefWidth="417.0" text="MONEY">
+      <Label fx:id="racesRemaining" alignment="CENTER" contentDisplay="CENTER" prefHeight="45.0" prefWidth="136.0" text="Label" textAlignment="CENTER" textFill="WHITE" GridPane.columnIndex="2" />
+      <Label fx:id="MONEYYYYYY" alignment="CENTER" prefHeight="35.0" prefWidth="417.0" text="MONEY" textFill="WHITE">
          <font>
             <Font size="24.0" />
          </font>
@@ -71,7 +57,7 @@
          <children>
             <Pane layoutX="-5.0" layoutY="-50.0" prefHeight="200.0" prefWidth="1380.0" />
             <AnchorPane layoutX="-273.0" layoutY="3.0" prefHeight="94.0" prefWidth="1938.0" />
-            <Label fx:id="Current_Car" alignment="CENTER" contentDisplay="CENTER" layoutX="355.0" layoutY="18.0" prefHeight="69.0" prefWidth="586.0" text="Current car" textAlignment="CENTER">
+            <Label fx:id="Current_Car" alignment="CENTER" contentDisplay="CENTER" layoutX="355.0" layoutY="18.0" prefHeight="69.0" prefWidth="586.0" text="Current car" textAlignment="CENTER" textFill="WHITE">
                <font>
                   <Font size="21.0" />
                </font>
@@ -88,6 +74,20 @@
                      </children>
                   </AnchorPane>
                 <Button fx:id="RaceButton" alignment="CENTER" contentDisplay="CENTER" layoutX="1002.0" layoutY="12.0" mnemonicParsing="false" onAction="#EquipRace" prefHeight="77.0" prefWidth="269.0" text="equip/select/race" />
+               </children>
+            </AnchorPane>
+        </items>
+      </SplitPane>
+      <SplitPane dividerPositions="0.4692164179104478" opacity="0.61" prefHeight="160.0" prefWidth="200.0" GridPane.rowIndex="1">
+        <items>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="258.0" prefWidth="69.0">
+               <children>
+                  <ListView fx:id="Parts_Picker" layoutX="-3.0" prefHeight="854.0" prefWidth="135.0" />
+               </children>
+            </AnchorPane>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+               <children>
+                  <ListView fx:id="Typre_Picker" layoutX="-5.0" layoutY="-2.0" prefHeight="872.0" prefWidth="149.0" />
                </children>
             </AnchorPane>
         </items>
