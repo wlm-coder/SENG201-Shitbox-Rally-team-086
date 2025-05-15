@@ -12,6 +12,7 @@ import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
+import seng201.team0.services.DataParserService;
 
 import java.net.URL;
 import java.util.ArrayDeque;
@@ -137,40 +138,13 @@ public class RaceController implements Initializable {
 
         lastNano = System.nanoTime();
 
-
-        // Add the gas stations
-        this.gasStations = new ArrayList<GasStation>();
-        this.gasStations.add(new GasStation(new Vector2(380, 800), 200, plane));
-        this.gasStations.add(new GasStation(new Vector2(1570, 814), 200, plane));
-
-        ArrayList<Vector2> points = new ArrayList<>();
-        ArrayList<Material> materials = new ArrayList<>();
-
-        // — Add racetrack
-        points.add( new Vector2( 0, 0 ) );   materials.add(Material.ASPHALT);
-        points.add( new Vector2( 1000, 0 ) );   materials.add(Material.ASPHALT);
-        points.add( new Vector2( 2000, 1000 ) );   materials.add(Material.ASPHALT);
-        points.add( new Vector2( 2500, 1400 ) );   materials.add(Material.ASPHALT);
-        points.add( new Vector2( 2500, 1400 ) );   materials.add(Material.DIRT);
-        points.add( new Vector2( 3500, 2400 ) );   materials.add(Material.DIRT);
-        points.add( new Vector2( 3600, 2400 ) );   materials.add(Material.DIRT);
-        points.add( new Vector2( 3600, 2800 ) );   materials.add(Material.DIRT);
-        points.add( new Vector2( 3700, 2900 ) );   materials.add(Material.ASPHALT);
-        points.add( new Vector2( 3900, 3600 ) );   materials.add(Material.ASPHALT);
-        points.add( new Vector2( 4100, 4200 ) );   materials.add(Material.ASPHALT);
-        points.add( new Vector2( 3900, 4800 ) );   materials.add(Material.ASPHALT);
-        points.add( new Vector2( 3700, 5100 ) );   materials.add(Material.ASPHALT);
-        points.add( new Vector2( 3400, 4150 ) );   materials.add(Material.ASPHALT);
-
-        this.trackRoute = new Road(
-                points,
-                plane,
-                materials,
-                120d
-        );
+        // Add the gas stations and track
+        this.gasStations = DataParserService.loadGasStations("test", plane);
+        this.trackRoute = DataParserService.loadRoad("test", plane);
+        Leaderboard leaderboard = DataParserService.loadLeaderboard("test");
 
         // Create the race car
-        this.raceCar = new RaceCar(10, 1000, new Vector2(0, 0), 0, 1, plane, racecar_image, this.trackRoute);
+        this.raceCar = new RaceCar(new Vector2(0, 0), 0, plane, racecar_image, this.trackRoute);
 
 
         System.out.println("End of RaceController Loading");
@@ -198,7 +172,7 @@ public class RaceController implements Initializable {
             fuel_label.setTextFill(Color.DARKRED);
         }
         // Manage fuel distance label
-        gas_distance_label.setText(String.format("Next Gas: %.1f km", distanceToClosestGasStation/1000));
+        gas_distance_label.setText(String.format("Next Gas: %.1f km", distanceToClosestGasStation / 1000));
 
         // Update fps label
         double avgDelta = frameTimes.stream()
@@ -235,22 +209,22 @@ public class RaceController implements Initializable {
             // Check if the player is at a petrol station
             boolean atopGasStation = false;
             distanceToClosestGasStation = 99999;
-            for (GasStation gasStation : gasStations){
-                if (gasStation.isPositionOnGasStation(raceCar.getPosition())){
+            for (GasStation gasStation : gasStations) {
+                if (gasStation.isPositionOnGasStation(raceCar.getPosition())) {
                     atopGasStation = true;
                 }
                 double distanceToGas = Vector2.distance(gasStation.getPosition(), raceCar.getPosition());
-                if (distanceToGas < distanceToClosestGasStation){
+                if (distanceToGas < distanceToClosestGasStation) {
                     distanceToClosestGasStation = distanceToGas;
                 }
             }
             if (atopGasStation && raceCar.isStationary()) {
-                raceCar.pumpFuel(15*Math.abs(Math.cos(stopwatchTimer))*deltaTime);
+                raceCar.pumpFuel(15 * Math.abs(Math.cos(stopwatchTimer)) * deltaTime);
             }
 
             // Increase the stopwatch
             stopwatchTimer += deltaTime;
-            if (!raceCar.isCarOnTrack() && !atopGasStation){
+            if (!raceCar.isCarOnTrack() && !atopGasStation) {
                 stopwatchTimer += deltaTime; // Time goes twice as fast when off-roading
                 stopwatch_label.setTextFill(Color.DARKRED);
             } else {
@@ -267,14 +241,13 @@ public class RaceController implements Initializable {
 
             // Check if player has reached the end of the race
             if (Vector2.distance(raceCar.getPosition(), this.trackRoute.getFinishPosition()) < this.trackRoute.getRoadRadius()) {
-                if (!finished){
+                if (!finished) {
                     finished = true;
-                    finishTime = lastNano/1e9;
-                    System.out.println("Player has finished the race with time: "+finishTime+" seconds");
+                    finishTime = lastNano / 1e9;
+                    System.out.println("Player has finished the race with time: " + finishTime + " seconds");
                     this.raceCar.brake(5);
                 }
             }
-
 
 
         }
@@ -287,7 +260,7 @@ public class RaceController implements Initializable {
 
     private void updateMapSpriteLocations() {
         trackRoute.updateRoadSegements(Vector2.sub(raceCar.getPosition(), screenCenter));
-        for (GasStation station: this.gasStations){
+        for (GasStation station : this.gasStations) {
             station.updateSpriteScreenLocation(Vector2.sub(raceCar.getPosition(), screenCenter));
         }
     }
@@ -316,16 +289,16 @@ public class RaceController implements Initializable {
         }
     }
 
-    public void handleRandomEvents(){
+    public void handleRandomEvents() {
         // Only do random events after 10 seconds, because that would be hella annoying before that.
         if (this.stopwatchTimer > 3 && !in_menu) {
-            if (random.nextInt(10000) < 10){
+            if (random.nextInt(10000) < 10) {
                 System.out.println("RANDOM EVENT");
 
 //                in_menu = true;
 
-                switch (random.nextInt(0,3)){
-                    case 1 : // Passenger
+                switch (random.nextInt(0, 3)) {
+                    case 1: // Passenger
                         System.out.println("Random event 1");
                         break;
                     case 2: // Car breaks down

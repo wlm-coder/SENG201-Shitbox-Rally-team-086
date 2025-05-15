@@ -1,7 +1,10 @@
 package seng201.team0.models;
 
+import seng201.team0.race.GasStation;
+import seng201.team0.race.Leaderboard;
 import seng201.team0.race.Road;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -19,6 +22,8 @@ public class Route {
     private int noOfPetrolStations;
     private List<Route> nextRoutes;
     private Road routeRoad;
+    private ArrayList<GasStation> gasStations;
+    private Leaderboard leaderboard;
 
     public Route(String routeName, String routeImagePath, int routeDifficulty, int routeLength, String routeDescription, int noOfPetrolStations, List<Route> nextRoutes, Road routeRoad) {
         this.routeName = routeName;

@@ -50,12 +50,12 @@ public class RaceCar {
     private final double MAX_FUEL;
     private double currentFuel;
 
-    public RaceCar(double radius, double mass, Vector2 position, double angle, double vehicleTraction,
+    public RaceCar(Vector2 position, double angle,
                    AnchorPane plane, ImageView racecar_image, Road road) {
 
         Car currentCarData = DataServiceController.User.getCurrentCar();
 
-        this.radius = radius;
+        this.radius = 10d;
         this.mass = currentCarData.getFinalMaxWeight(); // Gets the car's weight (75 -> 211) (750kg, 2110kg)
 
         vehicleTractionOnRoad = currentCarData.getFinalOnRoad();// Get traction on a road (.5 -> 15)

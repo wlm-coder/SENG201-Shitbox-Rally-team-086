@@ -8,6 +8,16 @@ public enum Material {
     ASPHALT,
     OFF_ROAD;
 
+    public static Material fromString(String s) {
+        return switch (s.toUpperCase()){
+            case "DIRT" -> DIRT;
+            case "GRAVEL" -> GRAVEL;
+            case "ASPHALT" -> ASPHALT;
+            case "OFF_ROAD" -> OFF_ROAD;
+            default -> throw new RuntimeException(String.format("Material %s does not exist",s));
+        };
+    }
+
     public Color getColor() {
         return switch (this) {
             case DIRT -> Color.SADDLEBROWN; // Brownish color for dirt
