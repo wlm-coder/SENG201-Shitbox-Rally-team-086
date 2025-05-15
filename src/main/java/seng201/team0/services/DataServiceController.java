@@ -152,10 +152,10 @@ public class DataServiceController extends Application {
     }
     public void setReasonForGameOver(String reasonForGameOver) {reasonForGameOver=this.reasonForGameOver;}
     public String getReasonForGameOver() {return reasonForGameOver;}
-    public List<Map> mapList(){
+    public static void mapList(){
 
         //i know this is broken, it'll be broken until the maps are added
-        return maps;
+//        return maps;
     }
 
 

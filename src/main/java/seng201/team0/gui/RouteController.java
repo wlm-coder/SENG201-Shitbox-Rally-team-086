@@ -48,7 +48,7 @@ public class RouteController implements Initializable {
                 indexPos=mapList.getSelectionModel().getSelectedIndex();
                 changeMap(indexPos);
             }
-        );}}
+        });}
 
 
 

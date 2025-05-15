@@ -9,14 +9,15 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
 <GridPane prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.GarageController">
   <columnConstraints>
-      <ColumnConstraints hgrow="SOMETIMES" maxWidth="418.8571254185268" minWidth="10.0" prefWidth="414.2857142857143" />
-    <ColumnConstraints hgrow="SOMETIMES" maxWidth="1650.28564453125" minWidth="0.0" prefWidth="1075.2857317243304" />
-    <ColumnConstraints hgrow="SOMETIMES" maxWidth="1595.9999999999998" minWidth="0.0" prefWidth="428.4285539899554" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="418.8571254185268" minWidth="10.0" prefWidth="274.0" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="1650.28564453125" minWidth="0.0" prefWidth="1375.0" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="1595.9999999999998" minWidth="0.0" prefWidth="270.666748046875" />
   </columnConstraints>
   <rowConstraints>
     <RowConstraints fillHeight="false" maxHeight="100.0" minHeight="50.0" prefHeight="100.0" vgrow="NEVER" />
@@ -24,29 +25,21 @@
     <RowConstraints fillHeight="false" maxHeight="100.0" minHeight="100.0" prefHeight="100.0" vgrow="NEVER" />
   </rowConstraints>
    <children>
-      <AnchorPane minHeight="50.0" minWidth="100.0" prefHeight="122.0" prefWidth="904.0" GridPane.columnIndex="1">
-         <children>
-            <Label fx:id="Current_Car" alignment="CENTER" contentDisplay="CENTER" layoutX="315.0" layoutY="15.0" prefHeight="69.0" prefWidth="367.0" text="Current car" textAlignment="CENTER">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-         </children>
-      </AnchorPane>
-      <ImageView fx:id="Reference_Image" fitHeight="624.0" fitWidth="1082.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="CENTER" GridPane.vgrow="NEVER">
+      <ImageView fx:id="Reference_Image" depthTest="DISABLE" fitHeight="862.0" fitWidth="1672.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="CENTER" GridPane.vgrow="NEVER">
          <image>
             <Image url="@../Materials/Mirage_image.png" />
-         </image></ImageView>
+         </image>
+      </ImageView>
       <SplitPane dividerPositions="0.5" opacity="0.63" orientation="VERTICAL" prefHeight="200.0" prefWidth="160.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
         <items>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
                <children>
-                  <ListView fx:id="stats" layoutX="-4.0" prefHeight="399.0" prefWidth="421.0" />
+                  <ListView fx:id="stats" layoutX="1.0" layoutY="-1.0" prefHeight="399.0" prefWidth="270.0" />
                </children>
             </AnchorPane>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="170.0" prefWidth="108.0">
                <children>
-                  <Label fx:id="Flavour_txt" alignment="TOP_LEFT" graphicTextGap="3.0" layoutX="-2.0" layoutY="5.0" prefHeight="402.0" prefWidth="421.0" text="flavour text" wrapText="true">
+                  <Label fx:id="Flavour_txt" alignment="TOP_LEFT" graphicTextGap="3.0" layoutX="-1.0" layoutY="5.0" prefHeight="402.0" prefWidth="269.0" text="flavour text" wrapText="true">
                      <font>
                         <Font size="18.0" />
                      </font></Label>
@@ -68,22 +61,33 @@
             </AnchorPane>
         </items>
       </SplitPane>
-      <Label fx:id="racesRemaining" alignment="CENTER" contentDisplay="CENTER" prefHeight="17.0" prefWidth="113.0" text="Label" textAlignment="CENTER" GridPane.columnIndex="2" />
-      <Label fx:id="MONEYYYYYY" text="MONEY" GridPane.columnIndex="1">
+      <Label fx:id="racesRemaining" alignment="CENTER" contentDisplay="CENTER" prefHeight="45.0" prefWidth="136.0" text="Label" textAlignment="CENTER" GridPane.columnIndex="2" />
+      <Label fx:id="MONEYYYYYY" alignment="CENTER" prefHeight="35.0" prefWidth="417.0" text="MONEY">
          <font>
             <Font size="24.0" />
          </font>
       </Label>
+      <AnchorPane minHeight="50.0" minWidth="100.0" prefHeight="122.0" prefWidth="904.0" GridPane.columnIndex="1">
+         <children>
+            <Pane layoutX="-5.0" layoutY="-50.0" prefHeight="200.0" prefWidth="1380.0" />
+            <AnchorPane layoutX="-273.0" layoutY="3.0" prefHeight="94.0" prefWidth="1938.0" />
+            <Label fx:id="Current_Car" alignment="CENTER" contentDisplay="CENTER" layoutX="355.0" layoutY="18.0" prefHeight="69.0" prefWidth="586.0" text="Current car" textAlignment="CENTER">
+               <font>
+                  <Font size="21.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
       <SplitPane prefHeight="160.0" prefWidth="200.0" scaleShape="false" GridPane.columnIndex="1" GridPane.rowIndex="2">
         <items>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
                <children>
                   <AnchorPane layoutX="-8.0" layoutY="-37.0" prefHeight="180.0" prefWidth="1080.0">
                      <children>
-                        <Button fx:id="BuySell" alignment="CENTER" contentDisplay="CENTER" layoutX="235.0" layoutY="33.0" mnemonicParsing="false" onAction="#BuySell" prefHeight="83.0" prefWidth="191.0" text="sell/buy" />
-                      <Button fx:id="RaceButton" alignment="CENTER" contentDisplay="CENTER" layoutX="626.0" layoutY="42.0" mnemonicParsing="false" onAction="#EquipRace" prefHeight="71.0" prefWidth="248.0" text="equip/select/race" />
+                        <Button fx:id="BuySell" alignment="CENTER" contentDisplay="CENTER" layoutX="203.0" layoutY="45.0" mnemonicParsing="false" onAction="#BuySell" prefHeight="83.0" prefWidth="191.0" text="sell/buy" />
                      </children>
                   </AnchorPane>
+                <Button fx:id="RaceButton" alignment="CENTER" contentDisplay="CENTER" layoutX="1002.0" layoutY="12.0" mnemonicParsing="false" onAction="#EquipRace" prefHeight="77.0" prefWidth="269.0" text="equip/select/race" />
                </children>
             </AnchorPane>
         </items>

@@ -39,31 +39,31 @@ public class MapController implements Initializable {
     @FXML
     private ImageView mapImage;
 
-    private List<Map> mapOptions = DataServiceController.mapList();
+//    private List<Map> mapOptions = DataServiceController.mapList();
     private int indexPos=0;
 
     public void initialize(URL url, ResourceBundle resourceBundle) {
-mapList.getItems().addAll(mapOptions);
+//mapList.getItems().addAll(mapOptions);
         mapList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Map>() {
 @Override
         public void changed(ObservableValue<? extends Map> arg0, Map arg1, Map arg2) {
             indexPos=mapList.getSelectionModel().getSelectedIndex();
             changeMap(indexPos);
         }
-        );}}
+        });}
 
 
 
 
 ;private void changeMap(int indexPos){
-mapImage.setImage(new Image(mapOptions.get(indexPos).getMapImagePath()));
+//mapImage.setImage(new Image(mapOptions.get(indexPos).getMapImagePath()));
 statsList.getItems().clear();
-statsList.getItems().addAll(mapOptions.get(indexPos).getStatList());
+//statsList.getItems().addAll(mapOptions.get(indexPos).getStatList());
 }
 @FXML
         void racePress(ActionEvent event) throws IOException {
-DataServiceController.User.changeCurrentMap(mapOptions.get(indexPos));
-DataServiceController.User.changeCurrentRoute(mapOptions.get(indexPos).getFirstRoute());
+//DataServiceController.User.changeCurrentMap(mapOptions.get(indexPos));
+//DataServiceController.User.changeCurrentRoute(mapOptions.get(indexPos).getFirstRoute());
 SceneSwitcher.switchToRoute((Stage)((Node)event.getSource()).getScene().getWindow());
 
 }
