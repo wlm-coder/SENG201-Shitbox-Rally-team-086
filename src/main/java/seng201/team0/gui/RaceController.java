@@ -169,7 +169,7 @@ public class RaceController implements Initializable {
                 120d
         );
 
-
+        // Create the race car
         this.raceCar = new RaceCar(10, 1000, new Vector2(0, 0), 0, 1, plane, racecar_image, this.trackRoute);
 
 
@@ -231,7 +231,7 @@ public class RaceController implements Initializable {
 
         handleRandomEvents(); // Might trigger a menu
 
-        if (!in_menu) {
+        if (!in_menu && !finished) {
             // Check if the player is at a petrol station
             boolean atopGasStation = false;
             distanceToClosestGasStation = 99999;
@@ -281,11 +281,15 @@ public class RaceController implements Initializable {
 
         // Update screen information
         updateScreenText();
+        updateMapSpriteLocations();
+
+    }
+
+    private void updateMapSpriteLocations() {
         trackRoute.updateRoadSegements(Vector2.sub(raceCar.getPosition(), screenCenter));
         for (GasStation station: this.gasStations){
             station.updateSpriteScreenLocation(Vector2.sub(raceCar.getPosition(), screenCenter));
         }
-
     }
 
     public void handleUserInput() {
