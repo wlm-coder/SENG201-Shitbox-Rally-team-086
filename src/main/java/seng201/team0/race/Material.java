@@ -24,13 +24,6 @@ public enum Material {
             case ASPHALT -> .95;    // Dark color for asphalt
             case OFF_ROAD -> .2;    // Dark color for asphalt
         };
-    }public double getSlippingCoeffecient(){
-        return switch (this) {
-            case DIRT -> 0.5; // Brownish color for dirt
-            case GRAVEL -> 0.4;      // Grayish color for gravel
-            case ASPHALT -> 0;    // Dark color for asphalt
-            case OFF_ROAD -> 0;    // Dark color for asphalt
-        };
     }
 
 }
