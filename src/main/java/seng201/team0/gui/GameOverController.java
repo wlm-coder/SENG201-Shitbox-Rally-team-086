@@ -3,26 +3,42 @@ package seng201.team0.gui;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.layout.AnchorPane;
 import seng201.team0.services.DataServiceController;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
 public class GameOverController implements Initializable {
+    @FXML
+    private Label avPlacing;
 
     @FXML
-    private Label userName5;
+    private Label noOFCompleted;
+
+    @FXML
+    private Label reason;
+
+    @FXML
+    private Label seasonLen;
+
+    @FXML
+    private Label totalPriceMoney;
+
+    @FXML
+    private Label username;
 
 @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-    userName5.setText("");
+username.setText(DataServiceController.User.getName());
+avPlacing.setText(String.valueOf(DataServiceController.gameOverService.getAveragePlacing()));
+seasonLen.setText(String.valueOf(DataServiceController.User.getNoOfRaces()));
+reason.setText(DataServiceController.gameOverService.getReasonForGameOver());
+noOFCompleted.setText(String.valueOf(DataServiceController.User.getCurrentRaceNumber()));
+totalPriceMoney.setText(String.valueOf(DataServiceController.gameOverService.getTotalMoney()));
 
 
     }
-public String getGameOver(){
-    String user = DataServiceController.User.getName();
-    String races = String.valueOf(DataServiceController.User.getNoOfRaces());
-    String money = String.valueOf(DataServiceController.User.getMoney());
-    return "Game Over! Your name was " + user + ". You finished " + races + " races and earned " + money + " coins.";
 
-}}
+
+}

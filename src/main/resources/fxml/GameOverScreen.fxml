@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+
+<AnchorPane fx:id="season" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.GameOverController">
+   <children>
+      <Text layoutX="237.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" text="GAME OVER">
+         <font>
+            <Font size="23.0" />
+         </font>
+      </Text>
+      <Label fx:id="reason" alignment="CENTER" layoutX="253.0" layoutY="71.0" text="reason for ending" />
+      <Label fx:id="username" alignment="CENTER" layoutX="274.0" layoutY="110.0" text="username" />
+      <Label fx:id="seasonLen" alignment="CENTER" layoutX="263.0" layoutY="148.0" text="season length" />
+      <Label fx:id="noOFCompleted" alignment="CENTER" layoutX="222.0" layoutY="192.0" text="number of races competed in" textAlignment="CENTER" />
+      <Label fx:id="avPlacing" alignment="CENTER" layoutX="233.0" layoutY="229.0" prefHeight="17.0" prefWidth="135.0" text="average placing" textAlignment="CENTER" />
+      <Label fx:id="totalPriceMoney" alignment="CENTER" layoutX="254.0" layoutY="284.0" text="total prize money" textAlignment="CENTER" />
+   </children>
+</AnchorPane>

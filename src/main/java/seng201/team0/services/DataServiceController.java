@@ -105,7 +105,7 @@ public class DataServiceController extends Application {
     //any other things that will be initialised
     public static Username User;
     public static GarageServices garageServices = new GarageServices();
-    private String reasonForGameOver;
+    public static GameOverService gameOverService = new GameOverService();
 
 
     /**
@@ -153,8 +153,6 @@ public class DataServiceController extends Application {
     public static void launchWrapper(String [] args) {
         launch(args);
     }
-    public void setReasonForGameOver(String reasonForGameOver) {reasonForGameOver=this.reasonForGameOver;}
-    public String getReasonForGameOver() {return reasonForGameOver;}
     public static void mapList(){
 
         //i know this is broken, it'll be broken until the maps are added
