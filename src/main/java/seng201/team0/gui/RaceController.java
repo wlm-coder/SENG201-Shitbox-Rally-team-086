@@ -1,5 +1,6 @@
 package seng201.team0.gui;
 
+import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
@@ -41,6 +42,8 @@ public class RaceController implements Initializable {
     public Label gas_distance_label;
     @FXML
     public Label finish_subtext_label;
+    @FXML
+    public ImageView racecar_image;
 
     Random random = new Random(); // Randomizer for random events.
 
@@ -167,7 +170,7 @@ public class RaceController implements Initializable {
         );
 
 
-        this.raceCar = new RaceCar(10, 1000, new Vector2(0, 0), 0, 1, plane, this.trackRoute);
+        this.raceCar = new RaceCar(10, 1000, new Vector2(0, 0), 0, 1, plane, racecar_image, this.trackRoute);
 
 
         System.out.println("End of RaceController Loading");
@@ -205,7 +208,6 @@ public class RaceController implements Initializable {
 
         double avgFps = 1.0 / avgDelta;
         this.fps_label.setText(String.format("FPS: %.1f", avgFps));
-
 
         // Finished screen
 //        finished_label.setOpacity(0);
@@ -316,7 +318,7 @@ public class RaceController implements Initializable {
             if (random.nextInt(10000) < 10){
                 System.out.println("RANDOM EVENT");
 
-                in_menu = true;
+//                in_menu = true;
 
                 switch (random.nextInt(0,3)){
                     case 1 : // Passenger
