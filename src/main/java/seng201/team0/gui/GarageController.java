@@ -90,7 +90,7 @@ private Car_parts temp_part;
 
     @Override
 public void initialize(URL url, ResourceBundle resourceBundle) {
-        racesRemaining.setText(DataServiceController.User.getCurrentRaceNumber()+"/"+DataServiceController.User.getNoOfRaces());
+        racesRemaining.setText("Races: "+DataServiceController.User.getCurrentRaceNumber()+"/"+DataServiceController.User.getNoOfRaces());
         MONEYYYYYY.setText("Money: " +DataServiceController.User.getMoney());
         Current_Car.setText("Current Car: " + DataServiceController.User.getCurrentCar().getCarName());
         imagePathString = DataServiceController.Mirage.getImagePath();

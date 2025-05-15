@@ -81,5 +81,16 @@ public class SceneSwitcher {
         stage.setScene(scene);
         stage.show();
     }
+    public static void switchToGameOver(Stage Import) throws IOException {
+        //switches to garage
+        root = FXMLLoader.load(SceneSwitcher.class.getResource("/fxml/GameOverScreen.fxml"));
+
+        stage = Import;
+        scene = new Scene(root, 1920, 1080);
+        stage.setResizable(false);
+        stage.setScene(scene);
+        stage.setFullScreen(true);
+        stage.show();
+    }
 
 }
