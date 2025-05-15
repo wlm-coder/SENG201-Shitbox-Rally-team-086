@@ -21,11 +21,13 @@ public class SceneSwitcher {
     public static void switchToGarage(Stage Import) throws IOException {
         //switches to garage
         root = FXMLLoader.load(SceneSwitcher.class.getResource("/fxml/Garage.fxml"));
+
         stage = Import;
         scene = new Scene(root, 1920, 1080);
         stage.setFullScreen(true);
         stage.setResizable(false);
         stage.setScene(scene);
+        stage.centerOnScreen();
         stage.show();
     }
 

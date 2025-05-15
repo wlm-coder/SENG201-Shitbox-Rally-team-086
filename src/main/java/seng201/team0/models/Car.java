@@ -96,6 +96,9 @@ public class Car {
 public int getFinalFuelTankSize(){
         return baseFuelTankSize + installedFueltanks.getFuelAdd();
 }
+public double getFuelEfficiency(){
+        return installedEngine.getFuelConMod();
+}
 public double getFinalHandling(){
         return getBaseHandling()* installedSuspension.getHandlingMod();
 }

@@ -17,6 +17,9 @@ import java.util.List;
  * makes life a whole lot easier when dealing with the usenames and such, as its only init'ed once
  * at the start and can be modified by any scene
  * @author sam
+ *
+ * Global variables - William
+ * @author William
  */
 
 
@@ -120,7 +123,8 @@ public class DataServiceController extends Application {
         baseController.init(primaryStage);
 
         primaryStage.setTitle("Shitbox Rally");
-        Scene scene = new Scene(root, 960, 540);
+        Scene scene = new Scene(root, 1920, 1080);
+        primaryStage.setFullScreen(true);
         primaryStage.setScene(scene);
         primaryStage.show();
 

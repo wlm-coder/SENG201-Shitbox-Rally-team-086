@@ -76,4 +76,8 @@ public class RoadSegment extends Line2{
     public int getRoad_id(){
         return this.road_id;
     }
+
+    public Material getMaterial(){
+        return this.material;
+    }
 }
