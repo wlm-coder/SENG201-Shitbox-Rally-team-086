@@ -210,7 +210,7 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
             Switch_buttons(DataServiceController.User.getCurrentCar());
         }
         else if ((Part_Type == parts.car) && RaceButton.getText().equals("Race")){
-            SceneSwitcher.switchToRace((Stage)((Node)event.getSource()).getScene().getWindow());
+            SceneSwitcher.switchToRace();
         }
         else{
             try{       switch(Part_Type){

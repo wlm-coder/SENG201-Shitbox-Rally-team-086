@@ -121,6 +121,7 @@ public class DataServiceController extends Application {
 
         OpeningScreen baseController = baseLoader.getController();
         baseController.init(primaryStage);
+        SceneSwitcher.setPrimaryStage(primaryStage);
 
         primaryStage.setTitle("Shitbox Rally");
         Scene scene = new Scene(root, 1920, 1080);

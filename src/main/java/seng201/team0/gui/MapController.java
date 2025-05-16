@@ -64,7 +64,7 @@ statsList.getItems().clear();
         void racePress(ActionEvent event) throws IOException {
 //DataServiceController.User.changeCurrentMap(mapOptions.get(indexPos));
 //DataServiceController.User.changeCurrentRoute(mapOptions.get(indexPos).getFirstRoute());
-SceneSwitcher.switchToRoute((Stage)((Node)event.getSource()).getScene().getWindow());
+SceneSwitcher.switchToRoute();
 
 }
 }

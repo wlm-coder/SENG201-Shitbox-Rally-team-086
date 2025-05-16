@@ -48,6 +48,6 @@ public void initialize(URL url, ResourceBundle resourceBundle) {
 void continuePress(ActionEvent event) throws Exception {
     DataServiceController.gameOverService.updateGamerOver("You Finished the Season",score, placing);
     DataServiceController.garageServices.updateShop();
-    SceneSwitcher.switchToGarage((Stage)((Node)event.getSource()).getScene().getWindow());
+    SceneSwitcher.switchToGarage();
 }
 }

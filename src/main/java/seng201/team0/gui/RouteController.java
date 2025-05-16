@@ -61,7 +61,7 @@ public class RouteController implements Initializable {
     @FXML
     void racePress(ActionEvent event) throws IOException {
         DataServiceController.User.changeCurrentRoute(nextRoutes.get(indexPos));
-        SceneSwitcher.switchToRace((Stage)((Node)event.getSource()).getScene().getWindow());
+        SceneSwitcher.switchToRace();
 
     }
 }

@@ -1,9 +1,11 @@
 package seng201.team0.gui;
 
+import javafx.scene.Node;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 import seng201.team0.race.*;
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
@@ -13,7 +15,9 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import seng201.team0.services.DataParserService;
+import seng201.team0.services.SceneSwitcher;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -77,6 +81,7 @@ public class RaceController implements Initializable {
     boolean in_menu = false;
     boolean finished = false;
     double finishTime = 0d;
+    private KeyEvent spaceKeyEvent;
 
     public void pressed(KeyEvent keyEvent) {
         switch (keyEvent.getCode()) {
@@ -94,6 +99,9 @@ public class RaceController implements Initializable {
 
         if (keyEvent.getCode() == KeyCode.SEMICOLON) {
             raceCar.getPosition().set(0, 0); // Developer code to reset car to starting line
+        }
+        if (keyEvent.getCode() == KeyCode.SPACE) {
+            this.spaceKeyEvent = keyEvent;
         }
     }
 
@@ -118,7 +126,11 @@ public class RaceController implements Initializable {
         gameLoop = new AnimationTimer() {
             @Override
             public void handle(long l) {
-                update();
+                try {
+                    update();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
             }
         };
         load();
@@ -146,7 +158,6 @@ public class RaceController implements Initializable {
         // Create the race car
         this.raceCar = new RaceCar(new Vector2(0, 0), 0, plane, racecar_image, this.trackRoute);
 
-
         System.out.println("End of RaceController Loading");
     }
 
@@ -172,7 +183,7 @@ public class RaceController implements Initializable {
             fuel_label.setTextFill(Color.DARKRED);
         }
         // Manage fuel distance label
-        gas_distance_label.setText(String.format("Next Gas: %.1f km", distanceToClosestGasStation / 1000));
+        gas_distance_label.setText(String.format("Closest Gas: %.1f km", distanceToClosestGasStation / 1000));
 
         // Update fps label
         double avgDelta = frameTimes.stream()
@@ -194,7 +205,7 @@ public class RaceController implements Initializable {
         }
     }
 
-    private void update() {
+    private void update() throws IOException {
         long newNano = System.nanoTime();
         deltaTime = (newNano - lastNano) / 1e9; // Time is seconds
         lastNano = newNano;
@@ -203,9 +214,11 @@ public class RaceController implements Initializable {
             frameTimes.removeFirst();
         }
 
-        handleRandomEvents(); // Might trigger a menu
+        handleUserInput(this.spaceKeyEvent);
 
         if (!in_menu && !finished) {
+            handleRandomEvents(); // Might trigger a menu
+
             // Check if the player is at a petrol station
             boolean atopGasStation = false;
             distanceToClosestGasStation = 99999;
@@ -231,7 +244,6 @@ public class RaceController implements Initializable {
                 stopwatch_label.setTextFill(Color.DARKGRAY);
             }
 
-            handleUserInput();
             this.raceCar.update(deltaTime);
 
             // Check if player has ran out of fuel
@@ -265,27 +277,33 @@ public class RaceController implements Initializable {
         }
     }
 
-    public void handleUserInput() {
+    public void handleUserInput(KeyEvent keyEvent) throws IOException {
         if (w_pressed) {
-            this.raceCar.accelerateForwards(2.0);
+            this.raceCar.accelerateForwards(1500*2.0*deltaTime);
         }
         if (s_pressed) {
-            this.raceCar.accelerateForwards(-1.25);
+            this.raceCar.accelerateForwards(220*-1.25*deltaTime);
         }
         if (a_pressed) {
-            this.raceCar.addTurnAngle(-.014);
+            this.raceCar.addTurnAngle(220*-.014*deltaTime);
         }
         if (d_pressed) {
-            this.raceCar.addTurnAngle(+.014);
+            this.raceCar.addTurnAngle(220*+.014*deltaTime);
         }
         if (q_pressed) {
-            this.raceCar.addTurnAngle(-.024);
+            this.raceCar.addTurnAngle(220*-.024*deltaTime);
         }
         if (e_pressed) {
-            this.raceCar.addTurnAngle(+.024);
+            this.raceCar.addTurnAngle(220*+.024*deltaTime);
         }
         if (shift_pressed) {
-            this.raceCar.brake(.023);
+            this.raceCar.brake(220*.023*deltaTime);
+        }
+        System.out.println(finished);
+        if (finished) {
+            // Switch scene
+            System.out.println("Attempting to switch to post race scene");
+            SceneSwitcher.switchToPostRace();
         }
     }
 

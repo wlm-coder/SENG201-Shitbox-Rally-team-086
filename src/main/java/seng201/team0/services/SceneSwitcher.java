@@ -18,11 +18,13 @@ public class SceneSwitcher {
     private static Stage stage;
     private static Scene scene;
     private static Parent root;
-    public static void switchToGarage(Stage Import) throws IOException {
+    private static Stage primaryStage;
+
+    public static void switchToGarage() throws IOException {
         //switches to garage
         root = FXMLLoader.load(SceneSwitcher.class.getResource("/fxml/Garage.fxml"));
 
-        stage = Import;
+        stage = primaryStage;
         scene = new Scene(root, 1920, 1080);
         stage.setResizable(false);
         stage.setScene(scene);
@@ -30,12 +32,12 @@ public class SceneSwitcher {
         stage.show();
     }
 
-    public static void switchToRace(Stage Import) throws IOException {
+    public static void switchToRace() throws IOException {
         //switches to the fun race bit
         System.out.println("Loading race scene");
         FXMLLoader fxmlLoader = new FXMLLoader(SceneSwitcher.class.getResource("/fxml/race.fxml"));
         root = fxmlLoader.load(); // Load root via the FXMLLoader instance
-        stage = Import;
+        stage = primaryStage;
 
         scene = new Scene(root, 1920, 1080);
         stage.setFullScreen(true);
@@ -61,41 +63,42 @@ public class SceneSwitcher {
         stage.show();
 
     }
-    public static void switchToPostRace(Stage Import) throws IOException {
+    public static void switchToPostRace() throws IOException {
         //switches to garage
         root = FXMLLoader.load(SceneSwitcher.class.getResource("/fxml/PostRace.fxml"));
-        stage = Import;
+        stage = primaryStage;
         scene = new Scene(root, 1920, 1080);
         stage.setFullScreen(true);
         stage.setResizable(false);
         stage.setScene(scene);
         stage.show();
+        System.out.println("End of switchToPostRace");
     }
-    public static void switchToMap(Stage Import) throws IOException {
+    public static void switchToMap() throws IOException {
         //switches to garage
         root = FXMLLoader.load(SceneSwitcher.class.getResource("/fxml/MapScreen.fxml"));
-        stage = Import;
+        stage = primaryStage;
         scene = new Scene(root, 1920, 1080);
         stage.setFullScreen(true);
         stage.setResizable(false);
         stage.setScene(scene);
         stage.show();
     }
-    public static void switchToRoute(Stage Import) throws IOException {
+    public static void switchToRoute() throws IOException {
         //switches to garage
         root = FXMLLoader.load(SceneSwitcher.class.getResource("/fxml/RouteScreen.fxml"));
-        stage = Import;
+        stage = primaryStage;
         scene = new Scene(root, 1920, 1080);
         stage.setFullScreen(true);
         stage.setResizable(false);
         stage.setScene(scene);
         stage.show();
     }
-    public static void switchToGameOver(Stage Import) throws IOException {
+    public static void switchToGameOver() throws IOException {
         //switches to garage
         root = FXMLLoader.load(SceneSwitcher.class.getResource("/fxml/GameOverScreen.fxml"));
 
-        stage = Import;
+        stage = primaryStage;
         scene = new Scene(root, 1920, 1080);
         stage.setResizable(false);
         stage.setScene(scene);
@@ -103,4 +106,7 @@ public class SceneSwitcher {
         stage.show();
     }
 
+    public static void setPrimaryStage(Stage primaryStage) {
+        SceneSwitcher.primaryStage = primaryStage;
+    }
 }

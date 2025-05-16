@@ -57,7 +57,7 @@ public class OpeningScreen implements Initializable {
         }
         else {
             DataServiceController.Init_Go(Username_input.getText(),difficutly_int, (int) raceNumber.getValue());
-            SceneSwitcher.switchToGarage((Stage)((Node)event.getSource()).getScene().getWindow());
+            SceneSwitcher.switchToGarage();
             popup.setText("Works!!!");
         }
     }

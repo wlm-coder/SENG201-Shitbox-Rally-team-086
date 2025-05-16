@@ -108,6 +108,4 @@ public class Leaderboard {
             times.set(userEntryIndex, times.get(userEntryIndex) + userTime);
         }
     }
-
-    public void get Placing
 }
