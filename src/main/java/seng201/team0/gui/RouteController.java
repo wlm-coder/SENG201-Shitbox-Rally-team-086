@@ -1,4 +1,5 @@
 package seng201.team0.gui;
+
 import javafx.scene.Node;
 import seng201.team0.models.Route;
 import javafx.fxml.FXML;
@@ -38,26 +39,26 @@ public class RouteController implements Initializable {
     private ImageView mapImage;
 
     private List<Route> nextRoutes = DataServiceController.User.getCurrentRoute().getNextRoutes();
-    private int indexPos=0;
+    private int indexPos = 0;
+
 
     public void initialize(URL url, ResourceBundle resourceBundle) {
         mapList.getItems().addAll(nextRoutes);
         mapList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Route>() {
             @Override
             public void changed(ObservableValue<? extends Route> arg0, Route arg1, Route arg2) {
-                indexPos=mapList.getSelectionModel().getSelectedIndex();
+                indexPos = mapList.getSelectionModel().getSelectedIndex();
                 changeMap(indexPos);
             }
-        });}
+        });
+    }
 
-
-
-
-    ;private void changeMap(int indexPos){
+    private void changeMap(int indexPos) {
         mapImage.setImage(new Image(nextRoutes.get(indexPos).getRouteImagePath()));
         statsList.getItems().clear();
         statsList.getItems().addAll(nextRoutes.get(indexPos).getRouteDescription());
     }
+
     @FXML
     void racePress(ActionEvent event) throws IOException {
         DataServiceController.User.changeCurrentRoute(nextRoutes.get(indexPos));

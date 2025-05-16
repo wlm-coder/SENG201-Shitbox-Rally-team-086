@@ -27,7 +27,7 @@ public class Leaderboard {
      * Create a leaderboard from an array list of other leaderboards
      * where the times for eachn of the users is the sum of their times in the other races.
      * Order of data does not matter but the user should be in all races.
-     * @param leaderboards
+     * @param leaderboards the leaderboards to sum
      */
     public Leaderboard(ArrayList<Leaderboard> leaderboards){
         this.times = new ArrayList<Double>();
@@ -87,6 +87,11 @@ public class Leaderboard {
         return names.get(index);
     }
 
+    /**
+     * Get the index where a username is stored in the leaderboard
+     * @param username The username to be checked
+     * @return the index as an integer
+     */
     public int getIndexOfUsername(String username) {
         return this.names.indexOf(username);
     }
@@ -107,5 +112,21 @@ public class Leaderboard {
             int userEntryIndex = names.indexOf(username);
             times.set(userEntryIndex, times.get(userEntryIndex) + userTime);
         }
+    }
+
+    /**
+     * Calculate a user's placing in a race for their username
+     * @param username The user of the player we want to check
+     * @return The placing as an integer. Lower is a better placing.
+     */
+    public int calculatePlacing(String username) {
+        int placement = size();
+        double myTime = getTime(username);
+        for (double time: times) {
+            if (myTime <= time) {
+                placement -= 1;
+            }
+        }
+        return placement;
     }
 }
