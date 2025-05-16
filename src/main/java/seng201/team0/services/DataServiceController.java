@@ -40,18 +40,18 @@ public class DataServiceController extends Application {
     public static Fuel_tanks Stock_Fuel_Tanks = new Fuel_tanks("Stock Fuel tanks", "stock Fuel tanks", 0, 0, 0, 0, "location");
     public static brakes Stock_brakes = new brakes("Stock brakes", "stock brakes", 0, 0, 0, 1, "location");
     // this is used in case the current car is null
-    public static Car Stock_Car = new Car("No car", "No car", 0, 0, 0, 0, 0, 0, 0, 0, 0, "location");
+    public static Car Stock_Car = new Car("No car", "No car", 0, 0, 0, 0, 0, 0, 0, 0, 0, "location","location");
     // initialising all the CARS
     public static Car Quatro = new Car("Antons Quatro", "Once a Group B legend, Now your friends main car. works most of the time, and still can rally the windy gravel farm roads you always dreamed about",
-            180, 1.5, 1, 2, 125, 0.75, 129, 300, 125, "/Materials/quatro_garage.png");
+            180, 1.5, 1, 2, 125, 0.75, 129, 300, 125, "/Materials/quatro_garage.png","/Materials/Quatro_topdown.png");
     public static Car Mirage = new Car("Mums Mirage", "Somehow this old thing Still works. Rolled at least once, and has more holes than rust. Not advised to be taken off paved roads for safety reasons",
-            100, 3, 0.5, 1, 75, 0.5, 75, 150, 50, "/Materials/Mirage_image.png");
+            100, 3, 0.5, 1, 75, 0.5, 75, 150, 50, "/Materials/Mirage_image.png","/Materials/mirage_topdown.png");
     public static Car Porche = new Car("Dads 924", "Found in an old shed and running a Van engine, this thing is not the fastest car on the road, however it is a sports car, and still is a menace behind the right driver."
-            , 200, 2, 3, 1.25, 140, 0.8, 124, 500, 300, "/Materials/924_image.png");
+            , 200, 2, 3, 1.25, 140, 0.8, 124, 500, 300, "/Materials/924_image.png","/Materials/porche_topdown.png");
     public static Car Supra = new Car("Marks Supra", "Famous through both a Movie series and an Anime, this thing packs one serious punch. Best driven to girlypop "
-            , 250, 2, 1.25, 3, 210, 0.7, 141, 600, 500, "/Materials/Supra_Image.png");
+            , 250, 2, 1.25, 3, 210, 0.7, 141, 600, 500, "/Materials/Supra_Image.png","/Materials/Supara_topdown.png");
     public static Car Legacy = new Car("Tonies Legacy", "A legendary mid 90s rally car that won several world championships. this one has been kitted out to blow car alarms while winning any rally thrown at it.",
-            270, 3, 3, 3, 150, 0.9, 146, 1000, 750, "/Materials/Subaru_Image.png");
+            270, 3, 3, 3, 150, 0.9, 146, 1000, 750, "/Materials/Subaru_Image.png","/Materials/Legacy_topdown.png");
     // initialising all the ENGINES
     public static Engine V6 = new Engine("Inline V6", "the most basic engine you could think of, thrown into pretty much every car you could think of.",
             100, 90, 20, 1.5, 1, 1.5, "/Materials/v6_image.png");

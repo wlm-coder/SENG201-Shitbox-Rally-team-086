@@ -28,10 +28,11 @@ public class Car {
     private final int sellPrice;
     private final String flavourText;
     private final String imagePath;
+    private final String topImagePath;
 
     //init
     public Car(String carName, String flavourText, double BaseSpeed, double BaseHandling, double baseOffRoad, double baseOnRoad,
-               int baseFuelTankSize, double baseReliability, int baseWeight, int buyPrice, int sellPrice, String imagePath) {
+               int baseFuelTankSize, double baseReliability, int baseWeight, int buyPrice, int sellPrice, String imagePath, String topImagePath) {
         //basic parts
         this.carName = carName;
         this.flavourText = flavourText;
@@ -45,6 +46,7 @@ public class Car {
         this.buyPrice = buyPrice;
         this.sellPrice = sellPrice;
         this.imagePath = imagePath;
+        this.topImagePath = topImagePath;
         //linking "stock" parts for the car
 
         installedEngine = DataServiceController.Stock_Engine;
@@ -65,6 +67,7 @@ public class Car {
     public double getBaseReliability() {return baseReliability;}
     public int getBaseWeight() {return baseWeight;}
     public String getImagePath() {return imagePath;}
+    public String getTopImagePath(){return topImagePath;}
     //garage returns
     public boolean isitBought() {return isBought;}
     public int getBuyPrice() {return buyPrice;}
@@ -77,6 +80,7 @@ public class Car {
     public String getInstalled_suspension(){return installedSuspension.getName();}
     public String getInstalledBrakes(){return installedBrakes.getName();}
 //car final stat returns
+    public int getRepairCost(){return buyPrice/2;}
     public double getFinalMaxSpeed(){
         return (baseSpeed * installedEngine.getSpeedMod());
     }
