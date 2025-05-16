@@ -21,11 +21,10 @@ public class Route {
     private String routeDescription;
     private int noOfPetrolStations;
     private List<Route> nextRoutes;
-    private Road routeRoad;
+    private String routeRoadPath;
     private ArrayList<GasStation> gasStations;
-    private Leaderboard leaderboard;
 
-    public Route(String routeName, String routeImagePath, int routeDifficulty, int routeLength, String routeDescription, int noOfPetrolStations, List<Route> nextRoutes, Road routeRoad) {
+    public Route(String routeName, String routeImagePath, int routeDifficulty, int routeLength, String routeDescription, int noOfPetrolStations, List<Route> nextRoutes, String routeRoad) {
         this.routeName = routeName;
         this.routeImagePath = routeImagePath;
         this.routeDifficulty = routeDifficulty;
@@ -33,7 +32,7 @@ public class Route {
         this.routeDescription = routeDescription;
         this.noOfPetrolStations = noOfPetrolStations;
         this.nextRoutes = nextRoutes;
-        this.routeRoad = routeRoad;
+        this.routeRoadPath = routeRoad;
     }
 public String getRouteName() {return routeName;}
     public String getRouteImagePath() {return routeImagePath;}
@@ -42,7 +41,7 @@ public String getRouteName() {return routeName;}
     public String getRouteDescription() {return routeDescription;}
     public int getNoOfPetrolStations() {return noOfPetrolStations;}
     public List<Route> getNextRoutes() {return nextRoutes;}
-    public Road getRouteRoad() {return routeRoad;}
+    public String getRouteRoad() {return routeRoadPath;}
 
 }
 

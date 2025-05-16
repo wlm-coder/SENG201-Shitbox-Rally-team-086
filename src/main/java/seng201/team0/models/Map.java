@@ -16,7 +16,8 @@ public class Map {
     private String mapDifficulty;
     private int noOfEntried;
     private int noOfRoutes;
-    public Map(String mapImagePath, Route firstRoute, int rewardMoney, String mapDifficulty, String mapName,int noOfEntried, int noOfRoutes){
+    private String leaderboardPath;
+    public Map(String mapImagePath, Route firstRoute, int rewardMoney, String mapDifficulty, String mapName,int noOfEntried, int noOfRoutes, String leaderboardPath){
         this.mapImagePath = mapImagePath;
         this.firstRoute = firstRoute;
         this.rewardMoney = rewardMoney;
@@ -24,6 +25,8 @@ public class Map {
         this.mapName = mapName;
         this.noOfEntried = noOfEntried;
         this.noOfRoutes = noOfRoutes;
+        this.leaderboardPath = leaderboardPath;
+
     }
     public String getMapImagePath(){return mapImagePath;}
     public String getMapDifficulty(){return mapDifficulty;}
@@ -32,6 +35,7 @@ public class Map {
     public int getNoOfEntried(){return noOfEntried;}
     public int getNoOfRoutes(){return noOfRoutes;}
     public int getRewardMoney(){return rewardMoney;}
+    public String getLeaderboardPath(){return leaderboardPath;}
 public List<String> getStatList(){
         String name = getMapName();
         String difficulty = "Difficulty: "+getMapDifficulty();
