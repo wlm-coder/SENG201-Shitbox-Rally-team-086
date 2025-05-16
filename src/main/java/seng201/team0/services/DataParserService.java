@@ -51,7 +51,9 @@ public class DataParserService {
             materials.add(material);
         }
 
-        return new Road(nodes,plane,materials,roadRadius);
+        ArrayList<GasStation> gasStations = loadGasStations(routeName,plane);
+
+        return new Road(nodes,plane,materials,roadRadius,gasStations);
     }
 
     /**

@@ -1,11 +1,7 @@
 package seng201.team0.gui;
 
-import javafx.scene.Node;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.Paint;
-import javafx.scene.shape.Rectangle;
-import javafx.stage.Stage;
 import seng201.team0.race.*;
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
@@ -25,30 +21,28 @@ import java.util.Random;
 import java.util.ResourceBundle;
 
 public class RaceController implements Initializable {
-    ArrayList<GasStation> gasStations;
-
     @FXML
     private AnchorPane plane;
     @FXML
-    private Label race_name_label;
+    private Label raceNameLabel;
     @FXML
-    private Label velocity_text;
+    private Label velocityTextLabel;
     @FXML
     public Label xy_position;
     @FXML
-    public Label fuel_label;
+    public Label fuelLabel;
     @FXML
-    public Label fps_label;
+    public Label fpsLabel;
     @FXML
     public Label stopwatch_label;
     @FXML
-    public Label finished_label;
+    public Label finishedLabel;
     @FXML
-    public Label gas_distance_label;
+    public Label gasDistanceLabel;
     @FXML
-    public Label finish_subtext_label;
+    public Label finishSubtextLabel;
     @FXML
-    public ImageView racecar_image;
+    public ImageView racecarImage;
 
     Random random = new Random(); // Randomizer for random events.
 
@@ -81,7 +75,6 @@ public class RaceController implements Initializable {
     boolean in_menu = false;
     boolean finished = false;
     double finishTime = 0d;
-    private KeyEvent spaceKeyEvent;
 
     public void pressed(KeyEvent keyEvent) {
         switch (keyEvent.getCode()) {
@@ -95,13 +88,6 @@ public class RaceController implements Initializable {
             case N -> n_pressed = true;
             case SHIFT -> shift_pressed = true;
             case SPACE -> space_pressed = true;
-        }
-
-        if (keyEvent.getCode() == KeyCode.SEMICOLON) {
-            raceCar.getPosition().set(0, 0); // Developer code to reset car to starting line
-        }
-        if (keyEvent.getCode() == KeyCode.SPACE) {
-            this.spaceKeyEvent = keyEvent;
         }
     }
 
@@ -151,18 +137,17 @@ public class RaceController implements Initializable {
         lastNano = System.nanoTime();
 
         // Add the gas stations and track
-        this.gasStations = DataParserService.loadGasStations("test", plane);
         this.trackRoute = DataParserService.loadRoad("test", plane);
         Leaderboard leaderboard = DataParserService.loadLeaderboard("test");
 
         // Create the race car
-        this.raceCar = new RaceCar(new Vector2(0, 0), 0, plane, racecar_image, this.trackRoute);
+        this.raceCar = new RaceCar(new Vector2(0, 0), 0, plane, racecarImage, this.trackRoute);
 
         System.out.println("End of RaceController Loading");
     }
 
     private void updateScreenText() {
-        this.velocity_text.setText(Math.round(raceCar.getSpeed() / 10) + " km/h");
+        this.velocityTextLabel.setText(Math.round(raceCar.getSpeed() / 10) + " km/h");
         this.xy_position.setText("XY: " + Math.round(raceCar.getX()) + " " + Math.round(raceCar.getY()));
 
         //Stopwatch timer
@@ -174,16 +159,16 @@ public class RaceController implements Initializable {
         // Manage the fuel label
         double fuel = raceCar.getCurrentFuel();
         double maxFuel = raceCar.getMAX_FUEL();
-        this.fuel_label.setText(Math.round(fuel) + "/" + Math.round(maxFuel) + " L");
+        this.fuelLabel.setText(Math.round(fuel) + "/" + Math.round(maxFuel) + " L");
         if (fuel > maxFuel * .5) {
-            fuel_label.setTextFill(Color.rgb(87, 87, 87));
+            fuelLabel.setTextFill(Color.rgb(87, 87, 87));
         } else if (fuel > maxFuel * .15) {
-            fuel_label.setTextFill(Color.DARKGOLDENROD);
+            fuelLabel.setTextFill(Color.DARKGOLDENROD);
         } else {
-            fuel_label.setTextFill(Color.DARKRED);
+            fuelLabel.setTextFill(Color.DARKRED);
         }
         // Manage fuel distance label
-        gas_distance_label.setText(String.format("Closest Gas: %.1f km", distanceToClosestGasStation / 1000));
+        gasDistanceLabel.setText(String.format("Closest Gas: %.1f km", distanceToClosestGasStation / 1000));
 
         // Update fps label
         double avgDelta = frameTimes.stream()
@@ -192,16 +177,16 @@ public class RaceController implements Initializable {
                 .orElse(deltaTime);  // fallback
 
         double avgFps = 1.0 / avgDelta;
-        this.fps_label.setText(String.format("FPS: %.1f", avgFps));
+        this.fpsLabel.setText(String.format("FPS: %.1f", avgFps));
 
         // Finished screen
 //        finished_label.setOpacity(0);
         if (finished) {
-            finished_label.setOpacity(1);
-            finish_subtext_label.setOpacity(1);
+            finishedLabel.setOpacity(1);
+            finishSubtextLabel.setOpacity(1);
         } else {
-            finished_label.setOpacity(0);
-            finish_subtext_label.setOpacity(0);
+            finishedLabel.setOpacity(0);
+            finishSubtextLabel.setOpacity(0);
         }
     }
 
@@ -214,7 +199,7 @@ public class RaceController implements Initializable {
             frameTimes.removeFirst();
         }
 
-        handleUserInput(this.spaceKeyEvent);
+        handleUserInput();
 
         if (!in_menu && !finished) {
             handleRandomEvents(); // Might trigger a menu
@@ -222,7 +207,7 @@ public class RaceController implements Initializable {
             // Check if the player is at a petrol station
             boolean atopGasStation = false;
             distanceToClosestGasStation = 99999;
-            for (GasStation gasStation : gasStations) {
+            for (GasStation gasStation : trackRoute.getGasStations()) {
                 if (gasStation.isPositionOnGasStation(raceCar.getPosition())) {
                     atopGasStation = true;
                 }
@@ -232,7 +217,7 @@ public class RaceController implements Initializable {
                 }
             }
             if (atopGasStation && raceCar.isStationary()) {
-                raceCar.pumpFuel(15 * Math.abs(Math.cos(stopwatchTimer)) * deltaTime);
+                raceCar.pumpFuel(20 * Math.abs(Math.cos(stopwatchTimer)) * deltaTime);
             }
 
             // Increase the stopwatch
@@ -248,7 +233,7 @@ public class RaceController implements Initializable {
 
             // Check if player has ran out of fuel
             if (!this.raceCar.doesHaveFuel()) {
-                System.out.println("Ran out of fuel");
+                earlyTerminateRace("Player has ran out of fuel");
             }
 
             // Check if player has reached the end of the race
@@ -272,12 +257,12 @@ public class RaceController implements Initializable {
 
     private void updateMapSpriteLocations() {
         trackRoute.updateRoadSegements(Vector2.sub(raceCar.getPosition(), screenCenter));
-        for (GasStation station : this.gasStations) {
+        for (GasStation station : this.trackRoute.getGasStations()) {
             station.updateSpriteScreenLocation(Vector2.sub(raceCar.getPosition(), screenCenter));
         }
     }
 
-    public void handleUserInput(KeyEvent keyEvent) throws IOException {
+    public void handleUserInput() throws IOException {
         if (w_pressed) {
             this.raceCar.accelerateForwards(1500*2.0*deltaTime);
         }
@@ -299,8 +284,7 @@ public class RaceController implements Initializable {
         if (shift_pressed) {
             this.raceCar.brake(220*.023*deltaTime);
         }
-        System.out.println(finished);
-        if (finished) {
+        if (space_pressed && finished) {
             // Switch scene
             System.out.println("Attempting to switch to post race scene");
             SceneSwitcher.switchToPostRace();
@@ -317,20 +301,23 @@ public class RaceController implements Initializable {
 
                 switch (random.nextInt(0, 3)) {
                     case 1: // Passenger
-                        System.out.println("Random event 1");
+                        System.out.println("Passenger event");
                         break;
                     case 2: // Car breaks down
-                        System.out.println("Random event 2");
-                        break;
-                    case 3:
-                        System.out.println("Random event 3");
-                        break;
-                    case 4:
-                        System.out.println("Random event 4");
+                        System.out.println("Car broken down");
+                        earlyTerminateRace("Car has broken down!");
                         break;
                 }
 
             }
         }
+    }
+
+    /** Ends the route and sets the player to DidNotFinish
+     * @param reason The reason the player finished early I.E "Ran out of gas"
+     */
+    private void earlyTerminateRace(String reason) {
+        finished = true;
+        System.out.println("Player finished race early: "+reason);
     }
 }

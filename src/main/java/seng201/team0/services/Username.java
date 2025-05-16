@@ -30,7 +30,8 @@ public class Username {
         this.noOfRaces = noOfRaces;
         difficulty_init(difficulty);
     }
-// basic return functions
+
+    // basic return functions
     public String getName() {return name;}
     public int getDifficulty() {return difficulty;}
     public int getNoOfRaces() {return noOfRaces;}
@@ -48,7 +49,7 @@ public class Username {
         else if (difficulty == 2){money =500;}
         else{money =250;}
     }
-    public void changeMoney(int change){money += change;}
+    public void addMoney(int change){money += change;}
     public void changeCurrentMap(Map map){currentMap = map;}
     public void changeCurrentRoute(Route route){currentRoute = route;}
     public Map getCurrentMap(){return currentMap;}

@@ -12,10 +12,11 @@ public class Road {
 
     private final ArrayList<Vector2> nodes;
     private final ArrayList<RoadSegment> roads;
+    ArrayList<GasStation> gasStations;
 
     protected final Vector2 finishPosition;
 
-    public Road(ArrayList<Vector2> nodes, AnchorPane plane, ArrayList<Material> materials, double roadRadius){
+    public Road(ArrayList<Vector2> nodes, AnchorPane plane, ArrayList<Material> materials, double roadRadius, ArrayList<GasStation> gasStations){
         if (plane == null) {
             throw new RuntimeException("AnchorPane plane cannot be null!");
         }
@@ -24,6 +25,7 @@ public class Road {
         this.nodes = nodes;
         this.roads = new ArrayList<RoadSegment>(nodes.size()-1);
         this.roadRadius = roadRadius;
+        this.gasStations = gasStations;
 
         for (int i = 0; i < nodes.size() - 1; i++) {
             Vector2 node1 = nodes.get(i);
@@ -89,5 +91,9 @@ public class Road {
 
     public ArrayList<RoadSegment> getRoadSegments(){
         return this.roads;
+    }
+
+    public ArrayList<GasStation> getGasStations() {
+        return this.gasStations;
     }
 }

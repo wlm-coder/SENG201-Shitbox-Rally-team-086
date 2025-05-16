@@ -17,24 +17,24 @@ public class GarageServices {
     public List<Tyres> tyresList = List.of(DataServiceController.gen_tyres, DataServiceController.off_tyres, DataServiceController.on_tyres);
     public void buyItem(Car_parts part){
         if(part.isBought()){
-            DataServiceController.User.changeMoney(part.getSellPrice());
+            DataServiceController.User.addMoney(part.getSellPrice());
             part.sell();
         }
         else{
             if(DataServiceController.User.getMoney()- part.getBuyPrice()>=0){
-                DataServiceController.User.changeMoney(-part.getBuyPrice());
+                DataServiceController.User.addMoney(-part.getBuyPrice());
                 part.buy();
             }
         }
     }
     public void buyItem(Car part){
         if(part.isitBought()){
-            DataServiceController.User.changeMoney(part.getSellPrice());
+            DataServiceController.User.addMoney(part.getSellPrice());
             part.changeBoughtState();
         }
         else{
             if(DataServiceController.User.getMoney()- part.getBuyPrice()>=0){
-                DataServiceController.User.changeMoney(-part.getBuyPrice());
+                DataServiceController.User.addMoney(-part.getBuyPrice());
                 part.changeBoughtState();
             }
         }
