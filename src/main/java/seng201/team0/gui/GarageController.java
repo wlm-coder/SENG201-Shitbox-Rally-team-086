@@ -302,6 +302,12 @@ private void Switch_buttons(Car_parts part){
             Switch_item(part);
     }
     }
+    else if(DataServiceController.User.getCurrentCar().equals(DataServiceController.Stock_Car)){
+        BuySell.setText("Select a car first");
+        RaceButton.setDisable(true);
+        BuySell.setDisable(true);
+        RaceButton.setText("Buy first");
+    }
     else {BuySell.setText("Buy ("+part.getBuyPrice()+")");
         RaceButton.setDisable(true);
     RaceButton.setText("Buy First");
