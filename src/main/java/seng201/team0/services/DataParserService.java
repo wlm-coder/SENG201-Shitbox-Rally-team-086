@@ -69,7 +69,6 @@ public class DataParserService {
             double yCoord = Integer.parseInt(splitLine[1]);
             gasStations.add(new GasStation(new Vector2(xCoord,yCoord),200,plane));
         }
-
         return gasStations;
     }
 

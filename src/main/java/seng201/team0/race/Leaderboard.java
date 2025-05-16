@@ -24,6 +24,32 @@ public class Leaderboard {
     }
 
     /**
+     * Create a leaderboard from an array list of other leaderboards
+     * where the times for eachn of the users is the sum of their times in the other races.
+     * Order of data does not matter but the user should be in all races.
+     * @param leaderboards
+     */
+    public Leaderboard(ArrayList<Leaderboard> leaderboards){
+        this.times = new ArrayList<Double>();
+        this.names = new ArrayList<String>();
+        this.listSize = leaderboards.getFirst().size();
+
+        // Add each user to the list
+        for (int i =1; i < this.listSize; i++){
+            String userUsername = leaderboards.getFirst().getUsername(i);
+            this.addUserTime(userUsername,0d);
+        }
+        // For each user in the list, add their time.
+        for (int i =1; i < this.listSize; i++){
+            String userUsername = this.getUsername(i);
+            for(Leaderboard leaderboard: leaderboards) {
+                this.addUserTime(userUsername,leaderboard.getTime(userUsername));
+            }
+        }
+
+    }
+
+    /**
      * Returns the total number of entries in the leaderboard.
      * @return an integer representing how many name-time pairs are stored
      */
@@ -60,4 +86,28 @@ public class Leaderboard {
     public String getUsername(int index) {
         return names.get(index);
     }
+
+    public int getIndexOfUsername(String username) {
+        return this.names.indexOf(username);
+    }
+
+    /**
+     * Add the user's time to the list.
+     * If the name is already in the last just sum the new time with existing time.
+     * If the user is not already in the list then add them to the list along with their time.
+     * @param username The user's name
+     * @param userTime The time the user scored.
+     */
+    public void addUserTime(String username, double userTime){
+        //Check if the user is not already in the leaderboard
+        if (!names.contains(username)){
+            names.add(username);
+            times.add(userTime);
+        } else {
+            int userEntryIndex = names.indexOf(username);
+            times.set(userEntryIndex, times.get(userEntryIndex) + userTime);
+        }
+    }
+
+    public void get Placing
 }
