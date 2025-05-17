@@ -56,7 +56,7 @@ public enum Route {
 
     public String getImagePath() {
         String imagePath = this.toString();
-        if (imagePath.endsWith("reversed")){imagePath.replace("reversed","");}
+        if (imagePath.endsWith("reversed")){imagePath = imagePath.replace("reversed","");}
         return "resources/ImageIcons/RouteImages/"+ imagePath;
     }
 

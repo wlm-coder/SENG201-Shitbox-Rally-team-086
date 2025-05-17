@@ -4,15 +4,21 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
+import seng201.team0.services.DataServiceController;
+import seng201.team0.services.Map;
 import seng201.team0.services.SceneSwitcher;
 
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 import java.util.ResourceBundle;
 
 /**
@@ -22,7 +28,7 @@ import java.util.ResourceBundle;
 public class MapController implements Initializable {
 
     @FXML
-    private ListView<Map> mapList;
+    private ListView<String> mapList;
 
     @FXML
     private Button raceButton;
@@ -33,32 +39,53 @@ public class MapController implements Initializable {
     @FXML
     private ImageView mapImage;
 
-//    private List<Map> mapOptions = DataServiceController.mapList();
     private int indexPos=0;
+    private List<Map> maps = getMaps();
+
 
     public void initialize(URL url, ResourceBundle resourceBundle) {
-//mapList.getItems().addAll(mapOptions);
-        mapList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Map>() {
+mapList.getItems().addAll(maps.stream().toString());
+        mapList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
 @Override
-        public void changed(ObservableValue<? extends Map> arg0, Map arg1, Map arg2) {
+        public void changed(ObservableValue<? extends String> arg0, String arg1, String arg2) {
             indexPos=mapList.getSelectionModel().getSelectedIndex();
             changeMap(indexPos);
         }
         });}
 
-
-
-
-;private void changeMap(int indexPos){
-//mapImage.setImage(new Image(mapOptions.get(indexPos).getMapImagePath()));
+private void changeMap(int indexPos){
+mapImage.setImage(new Image(maps.get(indexPos).getImageIconPath()));
 statsList.getItems().clear();
-//statsList.getItems().addAll(mapOptions.get(indexPos).getStatList());
-}
-@FXML
+String entries = "Entries: "+maps.get(indexPos).getNumberOfEntries();
+String maxPrizeMoney = "Prize Money: "+maps.get(indexPos).getMaxPrizeMoney();
+String Duration = "Duration: "+maps.get(indexPos).getDuration()+" Hours";
+statsList.getItems().addAll(List.of(entries,maxPrizeMoney,Duration));}
+
+
+
+    @FXML
         void racePress(ActionEvent event) throws IOException {
-//DataServiceController.User.changeCurrentMap(mapOptions.get(indexPos));
-//DataServiceController.User.changeCurrentRoute(mapOptions.get(indexPos).getFirstRoute());
+DataServiceController.User.changeCurrentMap(maps.get(indexPos));
 SceneSwitcher.switchToRoute();
 
+}
+private List<Map> getMaps(){
+    Random rand = new Random();
+    Map ita;
+    Map jp;
+    Map nz;
+    if (rand.nextBoolean()){
+        ita = Map.ItalyForward;
+    }
+    else{ita = Map.ItalyReversed;}
+    if (rand.nextBoolean()){
+        jp = Map.JapanForward;
+    }
+    else{jp = Map.JapanReversed;}
+    if (rand.nextBoolean()){
+        nz = Map.NZForward;
+    }
+    else{nz = Map.NZReversed;}
+    return List.of(ita,jp,nz);
 }
 }
