@@ -2,7 +2,6 @@ package seng201.team0.gui;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.beans.value.ChangeListener;
@@ -11,7 +10,6 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.beans.value.ObservableValue;
-import javafx.stage.Stage;
 
 import seng201.team0.models.*;
 import seng201.team0.services.DataServiceController;
@@ -183,6 +181,10 @@ public class GarageController implements Initializable {
     @FXML
     void BuySell(ActionEvent event) {
         if (Part_Type == parts.car) {
+            // checks if its the stock car and automatically switches it out so you dont have to equip it
+            if(DataServiceController.User.getCurrentCar().equals(DataServiceController.Stock_Car)){
+                DataServiceController.User.changeCurrentCar(Cars_List.get(Index_Pos));
+            }
             services.buyItem(Cars_List.get(Index_Pos));
             Switch_buttons(Cars_List.get(Index_Pos));
             Switch_item(Cars_List.get(Index_Pos));
@@ -207,23 +209,23 @@ public class GarageController implements Initializable {
             try {
                 switch (Part_Type) {
                     case parts.engine: {
-                        DataServiceController.User.getCurrentCar().change_part((Engine) temp_part);
+                        DataServiceController.User.getCurrentCar().changePart((Engine) temp_part);
                         break;
                     }
                     case parts.suspension: {
-                        DataServiceController.User.getCurrentCar().change_part((Suspension) temp_part);
+                        DataServiceController.User.getCurrentCar().changePart((Suspension) temp_part);
                         break;
                     }
                     case parts.brakes: {
-                        DataServiceController.User.getCurrentCar().change_part((brakes) temp_part);
+                        DataServiceController.User.getCurrentCar().changePart((brakes) temp_part);
                         break;
                     }
                     case parts.tyres: {
-                        DataServiceController.User.getCurrentCar().change_part((Tyres) temp_part);
+                        DataServiceController.User.getCurrentCar().changePart((Tyres) temp_part);
                         break;
                     }
                     case parts.fuel_tanks: {
-                        DataServiceController.User.getCurrentCar().change_part((Fuel_tanks) temp_part);
+                        DataServiceController.User.getCurrentCar().changePart((Fuel_tanks) temp_part);
                     }
 
                 }

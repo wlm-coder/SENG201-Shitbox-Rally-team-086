@@ -123,20 +123,20 @@ public double getBraking(){
         else{
             isBought =false;}
     }
-    public void change_part(Engine part){
+    public void changePart(Engine part){
         installedEngine.changeLinkedCar(DataServiceController.Stock_Car);
         installedEngine = (Engine) part;
         installedEngine.changeLinkedCar(Username.currentCar);}
-    public void change_part(Suspension part){
+    public void changePart(Suspension part){
         installedSuspension.changeLinkedCar(DataServiceController.Stock_Car);
         installedSuspension =  part; installedSuspension.changeLinkedCar(Username.currentCar);}
-    public void change_part(Tyres part){
+    public void changePart(Tyres part){
         installedTyres.changeLinkedCar(DataServiceController.Stock_Car);
         installedTyres =  part; installedTyres.changeLinkedCar(Username.currentCar);}
-    public void change_part(Fuel_tanks part){
+    public void changePart(Fuel_tanks part){
         installedFueltanks.changeLinkedCar(DataServiceController.Stock_Car);
         installedFueltanks =  part; installedFueltanks.changeLinkedCar(Username.currentCar);}
-    public void change_part(brakes part){
+    public void changePart(brakes part){
         installedBrakes.changeLinkedCar(DataServiceController.Stock_Car);
         installedBrakes =  part; installedBrakes.changeLinkedCar(Username.currentCar);}
 // returning the final stats as a list for the garage

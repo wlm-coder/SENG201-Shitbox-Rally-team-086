@@ -27,15 +27,20 @@ public class GarageServices {
             }
         }
     }
-    public void buyItem(Car part){
-        if(part.isitBought()){
-            DataServiceController.User.addMoney(part.getSellPrice());
-            part.changeBoughtState();
+    public void buyItem(Car car){
+        if(car.isitBought()){
+            DataServiceController.User.addMoney(car.getSellPrice());
+            car.changeBoughtState();
+            car.changePart(DataServiceController.Stock_Tyres);
+            car.changePart(DataServiceController.Stock_brakes);
+            car.changePart(DataServiceController.Stock_Engine);
+            car.changePart(DataServiceController.Stock_Suspension);
+            car.changePart(DataServiceController.Stock_Fuel_Tanks);
         }
         else{
-            if(DataServiceController.User.getMoney()- part.getBuyPrice()>=0){
-                DataServiceController.User.addMoney(-part.getBuyPrice());
-                part.changeBoughtState();
+            if(DataServiceController.User.getMoney()- car.getBuyPrice()>=0){
+                DataServiceController.User.addMoney(-car.getBuyPrice());
+                car.changeBoughtState();
             }
         }
     }

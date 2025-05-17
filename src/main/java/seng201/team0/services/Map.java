@@ -4,6 +4,7 @@ import seng201.team0.race.Leaderboard;
 
 import java.util.List;
 
+
 public enum Map {
     NZForward,
     NZReversed,

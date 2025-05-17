@@ -22,7 +22,8 @@ import java.util.Random;
 import java.util.ResourceBundle;
 
 /**
- * controls the map selector screen. acsessed from the garage
+ * controls the map selector screen. acsessed from the garage and allows you to go into the route screen
+ * @author sam
  */
 
 public class MapController implements Initializable {
