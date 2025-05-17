@@ -84,7 +84,7 @@ public enum Map {
     }
 
     public String getImageIconPath(){
-        String folderPath = "src/main/resources/";
+        String folderPath = "src/main/resources/ImageIcons/Maps";
         return switch (this){
             case NZForward -> folderPath + "nzForward.png";
             case NZReversed -> folderPath + "nzReversed.png";

@@ -71,6 +71,7 @@ public class MapController implements Initializable {
 
     @FXML
     void racePress(ActionEvent event) throws IOException {
+
         MapRouteDataService.setCurrentMap(maps.get(indexPos));
         SceneSwitcher.switchToRoute();
 
