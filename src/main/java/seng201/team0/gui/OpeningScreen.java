@@ -23,7 +23,7 @@ import java.util.ResourceBundle;
 
 public class OpeningScreen implements Initializable {
     private int difficutly_int=0;
-    private String[] difficulty = {"Easy","Medium","Hard"};
+    private String[] difficulty = {"Easy","Medium","Hard", "Dev"};
 
 
     @FXML
@@ -65,6 +65,9 @@ public class OpeningScreen implements Initializable {
         if (ChoiceBox.getValue().equals("Easy")) {difficutly_int=1;}
         else if (ChoiceBox.getValue().equals("Medium")) {difficutly_int=2;}
         else if (ChoiceBox.getValue().equals("Hard")) {difficutly_int=3;}
+        else if (ChoiceBox.getValue().equals("Dev")) {difficutly_int=4;}
+
+        }
     }
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
