@@ -68,7 +68,7 @@ public class OpeningScreen implements Initializable {
         else if (ChoiceBox.getValue().equals("Dev")) {difficutly_int=4;}
 
         }
-    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         popup.setText("");
