@@ -204,7 +204,7 @@ public class GarageController implements Initializable {
             Current_Car.setText("Current Car: " + DataServiceController.User.getCurrentCar().getCarName());
             Switch_buttons(DataServiceController.User.getCurrentCar());
         } else if ((Part_Type == parts.car) && RaceButton.getText().equals("Race")) {
-            SceneSwitcher.switchToRace();
+            SceneSwitcher.switchToMap();
         } else {
             try {
                 switch (Part_Type) {
