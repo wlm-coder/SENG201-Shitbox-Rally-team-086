@@ -178,6 +178,11 @@ public class GarageController implements Initializable {
         });
     }
 
+    /**
+     * the buy button for the garage
+     * it doesnt matter if its a part or a car, it will figure it out
+     * @param event
+     */
     @FXML
     void BuySell(ActionEvent event) {
         if (Part_Type == parts.car) {
@@ -196,6 +201,11 @@ public class GarageController implements Initializable {
 
     }
 
+    /**
+     * the equip button acts as the equip, select and race button for cars and parts
+     * @param event
+     * @throws IOException
+     */
     @FXML
     void EquipRace(ActionEvent event) throws IOException {
         //first checks if its a car, if not it will think its a part and will equip it onto the current car
@@ -204,7 +214,7 @@ public class GarageController implements Initializable {
             Current_Car.setText("Current Car: " + DataServiceController.User.getCurrentCar().getCarName());
             Switch_buttons(DataServiceController.User.getCurrentCar());
         } else if ((Part_Type == parts.car) && RaceButton.getText().equals("Race")) {
-            SceneSwitcher.switchToRace();
+            SceneSwitcher.switchToMap();
         } else {
             try {
                 switch (Part_Type) {
@@ -240,6 +250,10 @@ public class GarageController implements Initializable {
 
     }
 
+    /**
+     * switches the image, text and name of the currently selected part
+     * @param part
+     */
     private void Switch_item(Car_parts part) {
         //switches all of the text stuff for car parts
         stats.getItems().clear();
@@ -249,6 +263,10 @@ public class GarageController implements Initializable {
         Reference_Image.setImage(thing);
     }
 
+    /**
+     * switches the image, text and name of the currently selected car
+     * @param car
+     */
     private void Switch_item(Car car) {
         //switches all of the text stuff for cars
         stats.getItems().clear();
@@ -257,7 +275,10 @@ public class GarageController implements Initializable {
         Image thing = new Image(getClass().getResourceAsStream(car.getImagePath()));
         Reference_Image.setImage(thing);
     }
-
+/**
+ * switches the buttons for the selected car
+ * @param car
+ */
     private void Switch_buttons(Car car) {
         //switches all buttons and money for cars
         MONEYYYYYY.setText("Money: " + DataServiceController.User.getMoney() + "");
@@ -287,6 +308,10 @@ public class GarageController implements Initializable {
 
     }
 
+    /**
+     * switches the buttons for the car parts
+     * @param part
+     */
     private void Switch_buttons(Car_parts part) {
         //switches the buttons and money for all car parts
         MONEYYYYYY.setText("Money: " + DataServiceController.User.getMoney() + "");
@@ -318,6 +343,10 @@ public class GarageController implements Initializable {
 
     }
 
+    /**
+     * preloads the car parts at the start of selection
+     * @param part
+     */
     private void Preloader(Car_parts part) {
         //all this does is stop the bug of the buttons not loading when first opening a list by making it always go to the first one
         temp_part = part;
@@ -325,6 +354,10 @@ public class GarageController implements Initializable {
         Switch_buttons(part);
     }
 
+    /**
+     * preloads the car at the start of selection
+     * @param list
+     */
     private void Car_Preloader(List<Car> list) {
 
         BuySell.setDisable(false);

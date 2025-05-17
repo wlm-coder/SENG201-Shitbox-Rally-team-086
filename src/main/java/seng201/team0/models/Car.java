@@ -5,6 +5,12 @@ import seng201.team0.services.Username;
 
 import java.util.List;
 
+/**
+ * Car deals with all of the car bits in both the garage and the race. parts directly affect stats in multiple ways, and are doubly linked to the car
+ * due to car being slighly different to car parts, car does not interface with cap parts
+ * this and car parts is technically code debt as we did his before we properly figured out we could do all of this with enums
+ * @author sam
+ */
 public class Car {
     // internal(non linked) numbers
     private final String carName;
@@ -31,6 +37,23 @@ public class Car {
     private final String topImagePath;
 
     //init
+
+    /**
+     * All of the inital stats of the car before it is upgraded
+     * @param carName
+     * @param flavourText
+     * @param BaseSpeed
+     * @param BaseHandling
+     * @param baseOffRoad
+     * @param baseOnRoad
+     * @param baseFuelTankSize
+     * @param baseReliability
+     * @param baseWeight
+     * @param buyPrice
+     * @param sellPrice
+     * @param imagePath
+     * @param topImagePath
+     */
     public Car(String carName, String flavourText, double BaseSpeed, double BaseHandling, double baseOffRoad, double baseOnRoad,
                int baseFuelTankSize, double baseReliability, int baseWeight, int buyPrice, int sellPrice, String imagePath, String topImagePath) {
         //basic parts
@@ -139,7 +162,13 @@ public double getBraking(){
     public void changePart(brakes part){
         installedBrakes.changeLinkedCar(DataServiceController.Stock_Car);
         installedBrakes =  part; installedBrakes.changeLinkedCar(Username.currentCar);}
-// returning the final stats as a list for the garage
+
+    /**
+     * Returns a list of Strings for the garages Listview of stats
+     * a lot cleaner than a bunch of labels GUI side
+     * @author sam
+     * @return List
+     */
     public List<String> getStatString(){
         String owned = "Owned: ".concat(String.valueOf(isitBought()));
         String weight = "weight: ".concat(String.valueOf(getFinalMaxWeight()));

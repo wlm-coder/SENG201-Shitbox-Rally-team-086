@@ -16,8 +16,6 @@ public class Username {
     private int currentRaceNumber =1;
     public static Car currentCar = DataServiceController.Stock_Car;
     private int money;
-    private int currentMapId;
-    private int currentMapTime;
     private Route currentRoute;
     private Map currentMap;
 
@@ -35,8 +33,6 @@ public class Username {
     public int getNoOfRaces() {return noOfRaces;}
     public int getCurrentRaceNumber() {return currentRaceNumber;}
     public int getMoney() {return money;}
-    public int getCurrentMapId() {return currentMapId;}
-    public int getCurrentMapTime() {return currentMapTime;}
     public Car getCurrentCar() {
         return currentCar;}
     public void changeCurrentCar(Car car){
