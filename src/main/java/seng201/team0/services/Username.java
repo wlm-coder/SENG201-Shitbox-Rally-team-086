@@ -47,6 +47,7 @@ public class Username {
     public void difficulty_init(int difficulty){
         if (difficulty == 1){money = 1000;}
         else if (difficulty == 2){money =500;}
+        else if (difficulty == 4){money =10000;}
         else{money =250;}
     }
     public void addMoney(int change){money += change;}
