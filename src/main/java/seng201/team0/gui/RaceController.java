@@ -71,55 +71,67 @@ public class RaceController implements Initializable {
     double distanceToClosestGasStation = 0;
 
     // Booleans for when a key is being pressed
-    boolean w_pressed = false;
-    boolean s_pressed = false;
-    boolean a_pressed = false;
-    boolean d_pressed = false;
-    boolean q_pressed = false;
-    boolean e_pressed = false;
-    boolean y_pressed = false;
-    boolean n_pressed = false;
-    boolean shift_pressed = false;
-    boolean space_pressed = false;
+    boolean wPressed = false;
+    boolean sPressed = false;
+    boolean aPressed = false;
+    boolean dPressed = false;
+    boolean qPressed = false;
+    boolean ePressed = false;
+    boolean yPressed = false;
+    boolean nPressed = false;
+    boolean shiftPressed = false;
+    boolean spacePressed = false;
 
-    boolean in_menu = false;
-    boolean finishedGame = false;
-    boolean finishedRace = false;
+    boolean inMenu = false;
+    boolean hasFinishedGame = false;
+    boolean hasFinishedRace = false;
     boolean finishedSceneChangeDebounce = false;
-    boolean atopGasStation = false;
-    double finishTime = 0d;
+    double raceFinishTime = 0d;
     int randomEventID = 0;
 
+    /**
+     * Handler for key pressed DOWN events. Records key changes.
+     * @param keyEvent The key event to test against.
+     */
     public void pressed(KeyEvent keyEvent) {
         switch (keyEvent.getCode()) {
-            case W -> w_pressed = true;
-            case S -> s_pressed = true;
-            case A -> a_pressed = true;
-            case D -> d_pressed = true;
-            case Q -> q_pressed = true;
-            case E -> e_pressed = true;
-            case Y -> y_pressed = true;
-            case N -> n_pressed = true;
-            case SHIFT -> shift_pressed = true;
-            case SPACE -> space_pressed = true;
+            case W -> wPressed = true;
+            case S -> sPressed = true;
+            case A -> aPressed = true;
+            case D -> dPressed = true;
+            case Q -> qPressed = true;
+            case E -> ePressed = true;
+            case Y -> yPressed = true;
+            case N -> nPressed = true;
+            case SHIFT -> shiftPressed = true;
+            case SPACE -> spacePressed = true;
         }
     }
 
+    /**
+     * Handler for key pressed UP events. Records key changes.
+     * @param keyEvent The key event to test against.
+     */
     public void released(KeyEvent keyEvent) {
         switch (keyEvent.getCode()) {
-            case W -> w_pressed = false;
-            case S -> s_pressed = false;
-            case A -> a_pressed = false;
-            case D -> d_pressed = false;
-            case Q -> q_pressed = false;
-            case E -> e_pressed = false;
-            case Y -> y_pressed = false;
-            case N -> n_pressed = false;
-            case SHIFT -> shift_pressed = false;
-            case SPACE -> space_pressed = false;
+            case W -> wPressed = false;
+            case S -> sPressed = false;
+            case A -> aPressed = false;
+            case D -> dPressed = false;
+            case Q -> qPressed = false;
+            case E -> ePressed = false;
+            case Y -> yPressed = false;
+            case N -> nPressed = false;
+            case SHIFT -> shiftPressed = false;
+            case SPACE -> spacePressed = false;
         }
     }
 
+    /**
+     * Initializer for the Race controller class. Runs load() then the gameLoop() and update() every frame.
+     * @param url JavaFX boilerplate.
+     * @param resourceBundle More JavaFX boilerplate.
+     */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         System.out.println("Initialize RaceController");
@@ -137,17 +149,22 @@ public class RaceController implements Initializable {
         gameLoop.start();
     }
 
+    /**
+     * Runs once before the main gameLoop, everything is initialised here.
+     */
     private void load() {
         System.out.println("Start of RaceController loading");
 
-
+        // Check if plane is not null (DO NOT DELETE, useful for debugging when stuff goes very wrong.)
         if (plane == null) {
             throw new RuntimeException("AnchorPane plane cannot be null!");
         }
 
+        // Make a copy of screen size
         this.screenSize = new Vector2(1920, 1080);
         this.screenCenter = new Vector2(screenSize.getX() / 2, screenSize.getY() / 2);
 
+        // Make all the pop-up text-labels invisible
         finishedLabel.setOpacity(0);
         finishSubtextLabel.setOpacity(0);
         finishReasonLabel.setOpacity(0);
@@ -155,6 +172,7 @@ public class RaceController implements Initializable {
         randomEventAcceptDeclineLabel.setOpacity(0);
         timeIncreaseLabel.setOpacity(0);
 
+        // Get the first time for nano time
         lastNano = System.nanoTime();
 
         // Add the gas stations and track
@@ -165,21 +183,25 @@ public class RaceController implements Initializable {
         racecarImage.setImage(new Image(DataServiceController.User.getCurrentCar().getTopImagePath()));
         this.raceCar = new RaceCar(new Vector2(0, 0), 0, plane, racecarImage, this.trackRoute);
 
-        System.out.println("End of RaceController Loading");
+        System.out.println("End of RaceController Loading"); // Log the end
     }
 
+    /**
+     * Update all the text labels on screen.
+     */
     private void updateScreenText() {
+        // Physics labels
         this.velocityTextLabel.setText(Math.round(raceCar.getSpeed() / 10) + " km/h");
         this.xy_position.setText("XY: " + Math.round(raceCar.getX()) + " " + Math.round(raceCar.getY()));
 
-        //Stopwatch timer
+        //Stopwatch timer label
         int milliPlace = (int) Math.floor((stopwatchTimer * 100) % 100);
         int secondsPlace = (int) Math.floor(stopwatchTimer % 60);
         int minutesPlace = (int) Math.floor(stopwatchTimer / 60);
         this.stopwatch_label.setText(minutesPlace + ":" + secondsPlace + ":" + milliPlace);
-        if (in_menu) {
+        if (inMenu) {
             stopwatch_label.setTextFill(Color.DARKBLUE);
-        } else if (!raceCar.isCarOnTrack() && !atopGasStation) {
+        } else if (!raceCar.isCarOnTrack() && !raceCar.isAtopGasStation()) {
             stopwatch_label.setTextFill(Color.DARKRED);
         } else {
             stopwatch_label.setTextFill(Color.DARKGRAY);
@@ -204,7 +226,6 @@ public class RaceController implements Initializable {
                 .mapToDouble(Double::doubleValue)
                 .average()
                 .orElse(deltaTime);  // fallback
-
         double avgFps = 1.0 / avgDelta;
         this.fpsLabel.setText(String.format("FPS: %.1f", avgFps));
 
@@ -215,25 +236,26 @@ public class RaceController implements Initializable {
 
         // Update user money
         userMoneyLabel.setText(String.format("Money: %s", DataServiceController.User.getMoney()));
-
-        // Finished screen
-//        finished_label.setOpacity(0);
-
     }
 
-    private void update() throws IOException {
+    /**
+     * Update. Runs every render frame. Everything in the racing game loop is managed here or is called from here.
+     * @throws IOException from the sceneSwitcher. For illegal scene switches.
+     * @throws RuntimeException due to an illegal randomEvent. (ngl redundant, useful for debugging)
+     */
+    private void update() throws IOException, RuntimeException {
         long newNano = System.nanoTime();
-        deltaTime = (newNano - lastNano) / 1e9; // Time is seconds
+        deltaTime = (newNano - lastNano) / 1e9; // Time is seconds since last frame
         lastNano = newNano;
-        frameTimes.addLast(deltaTime);
+        frameTimes.addLast(deltaTime); // Add to frametime history for fps counter
         if (frameTimes.size() > FPS_SAMPLES) {
             frameTimes.removeFirst();
         }
 
-        handleUserInput();
+        handleUserInput(); // Handle the keys being pressed by the user.
 
-        if (!in_menu && !finishedGame) {
-            handleRandomEvents(); // Might trigger a menu
+        if (!inMenu && !hasFinishedGame) {
+            handleRandomEvents();
 
             if (raceCar.isAtopGasStation() && raceCar.isStationary()) {
                 raceCar.pumpFuel(20 * Math.abs(Math.cos(stopwatchTimer)) * deltaTime);
@@ -245,17 +267,17 @@ public class RaceController implements Initializable {
                 stopwatchTimer += deltaTime; // Time goes twice as fast when off-roading
             }
 
-            this.raceCar.update(deltaTime);
+            this.raceCar.update(deltaTime); // Update raceCar physics and gameState getter information (for caching)
 
-            // Check if player has ran out of fuel
+            // Check if player has run out of fuel
             if (!this.raceCar.doesHaveFuel()) {
                 terminateRace("Player has ran out of fuel");
             }
 
             // Check if player has reached the end of the race
             if (Vector2.distance(raceCar.getPosition(), this.trackRoute.getFinishPosition()) < this.trackRoute.getRoadRadius()) {
-                if (!finishedGame) {
-                    finishedRace = true;
+                if (!hasFinishedGame) {
+                    hasFinishedRace = true;
                     this.raceCar.brake(5);
                     terminateRace("You finished the race!");
                 }
@@ -267,6 +289,10 @@ public class RaceController implements Initializable {
         updateMapSpriteLocations();
     }
 
+    /**
+     * Update the position of all the on scree sprites relative to the car.
+     * This is done by subtracting their location from the car and displaying them on the .fxml GUI at their difference from the car.
+     */
     private void updateMapSpriteLocations() {
         trackRoute.updateRoadSegements(Vector2.sub(raceCar.getPosition(), screenCenter));
         for (GasStation station : this.trackRoute.getGasStations()) {
@@ -274,59 +300,64 @@ public class RaceController implements Initializable {
         }
     }
 
-    public void handleUserInput() throws IOException {
-        if (w_pressed) {
+    /**
+     * Handles the user input. If the player has W pressed go forward. If the PLayer is pressing Y go to the next meny, etc
+     * @throws IOException from the sceneSwitcher. For illegal scene switches.
+     * @throws RuntimeException due to an illegal randomEvent. (ngl redundant, useful for debugging)
+     */
+    public void handleUserInput() throws IOException, RuntimeException {
+        if (wPressed) {
             this.raceCar.accelerateForwards(6000.0 * deltaTime);
         }
-        if (s_pressed) {
+        if (sPressed) {
             this.raceCar.accelerateForwards(220 * -1.25 * deltaTime);
         }
-        if (a_pressed) {
+        if (aPressed) {
             this.raceCar.addTurnAngle(220 * -.014 * deltaTime);
         }
-        if (d_pressed) {
+        if (dPressed) {
             this.raceCar.addTurnAngle(220 * +.014 * deltaTime);
         }
-        if (q_pressed) {
+        if (qPressed) {
             this.raceCar.addTurnAngle(220 * -.024 * deltaTime);
         }
-        if (e_pressed) {
+        if (ePressed) {
             this.raceCar.addTurnAngle(220 * +.024 * deltaTime);
         }
-        if (shift_pressed) {
+        if (shiftPressed) {
             this.raceCar.brake(220 * .023 * deltaTime);
         }
-        if (space_pressed && finishedGame) {
+        if (spacePressed && hasFinishedGame) {
             // Switch scene
             if (!finishedSceneChangeDebounce) {
                 System.out.println("Attempting to switch to post race scene");
                 finishedSceneChangeDebounce = true;
-                space_pressed = false;
+                spacePressed = false;
                 SceneSwitcher.switchToPostRace();
             }
         }
 
 
-        if (in_menu) {
+        if (inMenu) {
             switch (randomEventID) {
                 case 1: // Stranded traveller
-                    if (y_pressed) {
+                    if (yPressed) {
                         System.out.println("Rescued stranded traveller");
                         timePenalty(5.0, "Stranded traveller");
                         randomEventTextLabel.setOpacity(0);
                         randomEventAcceptDeclineLabel.setOpacity(0);
-                        in_menu = false;
-                    } else if (n_pressed) {
+                        inMenu = false;
+                    } else if (nPressed) {
                         System.out.println("Abondoned stranded traveller");
 
                         randomEventTextLabel.setOpacity(0);
                         randomEventAcceptDeclineLabel.setOpacity(0);
-                        in_menu = false;
+                        inMenu = false;
                     }
                     break;
                 case 2: // Broken down
-                    if (y_pressed) {
-                        y_pressed = false;
+                    if (yPressed) {
+                        yPressed = false;
                         double raceCarCost = DataServiceController.User.getCurrentCar().getRepairCost();
                         if (raceCarCost <= DataServiceController.User.getMoney()) {
                             System.out.println("Repaired car");
@@ -334,23 +365,23 @@ public class RaceController implements Initializable {
                             DataServiceController.User.addMoney((int) -raceCarCost);
                             randomEventTextLabel.setOpacity(0);
                             randomEventAcceptDeclineLabel.setOpacity(0);
-                            in_menu = false;
+                            inMenu = false;
                         } else {
                             System.out.println("Cannot repair car");
                             randomEventAcceptDeclineLabel.setText("| You're broke! | N to retire from race |");
                         }
 
-                    } else if (n_pressed) {
+                    } else if (nPressed) {
                         System.out.println("Retired car");
 
                         randomEventTextLabel.setOpacity(0);
                         randomEventAcceptDeclineLabel.setOpacity(0);
                         terminateRace("Car broken down. Did not finish.");
-                        in_menu = false;
+                        inMenu = false;
                     }
                     break;
                 case 3: // Severe weather
-                    if (y_pressed) {
+                    if (yPressed) {
                         randomEventTextLabel.setOpacity(0);
                         randomEventAcceptDeclineLabel.setOpacity(0);
                         terminateRace("Severe weather");
@@ -362,18 +393,21 @@ public class RaceController implements Initializable {
         }
     }
 
+    /**
+     * Handles the Random events that can happen during a race.
+     */
     public void handleRandomEvents() {
         // Only do random events after 10 seconds, because that would be hella annoying before that.
-        if (this.stopwatchTimer > 10 && !in_menu) {
+        if (this.stopwatchTimer > 10 && !inMenu) {
             if (random.nextInt(100000) < 10) {
                 System.out.println("RANDOM EVENT");
 
-                in_menu = true;
+                inMenu = true;
                 if (DataServiceController.User.getDifficulty() != 4) {
                     // Base mode (With severe weather
                     randomEventID = random.nextInt(1, 4);
                 } else {
-                    // Dev mode (Without severe weather
+                    // Dev mode (Without severe weather)
                     randomEventID = random.nextInt(1, 3);
                 }
 
@@ -411,21 +445,25 @@ public class RaceController implements Initializable {
     /**
      * Ends the route and sets the player to DidNotFinish
      *
-     * @param reason The reason the player finished early I.E "Ran out of gas"
+     * @param reason The reason the player finished I.E "Ran out of gas"
      */
     private void terminateRace(String reason) {
-        finishedGame = true;
-        finishTime = lastNano / 1e9;
-        System.out.println("Player has finished the race with time: " + finishTime + " seconds\nReason:" + reason);
+        hasFinishedGame = true;
+        raceFinishTime = lastNano / 1e9;
+        System.out.println("Player has finished the race with time: " + raceFinishTime + " seconds\nReason:" + reason);
 
         //Update labels
         finishReasonLabel.setText(reason);
         finishedLabel.setOpacity(1);
         finishSubtextLabel.setOpacity(1);
         finishReasonLabel.setOpacity(1);
-
     }
 
+    /**
+     * Gives the player a time penalty by increasing the time and displaying and initialising a smaller fading message why.
+     * @param timePenalty The amount of time the penalty adds. As a double.
+     * @param reason The reason for the penalty. As a string.
+     */
     private void timePenalty(double timePenalty, String reason) {
         stopwatchTimer += timePenalty;
         timeIncreaseLabel.setText(reason + String.format(" +%ss", timePenalty));
