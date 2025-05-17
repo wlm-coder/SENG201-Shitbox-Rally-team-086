@@ -47,7 +47,7 @@ public class DataParserService {
             double xCoord = Integer.parseInt(splitLine[0]);
             double yCoord = Integer.parseInt(splitLine[1]);
             Material material = Material.fromString(splitLine[2]);
-            nodes.add(new Vector2(xCoord, yCoord));
+            nodes.add(new Vector2(xCoord, yCoord));this
             materials.add(material);
         }
 

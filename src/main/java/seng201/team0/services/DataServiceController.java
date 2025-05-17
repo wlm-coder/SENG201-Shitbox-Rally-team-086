@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import seng201.team0.gui.OpeningScreen;
 import seng201.team0.models.*;
+import seng201.team0.race.Material;
 
 import java.io.IOException;
 import java.util.List;

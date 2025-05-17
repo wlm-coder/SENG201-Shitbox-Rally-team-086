@@ -1,12 +1,9 @@
 package seng201.team0.gui;
 
-import javafx.scene.Node;
-import seng201.team0.models.Route;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
-import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.beans.value.ObservableValue;
