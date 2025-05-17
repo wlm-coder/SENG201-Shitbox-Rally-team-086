@@ -10,6 +10,7 @@ import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
 import seng201.team0.services.DataServiceController;
+import seng201.team0.services.Route;
 import seng201.team0.services.SceneSwitcher;
 
 
@@ -24,7 +25,7 @@ import java.util.ResourceBundle;
 public class RouteController implements Initializable {
 
     @FXML
-    private ListView<Route> mapList;
+    private ListView<String> routeList;
 
     @FXML
     private Button raceButton;
@@ -35,16 +36,16 @@ public class RouteController implements Initializable {
     @FXML
     private ImageView mapImage;
 
-    private List<Route> nextRoutes = DataServiceController.User.getCurrentRoute().getNextRoutes();
+    private List<Route> nextRoutes =
     private int indexPos = 0;
 
 
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        mapList.getItems().addAll(nextRoutes);
-        mapList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Route>() {
+        routeList.getItems().addAll(nextRoutes);
+        routeList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
-            public void changed(ObservableValue<? extends Route> arg0, Route arg1, Route arg2) {
-                indexPos = mapList.getSelectionModel().getSelectedIndex();
+            public void changed(ObservableValue<? extends String> arg0, String arg1, String arg2) {
+                indexPos = routeList.getSelectionModel().getSelectedIndex();
                 changeMap(indexPos);
             }
         });
