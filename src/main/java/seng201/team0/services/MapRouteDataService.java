@@ -5,36 +5,41 @@ import java.util.List;
 
 public class MapRouteDataService {
     private static Map currentlySelectedMap;
-    private static List<Route> currentlySelectedRoutes;
-    private static int currentRouteID;
+    private static int currentStageID;
+
+    private static Route currentlyPlayingRoute; // The route to be loaded into the map
 
     public static Map getCurrentlySelectedMap(){
         return currentlySelectedMap;
     }
-    public static Route getCurrentlySelectedRoute(){
-        return currentlySelectedRoutes.get(currentRouteID);
+    public static List<Route> getRouteOptions(){
+        return List.of(currentlySelectedMap.getRoutes().get(currentStageID));
     }
-    public static int getCurrentRouteID(){
-        return currentRouteID;
+    public static int getCurrentStageID(){
+        return currentStageID;
     }
-
     public static void setCurrentMap(Map mapChoice){
         currentlySelectedMap = mapChoice;
+        currentStageID = 0;
     }
-
-    public static void setCurrentRoutes(List<Route> routeChoices){
-        currentlySelectedRoutes = routeChoices;
-        currentRouteID = 0;
+    public static void selectRoute(Route choosenRoute) throws RuntimeException{
+        if (getRouteOptions().contains(choosenRoute)){
+            currentlyPlayingRoute = choosenRoute;
+        } else {
+            throw new RuntimeException("User's choosen route is not available from current selection.");
+        }
     }
-
-    public static void updateToNextRoute() throws  RuntimeException{
-        if (isOnLastRoute()) {
+    public static void updateToNextStage() throws  RuntimeException{
+        if (isOnLastStage()) {
             throw new RuntimeException("Cannot increment to next route when on last route");
         }
-        currentRouteID += 1;
+        currentStageID += 1;
+        currentlyPlayingRoute = null;
     }
-
-    public static boolean isOnLastRoute(){
-        return (currentRouteID >= currentlySelectedRoutes.size()-1);
+    public static boolean isOnLastStage(){
+        return (currentStageID >= 3);
+    }
+    public static Route getCurrentlyPlayingRoute() {
+        return currentlyPlayingRoute;
     }
 }

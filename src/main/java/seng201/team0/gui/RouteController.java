@@ -10,6 +10,7 @@ import javafx.beans.value.ObservableValue;
 import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
 import seng201.team0.services.DataServiceController;
+import seng201.team0.services.MapRouteDataService;
 import seng201.team0.services.Route;
 import seng201.team0.services.SceneSwitcher;
 
@@ -36,12 +37,11 @@ public class RouteController implements Initializable {
     @FXML
     private ImageView mapImage;
 
-    private List<Route> nextRoutes =
     private int indexPos = 0;
 
 
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        routeList.getItems().addAll(nextRoutes);
+        routeList.getItems().addAll(MapRouteDataService.getRouteOptions().stream().toString());
         routeList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> arg0, String arg1, String arg2) {
@@ -52,15 +52,16 @@ public class RouteController implements Initializable {
     }
 
     private void changeMap(int indexPos) {
-        mapImage.setImage(new Image(nextRoutes.get(indexPos).getRouteImagePath()));
+        Route selectedRoute = MapRouteDataService.getRouteOptions().get(indexPos);
+        mapImage.setImage(new Image(selectedRoute.getImagePath()));
         statsList.getItems().clear();
-        statsList.getItems().addAll(nextRoutes.get(indexPos).getRouteDescription());
+        statsList.getItems().addAll(selectedRoute.getStats());
     }
 
     @FXML
     void racePress(ActionEvent event) throws IOException {
-        DataServiceController.User.changeCurrentRoute(nextRoutes.get(indexPos));
+        Route selectedRoute = MapRouteDataService.getRouteOptions().get(indexPos);
+        MapRouteDataService.selectRoute(selectedRoute);
         SceneSwitcher.switchToRace();
-
     }
 }
