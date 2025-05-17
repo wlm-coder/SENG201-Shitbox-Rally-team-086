@@ -27,7 +27,7 @@
    <children>
       <ImageView fx:id="Reference_Image" depthTest="DISABLE" fitHeight="1070.0" fitWidth="2057.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="CENTER" GridPane.vgrow="NEVER">
          <image>
-            <Image url="@../Materials/Mirage_image.png" />
+            <Image url="@../ImageIcons/Materials/Mirage_image.png" />
          </image>
       </ImageView>
       <SplitPane dividerPositions="0.5" opacity="0.63" orientation="VERTICAL" prefHeight="200.0" prefWidth="160.0" GridPane.columnIndex="2" GridPane.rowIndex="1">

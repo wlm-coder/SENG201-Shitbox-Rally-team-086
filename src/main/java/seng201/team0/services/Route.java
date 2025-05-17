@@ -57,7 +57,7 @@ public enum Route {
     public String getImagePath() {
         String imagePath = this.toString();
         if (imagePath.endsWith("reversed")){imagePath.replace("reversed","");}
-        return "resources/gameData/RouteImages/"+ imagePath;
+        return "resources/ImageIcons/RouteImages/"+ imagePath;
     }
 
     public Weather getWeather(){

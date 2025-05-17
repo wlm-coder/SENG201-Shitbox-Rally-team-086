@@ -19,7 +19,7 @@
       </Text>
       <ImageView fx:id="mapImage" fitHeight="502.0" fitWidth="556.0" layoutX="692.0" layoutY="251.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../Maps/nz%20route.png" />
+            <Image url="@../ImageIcons/Maps/nz%20route.png" />
          </image>
       </ImageView>
       <ListView fx:id="statsList" layoutX="1470.0" layoutY="124.0" prefHeight="748.0" prefWidth="300.0" />
