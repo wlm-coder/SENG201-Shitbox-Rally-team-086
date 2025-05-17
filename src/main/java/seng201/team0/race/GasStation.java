@@ -12,6 +12,12 @@ public class GasStation {
     private double width;  // world‐space width of the station
     private AnchorPane plane;  // parent container for sprites
 
+    /**
+     * Gas station init
+     * @param position The position of the gas station
+     * @param width The width of the gas station in game
+     * @param plane The JavaFX game plane to parent the sprite to.
+     */
     public GasStation(Vector2 position, double width, AnchorPane plane) {
         this.position = position;
         this.width = width;
@@ -31,6 +37,11 @@ public class GasStation {
         plane.getChildren().addAll(rectangleSprite1, rectangleSprite2);
     }
 
+    /**
+     * Checks if a position is within the bounds of the gas station
+     * @param pos The position in question to test
+     * @return Boolean: True if position is within the bounds, False if outside of the bounds.
+     */
     public boolean isPositionOnGasStation(Vector2 pos) {
         double half = width / 2.0;
         return (position.getX() - half < pos.getX() &&
