@@ -14,7 +14,8 @@ public class Road {
     private final ArrayList<RoadSegment> roads;
     ArrayList<GasStation> gasStations;
 
-    protected final Vector2 finishPosition;
+    private final Vector2 finishPosition;
+    private final Vector2 startPosition;
 
     public Road(ArrayList<Vector2> nodes, AnchorPane plane, ArrayList<Material> materials, double roadRadius, ArrayList<GasStation> gasStations){
         if (plane == null) {
@@ -40,6 +41,7 @@ public class Road {
             this.roads.add(new RoadSegment(i,node1, node2, roadRadius, roadMaterial, rect, circle1, circle2));
         }
         this.finishPosition = nodes.getLast();
+        this.startPosition = nodes.getFirst();
     }
 
     public Road updateRoadSegements(Vector2 cameraLocation){
@@ -84,6 +86,8 @@ public class Road {
     public Vector2 getFinishPosition() {
         return finishPosition;
     }
+
+    public Vector2 getStartPosition(){return startPosition;}
 
     public double getRoadRadius(){
         return roadRadius;

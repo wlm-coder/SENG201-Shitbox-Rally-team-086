@@ -19,6 +19,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 /**
  * Route selector controller, acsessed from either the map screen or when finishing a route
@@ -41,7 +42,7 @@ public class RouteController implements Initializable {
 
 
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        routeList.getItems().addAll(MapRouteDataService.getRouteOptions().stream().toString());
+        routeList.getItems().addAll(MapRouteDataService.getRouteOptions().stream().map(Route::getName).toList());
         routeList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> arg0, String arg1, String arg2) {

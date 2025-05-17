@@ -38,16 +38,18 @@ public class PostRaceController implements Initializable {
     private int placing;
     private String reason;
     private double score;
-    @Override
-public void initialize(URL url, ResourceBundle resourceBundle) {
-    Car car = DataServiceController.User.getCurrentCar();
-    List<String> carInfo = List.of(car.getCarName(),car.getInstalledEngine(), car.getInstalled_suspension(),car.getInstalledBrakes(),car.getInstalledFueltanks(),car.getInstalledTyres());
-    carStats.getItems().addAll(carInfo);
 
-}
-void continuePress(ActionEvent event) throws Exception {
-    DataServiceController.gameOverService.updateGamerOver("You Finished the Season",score, placing);
-    DataServiceController.garageServices.updateShop();
-    SceneSwitcher.switchToGarage();
-}
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        Car car = DataServiceController.User.getCurrentCar();
+        List<String> carInfo = List.of(car.getCarName(), car.getInstalledEngine(), car.getInstalled_suspension(), car.getInstalledBrakes(), car.getInstalledFueltanks(), car.getInstalledTyres());
+        carStats.getItems().addAll(carInfo);
+
+    }
+
+    void continuePress(ActionEvent event) throws Exception {
+        DataServiceController.gameOverService.updateGamerOver("You Finished the Season", score, placing);
+        DataServiceController.garageServices.updateShop();
+        SceneSwitcher.switchToGarage();
+    }
 }

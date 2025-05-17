@@ -12,6 +12,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import seng201.team0.services.DataParserService;
 import seng201.team0.services.DataServiceController;
+import seng201.team0.services.MapRouteDataService;
 import seng201.team0.services.SceneSwitcher;
 
 import java.io.IOException;
@@ -176,12 +177,14 @@ public class RaceController implements Initializable {
         lastNano = System.nanoTime();
 
         // Add the gas stations and track
-        this.trackRoute = DataParserService.loadRoad("test", plane);
+        this.trackRoute = DataParserService.loadRoad(
+                MapRouteDataService.getCurrentlyPlayingRoute().toString()
+                , plane);
         Leaderboard leaderboard = DataParserService.loadLeaderboard("test");
 
         // Create the race car
         racecarImage.setImage(new Image(DataServiceController.User.getCurrentCar().getTopImagePath()));
-        this.raceCar = new RaceCar(new Vector2(0, 0), 0, plane, racecarImage, this.trackRoute);
+        this.raceCar = new RaceCar(trackRoute.getStartPosition(), 0, plane, racecarImage, this.trackRoute);
 
         System.out.println("End of RaceController Loading"); // Log the end
     }
@@ -307,7 +310,7 @@ public class RaceController implements Initializable {
      */
     public void handleUserInput() throws IOException, RuntimeException {
         if (wPressed) {
-            this.raceCar.accelerateForwards(6000.0 * deltaTime);
+            this.raceCar.accelerateForwards(12000.0 * deltaTime);
         }
         if (sPressed) {
             this.raceCar.accelerateForwards(220 * -1.25 * deltaTime);
@@ -333,7 +336,8 @@ public class RaceController implements Initializable {
                 System.out.println("Attempting to switch to post race scene");
                 finishedSceneChangeDebounce = true;
                 spacePressed = false;
-                SceneSwitcher.switchToPostRace();
+                MapRouteDataService.updateToNextStage();
+                SceneSwitcher.switchToRoute();
             }
         }
 
