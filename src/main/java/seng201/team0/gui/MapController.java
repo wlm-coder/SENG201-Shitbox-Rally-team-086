@@ -21,6 +21,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.ResourceBundle;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 /**
  * controls the map selector screen. acsessed from the garage and allows you to go into the route screen
@@ -47,7 +49,7 @@ public class MapController implements Initializable {
 
 
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        mapList.getItems().addAll(maps.stream().toString());
+        mapList.getItems().addAll(maps.stream().map(Map::getName).toList());
         mapList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> arg0, String arg1, String arg2) {

@@ -23,6 +23,17 @@ public enum Map {
             case JapanReversed -> 0.0;
         };
     }
+    public String getName(){
+        return switch (this){
+            case NZForward -> "NZ Forward";
+
+            case NZReversed -> "NZ Reversed";
+            case ItalyForward -> "Italy Forward";
+            case ItalyReversed -> "Italy Reversed";
+            case JapanForward -> "Japan Forward";
+            case JapanReversed -> "Japan Reversed";
+        };
+    }
 
     public List<Route[]> getRoutes(){
         return switch (this){

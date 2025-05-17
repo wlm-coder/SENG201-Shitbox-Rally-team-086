@@ -9,6 +9,11 @@ import seng201.team0.services.DataServiceController;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * the final screen the player should ever see
+ * will show the average placement, the total money won and their username
+ *
+ */
 public class GameOverController implements Initializable {
     @FXML
     private Label avPlacing;
