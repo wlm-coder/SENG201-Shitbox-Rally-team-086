@@ -60,21 +60,33 @@ public class MapController implements Initializable {
     }
 
     private void changeMap(int indexPos) {
-        mapImage.setImage(new Image(maps.get(indexPos).getImageIconPath()));
+        String imagePath = maps.get(indexPos).getImageIconPath();
+
+        System.out.println("Change selected map: "+imagePath);
+
+        mapImage.setImage(new Image(imagePath));
+        System.out.println("1");
         statsList.getItems().clear();
+        System.out.println("2");
         String entries = "Entries: " + maps.get(indexPos).getNumberOfEntries();
+        System.out.println("3");
         String maxPrizeMoney = "Prize Money: " + maps.get(indexPos).getMaxPrizeMoney();
+        System.out.println("4");
         String Duration = "Duration: " + maps.get(indexPos).getDuration() + " Hours";
+        System.out.println("5");
         statsList.getItems().addAll(List.of(entries, maxPrizeMoney, Duration));
+        System.out.println("6");
+
+        System.out.println(statsList);
     }
 
 
     @FXML
     void racePress(ActionEvent event) throws IOException {
-
+        System.out.println("Move to the next route.");
         MapRouteDataService.setCurrentMap(maps.get(indexPos));
+        System.out.println("MRDS map has been set");
         SceneSwitcher.switchToRoute();
-
     }
 
     private List<Map> getMaps() {

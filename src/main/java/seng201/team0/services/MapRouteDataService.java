@@ -13,7 +13,7 @@ public class MapRouteDataService {
         return currentlySelectedMap;
     }
     public static List<Route> getRouteOptions(){
-        return List.of(currentlySelectedMap.getRoutes().get(currentStageID));
+        return currentlySelectedMap.getRoutes().get(currentStageID);
     }
     public static int getCurrentStageID(){
         return currentStageID;

@@ -86,6 +86,7 @@ public class SceneSwitcher {
     }
     public static void switchToRoute() throws IOException {
         //switches to garage
+        System.out.println("Switching to route");
         root = FXMLLoader.load(SceneSwitcher.class.getResource("/fxml/RouteScreen.fxml"));
         stage = primaryStage;
         scene = new Scene(root, 1920, 1080);

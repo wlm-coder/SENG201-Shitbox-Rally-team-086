@@ -181,7 +181,7 @@ public class RaceCar {
         velocity.move(acceleration.getX(), acceleration.getY());
 
         // Apply air resistance
-        velocity.scale(Math.max(1.0 - 0.4 * deltaTime, 0.0));
+        velocity.scale(Math.max(1.0 - 0.1 * deltaTime, 0.0));
 
         // Step the position by velocity
         position.move(
@@ -256,7 +256,7 @@ public class RaceCar {
     }
 
     public boolean accelerateForwards(double accelMagnitude) {
-        double fuelDepletion = .0001 * Math.abs(accelMagnitude) * this.fuelEffeciency; // The amount of fuel that will be consumed by this action
+        double fuelDepletion = .00001 * Math.abs(accelMagnitude) * this.fuelEffeciency; // The amount of fuel that will be consumed by this action
 
         if (this.currentFuel > fuelDepletion) {
             requestedLongitudinalAccel += accelMagnitude;

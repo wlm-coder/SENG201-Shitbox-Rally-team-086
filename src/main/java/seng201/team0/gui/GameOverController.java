@@ -12,7 +12,7 @@ import java.util.ResourceBundle;
 /**
  * the final screen the player should ever see
  * will show the average placement, the total money won and their username
- *test
+ *
  */
 public class GameOverController implements Initializable {
     @FXML
