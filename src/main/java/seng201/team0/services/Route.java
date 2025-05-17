@@ -54,12 +54,23 @@ public enum Route {
     nzR3TR2,
     nzR3TR2reversed;
 
+    /**
+     * gets the image of the associated route
+     * @author sam
+     * @return String path
+     */
+
     public String getImagePath() {
         String imagePath = this.toString();
         if (imagePath.endsWith("reversed")){imagePath = imagePath.replace("reversed","");}
         return "resources/ImageIcons/RouteImages/"+ imagePath;
     }
 
+    /**
+     * gets the weather of the associated route
+     * @author sam
+     * @return enum weather
+     */
     public Weather getWeather(){
         return switch (this){
             case itaR1GR, itaR1GRreversed, itaR1TR, itaR1TRreversed, itaR2GR, itaR2GRreversed, itaR3TR,
@@ -72,6 +83,12 @@ public enum Route {
             case jpR3TR, nzR3GR, nzR2TRreversed, jpR3TRreversed -> HURRICANE;
         };
     }
+
+    /**
+     * gets the weather as a string of the associated route. as its only needed for the route selection screen its here
+     * @author sam
+     * @return String
+     */
     public String getWeatherString(){
         return switch (this.getWeather()){
             case SUNNY -> "Sunny";
@@ -83,6 +100,20 @@ public enum Route {
 
         };
     }
+
+    /**
+     * returns a list of Strings for the route selection screen of all stats.
+     * in particular:
+     * - difficulty
+     * - flavour text
+     * - road type
+     * - weather on track
+     * - length of track
+     * - number of petrol stations
+     * @author sam
+     * @return List - String
+     */
+
     public List<String> getStats(){
         List<String> stats = new ArrayList<>();
         switch (this){
