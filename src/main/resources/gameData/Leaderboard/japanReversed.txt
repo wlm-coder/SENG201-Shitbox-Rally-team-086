@@ -1,0 +1,6 @@
+SpeedDemon2000 100
+ZippyZane 500
+Sonic 1000
+RocketRaccoon 1200
+ChickenJockey 600
+TurboTaco 500
