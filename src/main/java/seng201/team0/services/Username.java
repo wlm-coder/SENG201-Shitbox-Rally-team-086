@@ -54,5 +54,4 @@ public class Username {
     public void changeCurrentRoute(Route route){currentRoute = route;}
     public Map getCurrentMap(){return currentMap;}
     public Route getCurrentRoute(){return currentRoute;}
-
 }

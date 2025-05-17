@@ -175,7 +175,7 @@ public class RaceCar {
 
         // Step the angle by angular velocity
         frontAngle = (frontAngle + angularVelocity * deltaTime) % Math.TAU;
-        angularVelocity *= (1 - 1.5 * deltaTime); // Angular dragdwa
+        angularVelocity *= (1 - 1.5 * deltaTime); // Angular drag
 
 
         // Reset throttle request and clear temporary acceleration.
