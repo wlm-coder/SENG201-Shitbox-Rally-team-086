@@ -53,6 +53,15 @@ public class RaceCar {
     private boolean atopGasStation = false;
     private double distanceToGasStation = -1;
 
+
+    /**
+     * The RaceCar
+     * @param position
+     * @param angle
+     * @param plane
+     * @param racecar_image
+     * @param road
+     */
     public RaceCar(Vector2 position, double angle,
                    AnchorPane plane, ImageView racecar_image, Road road) {
 

@@ -8,6 +8,11 @@ public enum Material {
     ASPHALT,
     OFF_ROAD;
 
+    /**
+     * Static method to get the Material as an Enum from a String
+     * @param s The string to convert to an enum
+     * @return An enum representing the material.
+     */
     public static Material fromString(String s) {
         return switch (s.toUpperCase()){
             case "DIRT" -> DIRT;
@@ -18,6 +23,10 @@ public enum Material {
         };
     }
 
+    /**
+     * Get the color of a material for rendering.
+     * @return The javafx.scene.paint Color of this material.
+     */
     public Color getColor() {
         return switch (this) {
             case DIRT -> Color.SADDLEBROWN; // Brownish color for dirt
@@ -27,6 +36,10 @@ public enum Material {
         };
     }
 
+    /**
+     * Get the traction coefficient of the material for physics simulations. (Friction coefficient)
+     * @return The coeffecient of traction (friction) of the material. Between 0-1.
+     */
     public double getTractionCoeffecient(){
         return switch (this) { // 0-1 scale
             case DIRT -> 0.55; // Brownish color for dirt
