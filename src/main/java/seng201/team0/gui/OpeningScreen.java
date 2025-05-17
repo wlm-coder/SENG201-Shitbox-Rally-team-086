@@ -23,7 +23,7 @@ import java.util.ResourceBundle;
 
 public class OpeningScreen implements Initializable {
     private int difficutly_int=0;
-    private String[] difficulty = {"Easy","Medium","Hard", "Dev"};
+    private String[] difficulty = {"Easy","Medium","Hard","Dev"};
 
 
     @FXML

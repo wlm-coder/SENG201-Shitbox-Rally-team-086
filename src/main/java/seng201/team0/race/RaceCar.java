@@ -50,6 +50,9 @@ public class RaceCar {
     private final double MAX_FUEL;
     private double currentFuel;
 
+    private boolean atopGasStation = false;
+    private double distanceToGasStation = -1;
+
     public RaceCar(Vector2 position, double angle,
                    AnchorPane plane, ImageView racecar_image, Road road) {
 
@@ -116,6 +119,7 @@ public class RaceCar {
                 currentRoadSegment = segment;
             }
         }
+
         if (currentRoadSegment != null) {
             this.currentSurfaceTractionCoeffecient = currentRoadSegment.getMaterial().getTractionCoeffecient();
         } else {// Off roading baby!
@@ -145,6 +149,9 @@ public class RaceCar {
 
         // Nominal desired acceleration (longitudinal only in current implementation).
         Vector2 aDesired = aLongDesired;
+
+        // Update the gas station attributes
+        this.updateGasStationAttributes();
 
         // Calculate the theoretical maximum acceleration based on material's traction and surface friction.
         double effectiveMaxAccel = calculateEffectiveMaxAccel();
@@ -183,9 +190,12 @@ public class RaceCar {
         acceleration.set(0.0, 0.0);
     }
 
+
     private double calculateEffectiveMaxAccel() {
         double maxAccel;
-        if (this.isCarOnTrack()) {
+        if (atopGasStation) {
+            maxAccel = vehicleTractionOnRoad * Material.ASPHALT.getTractionCoeffecient() * baseMaxAccelerationMultiplier;
+        } else if (isCarOnTrack()) {
             maxAccel = vehicleTractionOnRoad * currentSurfaceTractionCoeffecient * baseMaxAccelerationMultiplier;
         } else {
             maxAccel = vehicleTractionOffRoad * currentSurfaceTractionCoeffecient * baseMaxAccelerationMultiplier;
@@ -237,7 +247,7 @@ public class RaceCar {
     }
 
     public boolean accelerateForwards(double accelMagnitude) {
-        double fuelDepletion = .0001 * Math.abs(accelMagnitude); // The amount of fuel that will be consumed by this action
+        double fuelDepletion = .0001 * Math.abs(accelMagnitude) * this.fuelEffeciency; // The amount of fuel that will be consumed by this action
 
         if (this.currentFuel > fuelDepletion) {
             requestedLongitudinalAccel += accelMagnitude;
@@ -314,5 +324,32 @@ public class RaceCar {
 
     public void pumpFuel(double fuelAmount) {
         this.currentFuel = Math.clamp(this.currentFuel + fuelAmount, 0, this.MAX_FUEL);
+    }
+
+    /**
+     * Check if the car is ontop of a gas station
+     *
+     * @return Boolean, True if on top, false if elsewhere.
+     */
+    public boolean isAtopGasStation() {
+        return atopGasStation;
+    }
+
+    public double getDistanceToGasStation() {
+        return distanceToGasStation;
+    }
+
+    private void updateGasStationAttributes() {
+        atopGasStation = false;
+        distanceToGasStation = 99999;
+        for (GasStation gasStation : road.getGasStations()) {
+            if (gasStation.isPositionOnGasStation(position)) {
+                atopGasStation = true;
+            }
+            double distanceToGas = Vector2.distance(gasStation.getPosition(), position);
+            if (distanceToGas < distanceToGasStation) {
+                distanceToGasStation = distanceToGas;
+            }
+        }
     }
 }

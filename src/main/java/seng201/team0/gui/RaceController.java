@@ -1,5 +1,6 @@
 package seng201.team0.gui;
 
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import seng201.team0.race.*;
@@ -50,6 +51,8 @@ public class RaceController implements Initializable {
     public Label randomEventAcceptDeclineLabel;
     @FXML
     public Label timeIncreaseLabel;
+    @FXML
+    public Label userMoneyLabel;
 
     Random random = new Random(); // Randomizer for random events.
 
@@ -159,6 +162,7 @@ public class RaceController implements Initializable {
         Leaderboard leaderboard = DataParserService.loadLeaderboard("test");
 
         // Create the race car
+        racecarImage.setImage(new Image(DataServiceController.User.getCurrentCar().getTopImagePath()));
         this.raceCar = new RaceCar(new Vector2(0, 0), 0, plane, racecarImage, this.trackRoute);
 
         System.out.println("End of RaceController Loading");
@@ -173,7 +177,7 @@ public class RaceController implements Initializable {
         int secondsPlace = (int) Math.floor(stopwatchTimer % 60);
         int minutesPlace = (int) Math.floor(stopwatchTimer / 60);
         this.stopwatch_label.setText(minutesPlace + ":" + secondsPlace + ":" + milliPlace);
-        if (in_menu){
+        if (in_menu) {
             stopwatch_label.setTextFill(Color.DARKBLUE);
         } else if (!raceCar.isCarOnTrack() && !atopGasStation) {
             stopwatch_label.setTextFill(Color.DARKRED);
@@ -205,9 +209,12 @@ public class RaceController implements Initializable {
         this.fpsLabel.setText(String.format("FPS: %.1f", avgFps));
 
         // Upgrade transparency of timeIncreaseLabel
-        if (timeIncreaseLabel.getOpacity() > 0){
-            timeIncreaseLabel.setOpacity(Math.clamp(timeIncreaseLabel.getOpacity()-deltaTime/10,0,1));
+        if (timeIncreaseLabel.getOpacity() > 0) {
+            timeIncreaseLabel.setOpacity(Math.clamp(timeIncreaseLabel.getOpacity() - deltaTime / 10, 0, 1));
         }
+
+        // Update user money
+        userMoneyLabel.setText(String.format("Money: %s", DataServiceController.User.getMoney()));
 
         // Finished screen
 //        finished_label.setOpacity(0);
@@ -228,25 +235,13 @@ public class RaceController implements Initializable {
         if (!in_menu && !finishedGame) {
             handleRandomEvents(); // Might trigger a menu
 
-            // Check if the player is at a petrol station
-            atopGasStation = false;
-            distanceToClosestGasStation = 99999;
-            for (GasStation gasStation : trackRoute.getGasStations()) {
-                if (gasStation.isPositionOnGasStation(raceCar.getPosition())) {
-                    atopGasStation = true;
-                }
-                double distanceToGas = Vector2.distance(gasStation.getPosition(), raceCar.getPosition());
-                if (distanceToGas < distanceToClosestGasStation) {
-                    distanceToClosestGasStation = distanceToGas;
-                }
-            }
-            if (atopGasStation && raceCar.isStationary()) {
+            if (raceCar.isAtopGasStation() && raceCar.isStationary()) {
                 raceCar.pumpFuel(20 * Math.abs(Math.cos(stopwatchTimer)) * deltaTime);
             }
 
             // Increase the stopwatch
             stopwatchTimer += deltaTime;
-            if (!raceCar.isCarOnTrack() && !atopGasStation) {
+            if (!raceCar.isCarOnTrack() && !raceCar.isAtopGasStation()) {
                 stopwatchTimer += deltaTime; // Time goes twice as fast when off-roading
             }
 
@@ -270,7 +265,6 @@ public class RaceController implements Initializable {
         // Update screen information
         updateScreenText();
         updateMapSpriteLocations();
-
     }
 
     private void updateMapSpriteLocations() {
@@ -282,7 +276,7 @@ public class RaceController implements Initializable {
 
     public void handleUserInput() throws IOException {
         if (w_pressed) {
-            this.raceCar.accelerateForwards(1500 * 2.0 * deltaTime);
+            this.raceCar.accelerateForwards(6000.0 * deltaTime);
         }
         if (s_pressed) {
             this.raceCar.accelerateForwards(220 * -1.25 * deltaTime);
@@ -332,11 +326,20 @@ public class RaceController implements Initializable {
                     break;
                 case 2: // Broken down
                     if (y_pressed) {
-                        System.out.println("Repaired car");
-                        timePenalty(5.0, "Car repair");
-                        randomEventTextLabel.setOpacity(0);
-                        randomEventAcceptDeclineLabel.setOpacity(0);
-                        in_menu = false;
+                        y_pressed = false;
+                        double raceCarCost = DataServiceController.User.getCurrentCar().getRepairCost();
+                        if (raceCarCost <= DataServiceController.User.getMoney()) {
+                            System.out.println("Repaired car");
+                            timePenalty(5.0, "Car repair");
+                            DataServiceController.User.addMoney((int) -raceCarCost);
+                            randomEventTextLabel.setOpacity(0);
+                            randomEventAcceptDeclineLabel.setOpacity(0);
+                            in_menu = false;
+                        } else {
+                            System.out.println("Cannot repair car");
+                            randomEventAcceptDeclineLabel.setText("| You're broke! | N to retire from race |");
+                        }
+
                     } else if (n_pressed) {
                         System.out.println("Retired car");
 
@@ -347,7 +350,7 @@ public class RaceController implements Initializable {
                     }
                     break;
                 case 3: // Severe weather
-                    if (y_pressed){
+                    if (y_pressed) {
                         randomEventTextLabel.setOpacity(0);
                         randomEventAcceptDeclineLabel.setOpacity(0);
                         terminateRace("Severe weather");
@@ -362,11 +365,17 @@ public class RaceController implements Initializable {
     public void handleRandomEvents() {
         // Only do random events after 10 seconds, because that would be hella annoying before that.
         if (this.stopwatchTimer > 10 && !in_menu) {
-            if (random.nextInt(10000) < 10) {
+            if (random.nextInt(100000) < 10) {
                 System.out.println("RANDOM EVENT");
 
                 in_menu = true;
-                randomEventID = random.nextInt(1, 4);
+                if (DataServiceController.User.getDifficulty() != 4) {
+                    // Base mode (With severe weather
+                    randomEventID = random.nextInt(1, 4);
+                } else {
+                    // Dev mode (Without severe weather
+                    randomEventID = random.nextInt(1, 3);
+                }
 
                 // Update labels
                 randomEventTextLabel.setOpacity(1);
@@ -417,9 +426,9 @@ public class RaceController implements Initializable {
 
     }
 
-    private void timePenalty(double timePenalty, String reason){
+    private void timePenalty(double timePenalty, String reason) {
         stopwatchTimer += timePenalty;
-        timeIncreaseLabel.setText(reason + String.format(" +%ss",timePenalty));
+        timeIncreaseLabel.setText(reason + String.format(" +%ss", timePenalty));
         timeIncreaseLabel.setOpacity(1);
     }
 }

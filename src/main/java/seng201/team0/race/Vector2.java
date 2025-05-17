@@ -15,6 +15,10 @@ public class Vector2 {
     public static Vector2 fromAngle(double theta, double radius){
         return new Vector2(radius*Math.cos(theta),radius*Math.sin(theta));}
 
+    public static double angle(Vector2 position) {
+        return Math.atan2(position.getX(),position.getY());
+    }
+
     public double getX() {return this.x;}
     public double getY() {return this.y;}
 
