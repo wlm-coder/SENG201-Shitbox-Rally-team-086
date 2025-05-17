@@ -27,6 +27,11 @@ public class GarageServices {
             }
         }
     }
+
+    /**
+     * buys and sells cars. different from car parts as it will disconnect any parts installed on the car when sold
+     * @param car
+     */
     public void buyItem(Car car){
         if(car.isitBought()){
             DataServiceController.User.addMoney(car.getSellPrice());
@@ -44,6 +49,11 @@ public class GarageServices {
             }
         }
     }
+
+    /**
+     * updates the prices in all parts of the shop after the leaderboard is shown.
+     * if the player goes back to the shop from another screen it wont update
+     */
     public void updateShop(){
         //increases the price of all parts to satisfy the shop updating spec
         for (Suspension suspension : suspensionList) {

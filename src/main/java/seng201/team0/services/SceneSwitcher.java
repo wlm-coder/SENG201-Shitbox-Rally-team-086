@@ -9,9 +9,9 @@ import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import seng201.team0.gui.RaceController;
-/**HOW THIS WORKS: copy and paste the code, swap the name and the FXML directory to what you want, and put "(Stage)((Node)event.getSource()).getScene().getWindow()" as the import on the other side(VERY IMPORTANT)
- /* if you dont it will just create a new window instead of replacing it
+/**HOW THIS WORKS: copy and paste the code, swap the name and the FXML directory to what you want
  /*all of these methods are pretty self explanatory, so just follow what they say
+ @author sam
  */
 public class SceneSwitcher {
 
