@@ -8,8 +8,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.MapController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.MapController">
    <children>
       <ListView fx:id="mapList" layoutX="176.0" layoutY="124.0" prefHeight="748.0" prefWidth="300.0" />
       <Text layoutX="715.0" layoutY="98.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Choose your map!">
@@ -23,6 +22,6 @@
          </image>
       </ImageView>
       <ListView fx:id="statsList" layoutX="1470.0" layoutY="124.0" prefHeight="748.0" prefWidth="300.0" />
-      <Button fx:id="raceButton" layoutX="844.0" layoutY="853.0" mnemonicParsing="false" prefHeight="91.0" prefWidth="189.0" text="Button" />
+      <Button fx:id="raceButton" layoutX="844.0" layoutY="853.0" mnemonicParsing="false" onAction="#racePress" prefHeight="91.0" prefWidth="189.0" text="Button" />
    </children>
 </AnchorPane>
