@@ -35,9 +35,11 @@ public class DataParserService {
  * Load a road for a route (for a map) from a .txt file of Vector2 coordinants and materials.
  * @param routeName The name of the route
  * @return A road; the road that is being loaded.
+ * "src/main/resources/gameData/Roads/"+routeName+".txt"
  */
+
     public static Road loadRoad(String routeName, AnchorPane plane){
-        ArrayList<String> fileLines = loadFile("src/main/resources/gameData/Roads/"+routeName+".txt");
+        ArrayList<String> fileLines = loadFile(new File("src/main/resources/gameData/Roads/"+routeName+".txt").toString());
         ArrayList<Vector2> nodes = new ArrayList<Vector2>();
         ArrayList<Material> materials = new ArrayList<Material>();
         double roadRadius = 120d;
