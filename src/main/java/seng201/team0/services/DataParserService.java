@@ -64,7 +64,7 @@ public class DataParserService {
      * @return An arraylist of gas stations.
      */
     public static ArrayList<GasStation> loadGasStations(String routeName, AnchorPane plane){
-        ArrayList<String> fileLines = loadFile("src/main/resources/gameData/Gas/"+routeName+".txt");
+        ArrayList<String> fileLines = loadFile(new File("src/main/resources/gameData/Gas/"+routeName+".txt").toString());
         ArrayList<GasStation> gasStations = new ArrayList<GasStation>();
 
         for (int i = 0; i<fileLines.size();i++){

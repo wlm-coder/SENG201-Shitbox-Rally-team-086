@@ -68,12 +68,12 @@ jar {
 jacoco {
     toolVersion = "0.8.9"
 }
-
-jacocoTestReport {
-    executionData fileTree(project.rootDir) {
-        include '**/*.exec'
-    }
-    reports {
-        html.destination file("${buildDir}/reports/tests/coverage/")
-    }
-}
+//
+//jacocoTestReport {
+//    executionData fileTree(project.rootDir) {
+//        include '**/*.exec'
+//    }
+//    reports {
+////        html.destination file("${buildDir}/reports/tests/coverage/")
+//    }
+//}
