@@ -53,6 +53,8 @@ public class RaceCar {
     private boolean atopGasStation = false;
     private double distanceToGasStation = -1;
 
+    private int roadProgress;
+
 
     /**
      * The RaceCar
@@ -126,6 +128,7 @@ public class RaceCar {
         for (RoadSegment segment : this.road.getRoadSegments()) {
             if (segment.isPointOnRoad(this.position)) {
                 currentRoadSegment = segment;
+                roadProgress = currentRoadSegment.getRoad_id();
             }
         }
 
@@ -360,5 +363,9 @@ public class RaceCar {
                 distanceToGasStation = distanceToGas;
             }
         }
+    }
+
+    public int getRoadProgress(){
+        return roadProgress;
     }
 }

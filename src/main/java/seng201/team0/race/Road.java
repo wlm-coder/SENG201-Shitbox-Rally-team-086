@@ -100,4 +100,9 @@ public class Road {
     public ArrayList<GasStation> getGasStations() {
         return this.gasStations;
     }
+
+
+    public int size(){
+        return this.roads.size();
+    }
 }

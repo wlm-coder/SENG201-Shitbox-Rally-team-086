@@ -54,6 +54,8 @@ public class RaceController implements Initializable {
     public Label timeIncreaseLabel;
     @FXML
     public Label userMoneyLabel;
+    @FXML
+    public Label progressLabel;
 
     Random random = new Random(); // Randomizer for random events.
 
@@ -242,6 +244,9 @@ public class RaceController implements Initializable {
 
         // Update user money
         userMoneyLabel.setText(String.format("Money: %s", DataServiceController.User.getMoney()));
+
+        // Upgrade the user's current progress.
+        progressLabel.setText(String.format("Progress %s/%s",raceCar.getRoadProgress(),trackRoute.size()));
     }
 
     /**
@@ -479,4 +484,5 @@ public class RaceController implements Initializable {
         timeIncreaseLabel.setText(reason + String.format(" +%ss", timePenalty));
         timeIncreaseLabel.setOpacity(1);
     }
+
 }

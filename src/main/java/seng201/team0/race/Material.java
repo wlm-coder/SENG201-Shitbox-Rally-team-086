@@ -42,10 +42,10 @@ public enum Material {
      */
     public double getTractionCoeffecient(){
         return switch (this) { // 0-1 scale
-            case DIRT -> 0.55; // Brownish color for dirt
-            case GRAVEL -> 0.8;      // Grayish color for gravel
+            case DIRT -> 0.65; // Brownish color for dirt
+            case GRAVEL -> 0.82;      // Grayish color for gravel
             case ASPHALT -> .95;    // Dark color for asphalt
-            case OFF_ROAD -> .35;
+            case OFF_ROAD -> .45;
         };
     }
 
