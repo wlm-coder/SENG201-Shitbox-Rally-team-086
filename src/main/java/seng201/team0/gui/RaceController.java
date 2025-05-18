@@ -92,6 +92,7 @@ public class RaceController implements Initializable {
 
     /**
      * Handler for key pressed DOWN events. Records key changes.
+     *
      * @param keyEvent The key event to test against.
      */
     public void pressed(KeyEvent keyEvent) {
@@ -111,6 +112,7 @@ public class RaceController implements Initializable {
 
     /**
      * Handler for key pressed UP events. Records key changes.
+     *
      * @param keyEvent The key event to test against.
      */
     public void released(KeyEvent keyEvent) {
@@ -130,7 +132,8 @@ public class RaceController implements Initializable {
 
     /**
      * Initializer for the Race controller class. Runs load() then the gameLoop() and update() every frame.
-     * @param url JavaFX boilerplate.
+     *
+     * @param url            JavaFX boilerplate.
      * @param resourceBundle More JavaFX boilerplate.
      */
     @Override
@@ -243,7 +246,8 @@ public class RaceController implements Initializable {
 
     /**
      * Update. Runs every render frame. Everything in the racing game loop is managed here or is called from here.
-     * @throws IOException from the sceneSwitcher. For illegal scene switches.
+     *
+     * @throws IOException      from the sceneSwitcher. For illegal scene switches.
      * @throws RuntimeException due to an illegal randomEvent. (ngl redundant, useful for debugging)
      */
     private void update() throws IOException, RuntimeException {
@@ -305,7 +309,8 @@ public class RaceController implements Initializable {
 
     /**
      * Handles the user input. If the player has W pressed go forward. If the PLayer is pressing Y go to the next meny, etc
-     * @throws IOException from the sceneSwitcher. For illegal scene switches.
+     *
+     * @throws IOException      from the sceneSwitcher. For illegal scene switches.
      * @throws RuntimeException due to an illegal randomEvent. (ngl redundant, useful for debugging)
      */
     public void handleUserInput() throws IOException, RuntimeException {
@@ -465,8 +470,9 @@ public class RaceController implements Initializable {
 
     /**
      * Gives the player a time penalty by increasing the time and displaying and initialising a smaller fading message why.
+     *
      * @param timePenalty The amount of time the penalty adds. As a double.
-     * @param reason The reason for the penalty. As a string.
+     * @param reason      The reason for the penalty. As a string.
      */
     private void timePenalty(double timePenalty, String reason) {
         stopwatchTimer += timePenalty;
