@@ -26,7 +26,7 @@ public class MapRouteDataService {
         if (getRouteOptions().contains(choosenRoute)){
             currentlyPlayingRoute = choosenRoute;
         } else {
-            throw new RuntimeException("User's choosen route is not available from current selection.");
+            throw new RuntimeException("User's chosen route is not available from current selection.");
         }
     }
     public static void updateToNextStage() throws  RuntimeException{

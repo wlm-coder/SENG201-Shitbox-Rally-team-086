@@ -415,46 +415,52 @@ public class RaceController implements Initializable {
      */
     public void handleRandomEvents() {
         // Only do random events after 10 seconds, because that would be hella annoying before that.
-        if (this.stopwatchTimer > 10 && !inMenu) {
+        if (this.stopwatchTimer > 30 && !inMenu) {
             if (random.nextInt(100000) < 10) {
-                System.out.println("RANDOM EVENT");
+                randomEventID = 1;
+
+                System.out.println("STRANDED TRAVELLER!");
+                System.out.println("Passenger event");
+                randomEventTextLabel.setText(String.format(
+                        "You have stumbled on a stranded traveller! %s will you lend them a hand?",
+                        DataServiceController.User.getName()));
+                randomEventAcceptDeclineLabel.setText("| Y to help | N to abandon |");
 
                 inMenu = true;
-                if (DataServiceController.User.getDifficulty() != 4) {
-                    // Base mode (With severe weather
-                    randomEventID = random.nextInt(1, 4);
-                } else {
-                    // Dev mode (Without severe weather)
-                    randomEventID = random.nextInt(1, 3);
-                }
-
-                // Update labels
                 randomEventTextLabel.setOpacity(1);
                 randomEventAcceptDeclineLabel.setOpacity(1);
-                switch (randomEventID) {
-                    case 1: // Passenger
-                        System.out.println("Passenger event");
-                        randomEventTextLabel.setText(String.format(
-                                "You have stumbled on a stranded traveller! %s will you lend them a hand?",
-                                DataServiceController.User.getName()));
-                        randomEventAcceptDeclineLabel.setText("| Y to help | N to abandon |");
-                        break;
-                    case 2: // Car breaks down
-                        System.out.println("Car broken down");
-                        int raceCarCost = DataServiceController.User.getCurrentCar().getBuyPrice() / 2;
-                        randomEventTextLabel.setText(String.format(
-                                "You have hit a pot hole and broken down! You can repair your car for $%s",
-                                raceCarCost)
-                        );
-                        randomEventAcceptDeclineLabel.setText("| Y to repair car | N to retire from race |");
-                        break;
-                    case 3:
-                        System.out.println("SEVER WEATHER!!!");
-                        randomEventTextLabel.setText("Severe weather alert! All racers must retire from the race");
-                        randomEventAcceptDeclineLabel.setText("| Press Y to retire |");
-                        break;
-                }
+                randomEventTextLabel.toFront();
+                randomEventAcceptDeclineLabel.toFront();
+            }
+            if (random.nextInt(200000) < 10) {
+                randomEventID = 2;
 
+                System.out.println("Car broken down");
+                int raceCarCost = DataServiceController.User.getCurrentCar().getBuyPrice() / 2;
+                randomEventTextLabel.setText(String.format(
+                        "You have hit a pot hole and broken down! You can repair your car for $%s",
+                        raceCarCost)
+                );
+                randomEventAcceptDeclineLabel.setText("| Y to repair car | N to retire from race |");
+
+                inMenu = true;
+                randomEventTextLabel.setOpacity(1);
+                randomEventAcceptDeclineLabel.setOpacity(1);
+                randomEventTextLabel.toFront();
+                randomEventAcceptDeclineLabel.toFront();
+            }
+            if (random.nextInt(200000) < 10*MapRouteDataService.getCurrentlyPlayingRoute().getWeather().getWeatherDouble()) {
+                randomEventID = 3;
+
+                System.out.println("SEVER WEATHER!!!");
+                randomEventTextLabel.setText("Severe weather alert! All racers must retire from the race");
+                randomEventAcceptDeclineLabel.setText("| Press Y to retire |");
+
+                inMenu = true;
+                randomEventTextLabel.setOpacity(1);
+                randomEventAcceptDeclineLabel.setOpacity(1);
+                randomEventTextLabel.toFront();
+                randomEventAcceptDeclineLabel.toFront();
             }
         }
     }

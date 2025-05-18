@@ -60,7 +60,7 @@ public class Vector2 {
         return this;
     }
     public double dot(Vector2 otherV){
-        return this.x * otherV.getY() - this.y * otherV.getX();
+        return this.x * otherV.getX() + this.y * otherV.getY();
     }
 
     public static Vector2 add(Vector2 v1, Vector2 v2) {

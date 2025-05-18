@@ -91,6 +91,7 @@ public class RaceCar {
 
         this.road = road;
         this.furthestTraveledRoad = road.getRoadSegment(0);
+        this.currentRoadSegment = road.getClosestRoadToPosition(position);
 
 
         centerX = plane.getMaxWidth() / 2;
@@ -107,7 +108,7 @@ public class RaceCar {
         this.LookDirectionDebugLine.setStroke(Color.BLUE);
         plane.getChildren().addAll(this.sprite, velocityXDebugLine, velocityYDebugLine, LookDirectionDebugLine);
 
-        this.fuelEffeciency = currentCarData.getFuelEfficiency(); // Get the fuel efficiency (0.7-4) Higher is better economy
+        this.fuelEffeciency = 1/currentCarData.getFuelEfficiency(); // Get the fuel efficiency (0.7-4) Higher is better economy
 
     }
 
@@ -134,8 +135,8 @@ public class RaceCar {
 
         if (currentRoadSegment != null) {
             this.currentSurfaceTractionCoeffecient = currentRoadSegment.getMaterial().getTractionCoeffecient();
-        } else {// Off roading baby!
-            this.currentSurfaceTractionCoeffecient = Material.OFF_ROAD.getTractionCoeffecient();
+        } else {
+            this.currentSurfaceTractionCoeffecient = Material.OFF_TRACK.getTractionCoeffecient();
         }
 
         // Update on screen stuff
@@ -186,6 +187,9 @@ public class RaceCar {
         // Apply air resistance
         velocity.scale(Math.max(1.0 - 0.1 * deltaTime, 0.0));
 
+        // Apply tyre road friction for opposing direction of motion
+        velocity.scale(Math.clamp(1-.0035*(1-getDriftCoefficient()),0,1));
+
         // Step the position by velocity
         position.move(
                 velocity.getX() * deltaTime,
@@ -207,16 +211,15 @@ public class RaceCar {
         double maxAccel;
         if (atopGasStation) {
             maxAccel = vehicleTractionOnRoad * Material.ASPHALT.getTractionCoeffecient() * baseMaxAccelerationMultiplier;
-        } else if (isCarOnTrack()) {
+        } else if(currentRoadSegment == null) {
+            maxAccel = vehicleTractionOffRoad * Material.OFF_TRACK.getTractionCoeffecient() * baseMaxAccelerationMultiplier;
+        } else if (!currentRoadSegment.getMaterial().isOffRoad()) {
             maxAccel = vehicleTractionOnRoad * currentSurfaceTractionCoeffecient * baseMaxAccelerationMultiplier;
         } else {
             maxAccel = vehicleTractionOffRoad * currentSurfaceTractionCoeffecient * baseMaxAccelerationMultiplier;
         }
 
-        // Calculate drift factor (0 = no slip, 1 = full drift) to adjust effective acceleration.
-        double driftCoefficient = getDriftCoefficient();
-        double effectiveMaxAccel = maxAccel * (1.0 - 0.8 * driftCoefficient);
-        return effectiveMaxAccel;
+        return maxAccel;
     }
 
 
@@ -281,14 +284,14 @@ public class RaceCar {
 
 
     public double getDriftCoefficient() {
-        // Calcualte the drifting coeffecient to reduce maximum acceleration (Get the speed in which tyres spin out)
+        // Calcualte the drifting coeffecient. (0,1)
         double speed = getSpeed();
         if (speed < 1e-6) {
             return 0;
         }
         Vector2 F = Vector2.fromAngle(frontAngle, 1.0);
         double cross = velocity.dot(F);
-        return Math.abs(cross) / speed;
+        return Math.pow(Math.abs(cross) / speed,2);
     }
 
     public Vector2 getPosition() {
