@@ -191,6 +191,9 @@ public class RaceController implements Initializable {
         racecarImage.setImage(new Image(DataServiceController.User.getCurrentCar().getTopImagePath()));
         this.raceCar = new RaceCar(trackRoute.getStartPosition(), 0, plane, racecarImage, this.trackRoute);
 
+        // Update the raceName label text to be the name of the current race
+        raceNameLabel.setText(MapRouteDataService.getCurrentlySelectedMap().getName());
+
         System.out.println("End of RaceController Loading"); // Log the end
     }
 

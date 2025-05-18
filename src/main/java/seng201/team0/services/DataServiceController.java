@@ -145,6 +145,8 @@ public class DataServiceController extends Application {
      * @param args command line arguments
      */
     public static void launchWrapper(String[] args) {
+        System.out.println("Starting app...");
+        System.out.println("The current working dir: " + System.getProperty("user.dir"));
         launch(args);
     }
 
