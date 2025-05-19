@@ -45,10 +45,16 @@ Car car = DataServiceController.User.getCurrentCar();
         carStats.getItems().addAll(carInfo);
 
     }
-
+    @FXML
     void continuePress(ActionEvent event) throws Exception {
-        DataServiceController.gameOverService.updateGamerOver("You Finished the Season", score, placing);
-        DataServiceController.garageServices.updateShop();
-        SceneSwitcher.switchToGarage();
+
+        if (DataServiceController.User.getCurrentRaceNumber()<DataServiceController.User.getNoOfRaces()) {SceneSwitcher.switchToGarage();
+            DataServiceController.gameOverService.updateGamerOver("You Finished the Season", score, placing);
+            DataServiceController.garageServices.updateShop();}
+        else{
+            SceneSwitcher.switchToGameOver();
+        }
+
+        System.out.println("You Finished the Season");
     }
 }
