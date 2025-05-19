@@ -43,18 +43,23 @@ Placement.setText(String.valueOf(MapRouteDataService.getCurrentlySelectedMap()))
 Car car = DataServiceController.User.getCurrentCar();
         List<String> carInfo = List.of(car.getCarName(), car.getInstalledEngine(), car.getInstalled_suspension(), car.getInstalledBrakes(), car.getInstalledFueltanks(), car.getInstalledTyres());
         carStats.getItems().addAll(carInfo);
+        LeaderBoard.getItems().clear();
 
     }
     @FXML
     void continuePress(ActionEvent event) throws Exception {
 
-        if (DataServiceController.User.getCurrentRaceNumber()<DataServiceController.User.getNoOfRaces()) {SceneSwitcher.switchToGarage();
-            DataServiceController.gameOverService.updateGamerOver("You Finished the Season", score, placing);
-            DataServiceController.garageServices.updateShop();}
+        if (DataServiceController.User.getCurrentRaceNumber()<DataServiceController.User.getNoOfRaces()) {
+            DataServiceController.gameOverService.updateGamerOver(score, placing);
+            DataServiceController.garageServices.updateShop();
+            DataServiceController.User.updateRaceNumber();
+        SceneSwitcher.switchToGarage();
+        }
         else{
+            DataServiceController.gameOverService.updateGamerOver(score, placing);
+            DataServiceController.gameOverService.updateReasonForGameOver("You have Finished All Races");
             SceneSwitcher.switchToGameOver();
         }
 
-        System.out.println("You Finished the Season");
     }
 }

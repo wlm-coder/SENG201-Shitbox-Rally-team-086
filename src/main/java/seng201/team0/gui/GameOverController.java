@@ -5,6 +5,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import seng201.team0.services.DataServiceController;
+import seng201.team0.services.MapRouteDataService;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -35,12 +36,15 @@ public class GameOverController implements Initializable {
 
 @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-username.setText(DataServiceController.User.getName());
-avPlacing.setText(String.valueOf(DataServiceController.gameOverService.getAveragePlacing()));
-seasonLen.setText(String.valueOf(DataServiceController.User.getNoOfRaces()));
+username.setText("Name: "+DataServiceController.User.getName());
+avPlacing.setText(String.valueOf("Average Placing: "+DataServiceController.gameOverService.getAveragePlacing()));
+seasonLen.setText(String.valueOf("Season Length: "+DataServiceController.User.getNoOfRaces()));
 reason.setText(DataServiceController.gameOverService.getReasonForGameOver());
-noOFCompleted.setText(String.valueOf(DataServiceController.User.getCurrentRaceNumber()));
-totalPriceMoney.setText(String.valueOf(DataServiceController.gameOverService.getTotalMoney()));
+if (DataServiceController.gameOverService.getNoOfCompleted()==0){noOFCompleted.setText("Number of Completed: 0");
+}
+else{
+noOFCompleted.setText("Number of Completed: "+String.valueOf(DataServiceController.gameOverService.getNoOfCompleted()));}
+totalPriceMoney.setText("Total Money: "+ String.valueOf(DataServiceController.gameOverService.getTotalMoney()));
 
 
     }

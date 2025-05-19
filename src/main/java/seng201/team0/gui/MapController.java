@@ -65,17 +65,12 @@ public class MapController implements Initializable {
         System.out.println("Change selected map: "+imagePath);
 
         mapImage.setImage(new Image(imagePath));
-        System.out.println("1");
         statsList.getItems().clear();
-        System.out.println("2");
         String entries = "Entries: " + maps.get(indexPos).getNumberOfEntries();
-        System.out.println("3");
         String maxPrizeMoney = "Prize Money: " + maps.get(indexPos).getMaxPrizeMoney();
-        System.out.println("4");
         String Duration = "Duration: " + maps.get(indexPos).getDuration() + " Hours";
-        System.out.println("5");
-        statsList.getItems().addAll(List.of(entries, maxPrizeMoney, Duration));
-        System.out.println("6");
+        String Difficulty = "Difficulty: " + maps.get(indexPos).getDifficulty();
+        statsList.getItems().addAll(List.of(entries, maxPrizeMoney, Duration, Difficulty));
 
         System.out.println(statsList);
     }

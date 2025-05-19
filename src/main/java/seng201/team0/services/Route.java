@@ -130,8 +130,8 @@ public enum Route {
                 String flavour = "1st italian route";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 54KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
 
@@ -141,8 +141,8 @@ public enum Route {
                 String flavour = "1st italian route reversed";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 54KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case itaR1TR -> {
@@ -150,8 +150,8 @@ public enum Route {
                 String flavour = "1st italian route";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 60KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case itaR1TRreversed -> {
@@ -159,8 +159,8 @@ public enum Route {
                 String flavour = "st italian route";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 60KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case itaR2GR -> {
@@ -168,8 +168,8 @@ public enum Route {
                 String flavour = "2nd italian route";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 95KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case itaR2GRreversed -> {
@@ -177,8 +177,8 @@ public enum Route {
                 String flavour = "2nd italian route reversed";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 95KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case itaR2TR -> {
@@ -186,8 +186,8 @@ public enum Route {
                 String flavour = "2nd italian route";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 84KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case itaR2TRreversed -> {
@@ -195,8 +195,8 @@ public enum Route {
                 String flavour = "2nd italian route reversed";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 84KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case itaR3GR -> {
@@ -204,8 +204,8 @@ public enum Route {
                 String flavour = "3rd italian route";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 44KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case itaR3GRreversed -> {
@@ -213,8 +213,8 @@ public enum Route {
                 String flavour = "3rd italian route reversed";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 44KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case itaR3TR -> {
@@ -222,8 +222,8 @@ public enum Route {
                 String flavour = "3rd italian route";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 53KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case itaR3TRreversed -> {
@@ -231,8 +231,8 @@ public enum Route {
                 String flavour = "3rd italian route reversed";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 53KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR1DR -> {
@@ -240,8 +240,8 @@ public enum Route {
                 String flavour = "1st Japanese Route";
                 String roadType = "Road Type: Dirt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 53KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR1DRreversed -> {
@@ -249,8 +249,8 @@ public enum Route {
                 String flavour = "1st Japanese Route Reversed";
                 String roadType = "Road Type: Dirt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 53KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR1GR -> {
@@ -258,8 +258,8 @@ public enum Route {
                 String flavour = "1st Japanese Route";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 67KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR1GRreversed -> {
@@ -267,8 +267,8 @@ public enum Route {
                 String flavour = "1st Japanese Route reversed";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 67KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR1TR -> {
@@ -276,8 +276,8 @@ public enum Route {
                 String flavour = "1st Japanese Route";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 57KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR1TRreversed -> {
@@ -285,8 +285,8 @@ public enum Route {
                 String flavour = "11st Japanese Route reversed";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 57KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR2DR -> {
@@ -294,8 +294,8 @@ public enum Route {
                 String flavour = "2nd Japanese Route";
                 String roadType = "Road Type: Dirt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 127KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR2DRreversed -> {
@@ -303,8 +303,8 @@ public enum Route {
                 String flavour = "2nd Japanese Route reversed";
                 String roadType = "Road Type: Dirt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 127KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR2TR -> {
@@ -312,8 +312,8 @@ public enum Route {
                 String flavour = "2nd Japanese Route";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 147KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR2TRreversed -> {
@@ -321,8 +321,8 @@ public enum Route {
                 String flavour = "2nd Japanese Route reversed";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 147KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR3DR -> {
@@ -330,8 +330,8 @@ public enum Route {
                 String flavour = "3rd Japanese Route";
                 String roadType = "Road Type: Dirt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 150KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR3DRreversed -> {
@@ -339,8 +339,8 @@ public enum Route {
                 String flavour = "3rd Japanese Route reversed";
                 String roadType = "Road Type: Dirt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 150KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR3TR -> {
@@ -348,8 +348,8 @@ public enum Route {
                 String flavour = "3rd Japanese Route";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 123KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case jpR3TRreversed -> {
@@ -357,8 +357,8 @@ public enum Route {
                 String flavour = "3rd Japanese Route reversed";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 123KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR1GR -> {
@@ -366,8 +366,8 @@ public enum Route {
                 String flavour = "1st kiwi route";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 125KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR1GRreversed -> {
@@ -375,8 +375,8 @@ public enum Route {
                 String flavour = "1st kiwi route reversed";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 125KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR1GR2 -> {
@@ -384,8 +384,8 @@ public enum Route {
                 String flavour = "1st kiwi route option 2";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 111KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR1GR2reversed -> {
@@ -393,17 +393,17 @@ public enum Route {
                 String flavour = "1st kiwi route option 2 reversed";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 111KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR2DR2 -> {
                 String difficulty = "Difficulty: Medium";
-                String flavour = "2nd kiwi route";
+                String flavour = "2nd kiwi route option 2";
                 String roadType = "Road Type: Dirt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 92KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR2DR2reversed -> {
@@ -411,8 +411,8 @@ public enum Route {
                 String flavour = "1st italian route";
                 String roadType = "Road Type: Dirt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 92KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR2GR -> {
@@ -420,17 +420,17 @@ public enum Route {
                 String flavour = "2nd kiwi route";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 118KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR2GRreversed -> {
                 String difficulty = "Difficulty: Hard";
-                String flavour = "2nd kiwi route";
+                String flavour = "2nd kiwi route reversed";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 118KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR2TR -> {
@@ -438,8 +438,8 @@ public enum Route {
                 String flavour = "2nd kiwi route";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 112KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR2TRreversed -> {
@@ -447,8 +447,8 @@ public enum Route {
                 String flavour = "2nd kiwi route reversed";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 112KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR3GR -> {
@@ -456,8 +456,8 @@ public enum Route {
                 String flavour = "3rd kiwi route";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 130KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR3GRreversed -> {
@@ -465,8 +465,8 @@ public enum Route {
                 String flavour = "3rd kiwi route reversed";
                 String roadType = "Road Type: Gravel";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 130KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR3TR -> {
@@ -474,8 +474,8 @@ public enum Route {
                 String flavour = "3rd kiwi route";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 115KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR3TRreversed -> {
@@ -483,8 +483,8 @@ public enum Route {
                 String flavour = "3rd kiwi route reversed";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 115KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR3TR2 -> {
@@ -492,8 +492,8 @@ public enum Route {
                 String flavour = "3rd kiwi route option 2";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 112KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
             case nzR3TR2reversed -> {
@@ -501,8 +501,8 @@ public enum Route {
                 String flavour = "3rd kiwi route option 2 reversed";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
-                String Length = "Length: 10KM";
-                String noOfPetrol = "0";
+                String Length = "Length: 112KM";
+                String noOfPetrol = "1";
                 stats = List.of(difficulty, flavour, roadType, Weather, Length, noOfPetrol);
             }
         }
@@ -523,8 +523,8 @@ public enum Route {
             case itaR3GRreversed -> "Ita R3 gravel reversed";
             case itaR3TR -> "Ita R3 Ashpalt";
             case itaR3TRreversed -> "Ita R3 Ashpalt reversed";
-            case jpR1DR -> "JP R1 gravel";
-            case jpR1DRreversed -> "JP R1 gravel reversed";
+            case jpR1DR -> "JP R1 Dirt";
+            case jpR1DRreversed -> "JP R1 Dirt reversed";
             case jpR1GR -> "JP R1 gravel reversed";
             case jpR1GRreversed -> "JP R1 gravel reversed";
             case jpR1TR -> "JP R1 Ashpalt";
@@ -533,16 +533,16 @@ public enum Route {
             case jpR2DRreversed -> "JP R2D gravel reversed";
             case jpR2TR -> "JP R2 Ashpalt";
             case jpR2TRreversed -> "JP R2 Ashpalt reversed";
-            case jpR3DR -> "JP R3D gravel";
-            case jpR3DRreversed -> "JP R3D gravel reversed";
+            case jpR3DR -> "JP R3D Dirt";
+            case jpR3DRreversed -> "JP R3D Dirt reversed";
             case jpR3TR -> "JP R3 Ashpalt";
             case jpR3TRreversed -> "JP R3 Ashpalt reversed";
             case nzR1GR -> "NZ R1 gravel";
             case nzR1GRreversed -> "NZ R1 gravel reversed";
             case nzR1GR2 -> "NZ R1 gravel reversed";
             case nzR1GR2reversed -> "NZ R1 gravel reversed";
-            case nzR2DR2 -> "NZ R2D gravel";
-            case nzR2DR2reversed -> "NZ R2D gravel reversed";
+            case nzR2DR2 -> "NZ R2D Dirt";
+            case nzR2DR2reversed -> "NZ R2D Dirt reversed";
             case nzR2GR -> "NZ R2 gravel";
             case nzR2GRreversed -> "NZ R2 gravel reversed";
             case nzR2TR -> "NZ R2 Ashpalt";

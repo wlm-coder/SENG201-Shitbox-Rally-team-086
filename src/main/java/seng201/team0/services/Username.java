@@ -52,4 +52,5 @@ private double currentTime;
     public void addTime(double time){currentTime += time;}
     public double getTime(){return currentTime;}
     public void resetTime(){currentTime = 0;}
+    public void updateRaceNumber(){currentRaceNumber++;}
 }
