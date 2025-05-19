@@ -23,7 +23,7 @@ import java.io.IOException;
  */
 
 
-public class DataServiceController extends Application {
+public class DataServiceController {
 
     /**
      * Opens the gui with the fxml content specified in resources/fxml/main.fxml
@@ -110,22 +110,6 @@ public class DataServiceController extends Application {
      * @param primaryStage
      * @throws IOException
      */
-    @Override
-    public void start(Stage primaryStage) throws IOException {
-        FXMLLoader baseLoader = new FXMLLoader(getClass().getResource("/fxml/OpeningScreen.fxml"));
-        Parent root = baseLoader.load();
-
-        OpeningScreen baseController = baseLoader.getController();
-        baseController.init(primaryStage);
-        SceneSwitcher.setPrimaryStage(primaryStage); // Parse the primaryStage for the scene switcher to use.
-
-        // Setup the scene and main window.
-        primaryStage.setTitle("Shitbox Rally");
-        Scene scene = new Scene(root, 1920, 1080);
-        primaryStage.setFullScreen(true);
-        primaryStage.setScene(scene);
-        primaryStage.show();
-    }
 
     /**
      * Initialsied the Users account to be acseesed through the DSC
@@ -138,22 +122,6 @@ public class DataServiceController extends Application {
         User = new Username(Username, Difficutly, races);
     }
 
-    /**
-     * Launches the FXML application, this is called from App.java
-     * errors out and does not run
-     *
-     * @param args command line arguments
-     */
-    public static void launchWrapper(String[] args) {
-        System.out.println("Starting app...");
-        System.out.println("The current working dir: " + System.getProperty("user.dir"));
-        launch(args);
-    }
-
-    public static void mapList() {
-        //i know this is broken, it'll be broken until the maps are added
-//        return maps;
-    }
 
 
 }
