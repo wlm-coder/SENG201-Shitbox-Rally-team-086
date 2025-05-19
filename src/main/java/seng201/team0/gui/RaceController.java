@@ -30,7 +30,9 @@ public class RaceController implements Initializable {
     @FXML
     public Label fuelLabel;
     @FXML
-    public Label fpsLabel;
+    public Label renderFPSLabel;
+    @FXML
+    public Label physicsFPSLabel;
     @FXML
     public Label stopwatch_label;
     @FXML
@@ -116,7 +118,8 @@ public class RaceController implements Initializable {
         labelService.addLabel(velocityTextLabel, "velocityText");
         labelService.addLabel(xy_position, "xyPosition");
         labelService.addLabel(fuelLabel, "fuel");
-        labelService.addLabel(fpsLabel, "fps");
+        labelService.addLabel(renderFPSLabel, "renderFPS");
+        labelService.addLabel(physicsFPSLabel, "physicsFPS");
         labelService.addLabel(stopwatch_label, "stopwatch");
         labelService.addLabel(finishedLabel, "finished");
         labelService.addLabel(gasDistanceLabel, "gasDistance");

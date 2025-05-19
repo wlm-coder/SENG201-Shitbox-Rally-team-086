@@ -15,7 +15,7 @@ public class RaceService {
     // References to other services
     private final LabelService labelService;
     private final UserKeyboardInputService userKeyboardInputService;
-    private final Random randomizer = new Random(); // This is in services due to the nature of it's use.
+    private final Random randomizer = new Random(); // This is in services due to the nature of its use.
 
     private final AnchorPane plane;
     private final ImageView racecarImage;
@@ -34,8 +34,8 @@ public class RaceService {
     private double deltaPhysicsTime;
     private double lastRenderNano;
     private double lastPhysicsNano;
-    private static final int RENDER_FPS_SAMPLES = 100;
-    private static final int PHYSICS_FPS_SAMPLES = 100;
+    private static final int RENDER_FPS_SAMPLES = 200;
+    private static final int PHYSICS_FPS_SAMPLES = 200;
     private final ArrayDeque<Double> render_frameTimes = new ArrayDeque<>(RENDER_FPS_SAMPLES);
     private final ArrayDeque<Double> physics_frameTimes = new ArrayDeque<>(RENDER_FPS_SAMPLES);
     double stopwatchTimer = 0; // The timer for the currently playing user's time.
@@ -111,14 +111,13 @@ public class RaceService {
             handleUserPhysicInput();
             deltaPhysicsTime = newNano - lastPhysicsNano;
             lastPhysicsNano = lastRenderNano;
-            if (!inMenu) {
-                updatePhysics();
-            }
             // Update the frametime history
             if (physics_frameTimes.size() > PHYSICS_FPS_SAMPLES) {
                 physics_frameTimes.removeFirst();
             }
-            updatePhysics();
+            if (!inMenu) {
+                updatePhysics();
+            }
         }
         // Update the frametime history
         if (render_frameTimes.size() > RENDER_FPS_SAMPLES) {
@@ -165,7 +164,7 @@ public class RaceService {
     private void updateStopWatch() {
         stopwatchTimer += deltaPhysicsTime;
         if (!raceCar.isCarOnTrack() && !raceCar.isAtopGasStation()) {
-            stopwatchTimer += deltaPhysicsTime; // Time goes twice as fast when off-roading
+            stopwatchTimer += deltaPhysicsTime; // Time goes twice as fast when off the track
         }
     }
 
@@ -215,14 +214,21 @@ public class RaceService {
         // Manage fuel distance label
         labelService.updateLabelText("gasDistance", String.format("Closest Gas: %.1f km", distanceToClosestGasStation / 1000));
 
-        // Update fps label
-        double avgDelta = render_frameTimes.stream()
+        // Update render fps label
+        double avgRenderDelta = render_frameTimes.stream()
                 .mapToDouble(Double::doubleValue)
                 .average()
                 .orElse(deltaRenderTime);  // fallback
-        double avgFps = 1.0 / avgDelta;
+        double avgRenderFps = 1.0 / avgRenderDelta;
+        labelService.updateLabelText("renderFPS", String.format("Render FPS: %.1f", avgRenderFps));
 
-        labelService.updateLabelText("fps", String.format("FPS: %.1f", avgFps));
+        // Update physics fps label
+        double avgPhysicsDelta = physics_frameTimes.stream()
+                .mapToDouble(Double::doubleValue)
+                .average()
+                .orElse(deltaPhysicsTime);  // fallback
+        double avgPhysicsFps = 1.0 / avgPhysicsDelta;
+        labelService.updateLabelText("physicsFPS", String.format("Physics FPS: %.1f", avgPhysicsFps));
 
         // Upgrade transparency of timeIncreaseLabel
         Label timeIncreaseLabel = labelService.getLabel("timeIncrease");
