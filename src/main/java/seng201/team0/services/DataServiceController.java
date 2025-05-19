@@ -60,7 +60,7 @@ public class DataServiceController {
             600, 500, 30, 5, 0.8, 3, "/ImageIcons/Materials/V10_image.png");
     public static Engine Two_Rotor = new Engine("Two Rotor", "The spinning doritos sacrifices all resemblance of fuel efficiency for maximum power output.\n"
             , 150, 125, 10, 4, 0.8, 2, "/ImageIcons/Materials/R1.png");
-    public static Engine Three_Rotor = new Engine("Three Engine", "More rotors, more power, more fuel burnt\n"
+    public static Engine Three_Rotor = new Engine("Three Rotor", "More rotors, more power, more fuel burnt\n"
             , 300, 200, 15, 5, 0.75, 3.5, "/ImageIcons/Materials/R2.png");
     public static Engine Four_Rotor = new Engine("Four Rotor", "This engine Won the 1991 Le Man with its eye watering power, so just be a bit careful with it\n"
             , 800, 600, 20, 6, 0.7, 5, "/ImageIcons/Materials/R3.png");
