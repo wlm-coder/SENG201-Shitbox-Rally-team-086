@@ -350,8 +350,16 @@ public class RaceController implements Initializable {
                 finishedSceneChangeDebounce = true;
                 spacePressed = false;
                 MapRouteDataService.updateToNextStage();
+                // if it is the final race switch to the leaderboard
+                if(MapRouteDataService.isOnLastStage()){
+                    SceneSwitcher.switchToPostRace();
+                    DataServiceController.User.addTime(stopwatchTimer);
+                }
+                // else go to the route
+                else{
                 SceneSwitcher.switchToRoute();
-            }
+                DataServiceController.User.addTime(stopwatchTimer);
+            }}
         }
 
 

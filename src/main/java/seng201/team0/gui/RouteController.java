@@ -43,6 +43,7 @@ public class RouteController implements Initializable {
 
     public void initialize(URL url, ResourceBundle resourceBundle) {
         routeList.getItems().addAll(MapRouteDataService.getRouteOptions().stream().map(Route::getName).toList());
+        changeMap(0);
         routeList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> arg0, String arg1, String arg2) {

@@ -67,7 +67,8 @@ public enum Route {
         if (imagePath.endsWith("reversed")) {
             imagePath = imagePath.replace("reversed", "");
         }
-        return "/ImageIcons/RouteImages/" + imagePath;
+        System.out.println("/ImageIcons/RouteImages/" + imagePath + ".png");
+        return "/ImageIcons/RouteImages/" + imagePath + ".png";
     }
 
     /**

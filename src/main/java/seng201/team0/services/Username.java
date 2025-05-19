@@ -18,7 +18,7 @@ public class Username {
     private int money;
     private Route currentRoute;
     private Map currentMap;
-
+private double currentTime;
 
     public Username( String name, int difficulty, int noOfRaces){
         this.name = name;
@@ -49,4 +49,7 @@ public class Username {
     public void changeCurrentRoute(Route route){currentRoute = route;}
     public Map getCurrentMap(){return currentMap;}
     public Route getCurrentRoute(){return currentRoute;}
+    public void addTime(double time){currentTime += time;}
+    public double getTime(){return currentTime;}
+    public void resetTime(){currentTime = 0;}
 }

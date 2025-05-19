@@ -19,6 +19,7 @@ public class MapRouteDataService {
         return currentStageID;
     }
     public static void setCurrentMap(Map mapChoice){
+        DataServiceController.User.resetTime();
         currentlySelectedMap = mapChoice;
         currentStageID = 0;
     }
@@ -33,7 +34,7 @@ public class MapRouteDataService {
         if (isOnLastStage()) {
             throw new RuntimeException("Cannot increment to next route when on last route");
         }
-        currentStageID += 1;
+        currentStageID ++;
         currentlyPlayingRoute = null;
     }
     public static boolean isOnLastStage(){

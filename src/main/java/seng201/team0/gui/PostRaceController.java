@@ -9,10 +9,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import seng201.team0.models.Car;
-import seng201.team0.services.DataServiceController;
-import seng201.team0.services.GameOverService;
-import seng201.team0.services.SceneSwitcher;
-import seng201.team0.services.Username;
+import seng201.team0.services.*;
 
 import java.net.URL;
 import java.util.List;
@@ -41,7 +38,9 @@ public class PostRaceController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        Car car = DataServiceController.User.getCurrentCar();
+Reason.setText(String.valueOf(DataServiceController.User.getTime()));
+Placement.setText(String.valueOf(MapRouteDataService.getCurrentlySelectedMap()));
+Car car = DataServiceController.User.getCurrentCar();
         List<String> carInfo = List.of(car.getCarName(), car.getInstalledEngine(), car.getInstalled_suspension(), car.getInstalledBrakes(), car.getInstalledFueltanks(), car.getInstalledTyres());
         carStats.getItems().addAll(carInfo);
 
