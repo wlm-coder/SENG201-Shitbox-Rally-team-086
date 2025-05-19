@@ -33,7 +33,8 @@ import java.util.stream.Collectors;
 public class GarageController implements Initializable {
     enum parts {car, engine, suspension, fuel_tanks, tyres, brakes}
 
-
+@FXML
+private Button Retire;
     @FXML
     private Label racesRemaining;
     @FXML
@@ -189,6 +190,7 @@ public class GarageController implements Initializable {
             // checks if its the stock car and automatically switches it out so you dont have to equip it
             if(DataServiceController.User.getCurrentCar().equals(DataServiceController.Stock_Car)){
                 DataServiceController.User.changeCurrentCar(Cars_List.get(Index_Pos));
+                Current_Car.setText("Current Car: " + DataServiceController.User.getCurrentCar().getCarName());
             }
             services.buyItem(Cars_List.get(Index_Pos));
             Switch_buttons(Cars_List.get(Index_Pos));
@@ -249,6 +251,14 @@ public class GarageController implements Initializable {
 
 
     }
+
+    @FXML
+    void retireEarly(ActionEvent event) throws IOException {
+        DataServiceController.gameOverService.updateReasonForGameOver("You Chose to Reture");
+SceneSwitcher.switchToGameOver();
+    }
+
+
 
     /**
      * switches the image, text and name of the currently selected part
