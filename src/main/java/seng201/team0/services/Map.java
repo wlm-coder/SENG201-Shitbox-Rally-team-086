@@ -55,7 +55,7 @@ public String getDifficulty(){
             case JapanForward -> "Medium";
             case JapanReversed -> "Medium";
 
-        }
+        };
 }
     public int getNumberOfEntries(){
         return switch (this){
