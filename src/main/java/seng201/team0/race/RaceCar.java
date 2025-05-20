@@ -261,20 +261,17 @@ public class RaceCar {
         this.angularVelocity += offset;
     }
 
-    public boolean accelerateForwards(double accelMagnitude) {
+    public void accelerateForwards(double forceMagnitude) {
+        double accelMagnitude = forceMagnitude / mass;
         double fuelDepletion = .00001 * Math.abs(accelMagnitude) * this.fuelEffeciency; // The amount of fuel that will be consumed by this action
 
         if (this.currentFuel > fuelDepletion) {
             requestedLongitudinalAccel += accelMagnitude;
             this.currentFuel -= fuelDepletion;
-            return true;
         } else if (this.currentFuel > 0) {
             double accRatio = this.currentFuel / fuelDepletion;
             this.currentFuel = 0;
             this.requestedLongitudinalAccel += accelMagnitude * accRatio;
-            return true;
-        } else {
-            return false;
         }
     }
 
