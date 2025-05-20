@@ -42,7 +42,7 @@ public class PostRaceController implements Initializable {
 Reason.setText(String.valueOf(DataServiceController.User.getTime()));
 
 Car car = DataServiceController.User.getCurrentCar();
-Leaderboard leaderBoardOfMap = MapRouteDataService.getCurrentlySelectedMap().getLeaderboard();
+Leaderboard leaderBoardOfMap =  MapRouteDataService.getCurrentlySelectedMap().getLeaderboard();
 System.out.println(leaderBoardOfMap);
 leaderBoardOfMap.addUserTime(DataServiceController.User.getName(),DataServiceController.User.getTime());
         List<String> carInfo = List.of(car.getCarName(), car.getInstalledEngine(), car.getInstalled_suspension(), car.getInstalledBrakes(), car.getInstalledFueltanks(), car.getInstalledTyres());

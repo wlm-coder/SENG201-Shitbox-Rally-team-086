@@ -340,7 +340,7 @@ public class RaceService {
 
     public void handleUserPhysicInput() {
         if (userKeyboardInputService.isKeyPressed("W")) {
-            this.raceCar.accelerateForwards(12000.0 * deltaPhysicsTime);
+            this.raceCar.accelerateForwards(120000.0 * deltaPhysicsTime);
         }
         if (userKeyboardInputService.isKeyPressed("S")) {
             this.raceCar.accelerateForwards(220 * -1.25 * deltaPhysicsTime);
