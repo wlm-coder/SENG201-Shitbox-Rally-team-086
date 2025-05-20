@@ -103,9 +103,9 @@ public class Car {
     public String getInstalled_suspension(){return installedSuspension.getName();}
     public String getInstalledBrakes(){return installedBrakes.getName();}
 //car final stat returns
-    public int getRepairCost(){return buyPrice/2;}
+    public int getRepairCost(){return buyPrice/4;}
     public double getFinalMaxSpeed(){
-        return (baseSpeed * installedEngine.getSpeedMod());
+        return ((baseSpeed * installedEngine.getSpeedMod())/2);
     }
     public double getFinalMaxAccel(){
         return (installedEngine.getAccelMod());
