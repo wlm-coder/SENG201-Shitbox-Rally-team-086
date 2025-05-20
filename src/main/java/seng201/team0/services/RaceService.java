@@ -27,17 +27,17 @@ public class RaceService {
     // Game states
     private int randomEventID = 0;
     private boolean inMenu = false;
-    private double distanceToClosestGasStation = 0;
 
     // Time
     private double deltaRenderTime;
     private double deltaPhysicsTime;
     private double lastRenderNano;
     private double lastPhysicsNano;
+    private double physicsClockTime;
     private static final int RENDER_FPS_SAMPLES = 200;
     private static final int PHYSICS_FPS_SAMPLES = 200;
     private final ArrayDeque<Double> render_frameTimes = new ArrayDeque<>(RENDER_FPS_SAMPLES);
-    private final ArrayDeque<Double> physics_frameTimes = new ArrayDeque<>(RENDER_FPS_SAMPLES);
+    private final ArrayDeque<Double> physics_frameTimes = new ArrayDeque<>(PHYSICS_FPS_SAMPLES);
     double stopwatchTimer = 0; // The timer for the currently playing user's time.
 
     // GUI
@@ -69,6 +69,7 @@ public class RaceService {
         // Get the first time for nano time
         lastRenderNano = System.nanoTime() / 1e9;
         lastPhysicsNano = System.nanoTime() / 1e9;
+        physicsClockTime = System.nanoTime() / 1e9;
 
         // Add the gas stations and track
         this.trackRoute = DataParserService.loadRoad(
@@ -99,7 +100,7 @@ public class RaceService {
     }
 
     public void update() throws IOException {
-        double oneThirty = (double) 1 / 30;
+        double physicFrameStepSize = (double) 1 / 60;
         double newNano = (System.nanoTime() / 1e9);
         deltaRenderTime = newNano - lastRenderNano;
         lastRenderNano = newNano;
@@ -107,10 +108,11 @@ public class RaceService {
         handleUserRenderInput();
 
         // If it has been 1/30 seconds since last physics frame, do a new physics frame.
-        if (newNano - lastPhysicsNano > oneThirty) {
+        if (physicsClockTime + physicFrameStepSize < newNano) {
             handleUserPhysicInput();
             deltaPhysicsTime = newNano - lastPhysicsNano;
-            lastPhysicsNano = lastRenderNano;
+            lastPhysicsNano = newNano;
+            physicsClockTime += physicFrameStepSize;
             // Update the frametime history
             if (physics_frameTimes.size() > PHYSICS_FPS_SAMPLES) {
                 physics_frameTimes.removeFirst();
@@ -212,7 +214,7 @@ public class RaceService {
             labelService.setFill("fuel", Color.DARKRED);
         }
         // Manage fuel distance label
-        labelService.updateLabelText("gasDistance", String.format("Closest Gas: %.1f km", distanceToClosestGasStation / 1000));
+        labelService.updateLabelText("gasDistance", String.format("Closest Gas: %.1f km", raceCar.getDistanceToGasStation() / 1000));
 
         // Update render fps label
         double avgRenderDelta = render_frameTimes.stream()
@@ -267,17 +269,7 @@ public class RaceService {
                 System.out.println("Attempting to switch to post race scene");
                 finishedSceneChangeDebounce = true;
                 userKeyboardInputService.keyDown("SPACE");
-                MapRouteDataService.updateToNextStage();
-                // if it is the final race switch to the leaderboard
-                if (MapRouteDataService.isOnLastStage()) {
-                    SceneSwitcher.switchToPostRace();
-                    DataServiceController.User.addTime(stopwatchTimer);
-                }
-                // else go to the route
-                else {
-                    SceneSwitcher.switchToRoute();
-                    DataServiceController.User.addTime(stopwatchTimer);
-                }
+                handleSceneSwitching();
             }
         }
         if (inMenu) {
@@ -312,7 +304,7 @@ public class RaceService {
                             inMenu = false;
                         } else {
                             System.out.println("Cannot repair car");
-                            labelService.updateLabelText("randomEventAcceptDecline","| You're broke! | N to retire from race |");
+                            labelService.updateLabelText("randomEventAcceptDecline", "| You're broke! | N to retire from race |");
                         }
 
                     } else if (userKeyboardInputService.isKeyPressed("N")) {
@@ -338,9 +330,27 @@ public class RaceService {
         }
     }
 
+    /**
+     * Handles switching to the next scene and deciding which scene to switch to.
+     * @throws IOException      from the sceneSwitcher. For illegal scene switches.
+     */
+    private void handleSceneSwitching() throws IOException {
+        MapRouteDataService.updateToNextStage();
+        // if it is the final race switch to the leaderboard
+        if (MapRouteDataService.isOnLastStage() || !raceCar.doesHaveFuel()) {
+            SceneSwitcher.switchToPostRace();
+            DataServiceController.User.addTime(stopwatchTimer);
+        }
+        else {
+            // else go to the route
+            SceneSwitcher.switchToRoute();
+            DataServiceController.User.addTime(stopwatchTimer);
+        }
+    }
+
     public void handleUserPhysicInput() {
         if (userKeyboardInputService.isKeyPressed("W")) {
-            this.raceCar.accelerateForwards(120000.0 * deltaPhysicsTime);
+            this.raceCar.accelerateForwards(60000.0 * deltaPhysicsTime);
         }
         if (userKeyboardInputService.isKeyPressed("S")) {
             this.raceCar.accelerateForwards(220 * -1.25 * deltaPhysicsTime);
@@ -432,9 +442,9 @@ public class RaceService {
 
         //Update labels
         labelService.updateLabelText("finishReason", reason)
-                        .setOpacity("finished",1)
-                        .setOpacity("finishSubtext",1)
-                        .setOpacity("finishReason",1);
+                .setOpacity("finished", 1)
+                .setOpacity("finishSubtext", 1)
+                .setOpacity("finishReason", 1);
     }
 
 
@@ -446,7 +456,7 @@ public class RaceService {
      */
     private void timePenalty(double timePenalty, String reason) {
         stopwatchTimer += timePenalty;
-        labelService.updateLabelText("timeIncrease",reason + String.format(" +%ss", timePenalty))
-                        .setOpacity("timeIncrease",1);
+        labelService.updateLabelText("timeIncrease", reason + String.format(" +%ss", timePenalty))
+                .setOpacity("timeIncrease", 1);
     }
 }

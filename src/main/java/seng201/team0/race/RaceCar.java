@@ -188,10 +188,10 @@ public class RaceCar {
         velocity.scale(Math.max(1.0 - 0.1 * deltaTime, 0.0));
 
         // Apply tyre road friction for opposing direction of motion
-        velocity.scale(Math.clamp(1-.0035*(1-getDriftCoefficient()),0,1));
+        velocity.scale(Math.clamp(1-.0065*(1-getDriftCoefficient()),0,1));
 
         // Make sure the car can't go faster than it's rating.
-        double ratedMaxSpeed = DataServiceController.User.getCurrentCar().getFinalMaxSpeed();
+        double ratedMaxSpeed = 10*DataServiceController.User.getCurrentCar().getFinalMaxSpeed();
         if (velocity.magnitude() > ratedMaxSpeed){
             velocity.scale(ratedMaxSpeed/velocity.magnitude());
         }
@@ -269,7 +269,7 @@ public class RaceCar {
 
     public void accelerateForwards(double forceMagnitude) {
         double accelMagnitude = forceMagnitude / mass;
-        double fuelDepletion = .00001 * Math.abs(accelMagnitude) * this.fuelEffeciency; // The amount of fuel that will be consumed by this action
+        double fuelDepletion = .00025 * Math.abs(accelMagnitude) * this.fuelEffeciency; // The amount of fuel that will be consumed by this action
 
         if (this.currentFuel > fuelDepletion) {
             requestedLongitudinalAccel += accelMagnitude;
@@ -294,7 +294,7 @@ public class RaceCar {
         }
         Vector2 F = Vector2.fromAngle(frontAngle, 1.0);
         double cross = velocity.dot(F);
-        return Math.pow(Math.abs(cross) / speed,2);
+        return Math.pow(Math.abs(cross) / speed,4);
     }
 
     public Vector2 getPosition() {
