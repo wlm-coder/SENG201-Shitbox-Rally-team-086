@@ -1,11 +1,12 @@
 package seng201.team0.race;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Leaderboard {
-    private final ArrayList<String> names;
-    private final ArrayList<Double> times;
-    private final int listSize;
+    private static ArrayList<String> names;
+    private static ArrayList<Double> times;
+    private int listSize;
 
     /**
      * Constructs a Leaderboard with a list for names and times.
@@ -108,6 +109,7 @@ public class Leaderboard {
         if (!names.contains(username)){
             names.add(username);
             times.add(userTime);
+            listSize++;
         } else {
             int userEntryIndex = names.indexOf(username);
             times.set(userEntryIndex, times.get(userEntryIndex) + userTime);
@@ -128,5 +130,17 @@ public class Leaderboard {
             }
         }
         return placement;
+    }
+    public List<String> getPlacings() {
+        List<String> placings = new ArrayList<>();
+        for (int i = 0; i < this.listSize; i++) {
+            if (times.get(i)>999){
+                placings.add(names.get(i) + " - DNF");
+            }
+            else{placings.add(names.get(i) + " - " + times.get(i));}
+        }
+        return placings;
+
+
     }
 }

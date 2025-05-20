@@ -9,6 +9,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import seng201.team0.models.Car;
+import seng201.team0.race.Leaderboard;
 import seng201.team0.services.*;
 
 import java.net.URL;
@@ -39,12 +40,16 @@ public class PostRaceController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 Reason.setText(String.valueOf(DataServiceController.User.getTime()));
-Placement.setText(String.valueOf(MapRouteDataService.getCurrentlySelectedMap()));
+
 Car car = DataServiceController.User.getCurrentCar();
+Leaderboard leaderBoardOfMap = MapRouteDataService.getCurrentlySelectedMap().getLeaderboard();
+System.out.println(leaderBoardOfMap);
+leaderBoardOfMap.addUserTime(DataServiceController.User.getName(),DataServiceController.User.getTime());
         List<String> carInfo = List.of(car.getCarName(), car.getInstalledEngine(), car.getInstalled_suspension(), car.getInstalledBrakes(), car.getInstalledFueltanks(), car.getInstalledTyres());
         carStats.getItems().addAll(carInfo);
         LeaderBoard.getItems().clear();
-
+        LeaderBoard.getItems().addAll(leaderBoardOfMap.getPlacings());
+        Placement.setText("Your Placement: "+(String.valueOf(leaderBoardOfMap.calculatePlacing(DataServiceController.User.getName()))));
     }
     @FXML
     void continuePress(ActionEvent event) throws Exception {
