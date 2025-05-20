@@ -1,4 +1,3 @@
-// Created by [YourName] on 2025-05-18 ¯\\_( ͡~ ͜ʖ ͡°)_/¯
 package seng201.team0.services;
 
 import javafx.scene.layout.AnchorPane;
@@ -23,13 +22,12 @@ public class DataParserService {
                 throw new IOException("Resource not found: " + resourcePath);
             }
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(in))) {
-                // nvm, streams FTW: collect all lines into a List
                 return reader.lines().collect(Collectors.toList());
             }
         } catch (IOException e) {
             System.err.println("Failed to load resource: " + resourcePath);
             e.printStackTrace();
-            return new ArrayList<>(); // allow code to continue idk
+            return new ArrayList<>();
         }
     }
 
@@ -41,7 +39,6 @@ public class DataParserService {
      */
     public static Road loadRoad(String routeName, AnchorPane plane) {
         String resPath = "/gameData/Roads/" + routeName + ".txt";
-        // Convert List to ArrayList for compatibility
         List<String> rawLines = loadLinesFromFile(resPath);
         ArrayList<String> fileLines = new ArrayList<>(rawLines);
 

@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class Vector2Statics {
+public class Vector2Statics {
 
     @Test
     void equalsSame(){
