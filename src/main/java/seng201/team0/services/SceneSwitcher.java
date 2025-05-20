@@ -35,7 +35,7 @@ public class SceneSwitcher {
     public static void switchToRace() throws IOException {
         //switches to the fun race bit
         System.out.println("Loading race scene");
-        FXMLLoader fxmlLoader = new FXMLLoader(SceneSwitcher.class.getResource("/fxml/race.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(SceneSwitcher.class.getResource("/fxml/Race.fxml"));
         root = fxmlLoader.load(); // Load root via the FXMLLoader instance
         stage = primaryStage;
 
