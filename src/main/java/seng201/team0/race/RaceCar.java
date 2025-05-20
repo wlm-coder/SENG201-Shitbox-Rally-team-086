@@ -190,6 +190,12 @@ public class RaceCar {
         // Apply tyre road friction for opposing direction of motion
         velocity.scale(Math.clamp(1-.0035*(1-getDriftCoefficient()),0,1));
 
+        // Make sure the car can't go faster than it's rating.
+        double ratedMaxSpeed = DataServiceController.User.getCurrentCar().getFinalMaxSpeed();
+        if (velocity.magnitude() > ratedMaxSpeed){
+            velocity.scale(ratedMaxSpeed/velocity.magnitude());
+        }
+
         // Step the position by velocity
         position.move(
                 velocity.getX() * deltaTime,
