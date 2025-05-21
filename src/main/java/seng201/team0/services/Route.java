@@ -156,7 +156,7 @@ public enum Route {
             }
             case itaR1TRreversed -> {
                 String difficulty = "Difficulty: easy";
-                String flavour = "st italian route";
+                String flavour = "1st italian route reversed";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
                 String Length = "Length: 60KM";
@@ -533,16 +533,16 @@ public enum Route {
             case jpR2DRreversed -> "JP R2D gravel reversed";
             case jpR2TR -> "JP R2 Ashpalt";
             case jpR2TRreversed -> "JP R2 Ashpalt reversed";
-            case jpR3DR -> "JP R3D Dirt";
-            case jpR3DRreversed -> "JP R3D Dirt reversed";
+            case jpR3DR -> "JP R3 Dirt";
+            case jpR3DRreversed -> "JP R3 Dirt reversed";
             case jpR3TR -> "JP R3 Ashpalt";
             case jpR3TRreversed -> "JP R3 Ashpalt reversed";
             case nzR1GR -> "NZ R1 gravel";
             case nzR1GRreversed -> "NZ R1 gravel reversed";
-            case nzR1GR2 -> "NZ R1 gravel reversed";
+            case nzR1GR2 -> "NZ R1 gravel option 2";
             case nzR1GR2reversed -> "NZ R1 gravel reversed";
-            case nzR2DR2 -> "NZ R2D Dirt";
-            case nzR2DR2reversed -> "NZ R2D Dirt reversed";
+            case nzR2DR2 -> "NZ R2 Dirt 2";
+            case nzR2DR2reversed -> "NZ R2 Dirt 2 reversed";
             case nzR2GR -> "NZ R2 gravel";
             case nzR2GRreversed -> "NZ R2 gravel reversed";
             case nzR2TR -> "NZ R2 Ashpalt";
@@ -551,8 +551,8 @@ public enum Route {
             case nzR3GRreversed -> "NZ R3 gravel reversed";
             case nzR3TR -> "NZ R3 Ashpalt";
             case nzR3TRreversed -> "NZ R3 Ashpalt reversed";
-            case nzR3TR2 -> "NZ R3 Ashpalt";
-            case nzR3TR2reversed -> "NZ R3 Ashpalt reversed";
+            case nzR3TR2 -> "NZ R3 Ashpalt 2";
+            case nzR3TR2reversed -> "NZ R3 Ashpalt  2reversed";
         };
     }
 
