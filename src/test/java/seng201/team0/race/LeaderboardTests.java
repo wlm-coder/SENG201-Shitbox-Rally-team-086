@@ -62,9 +62,7 @@ public class LeaderboardTests {
         finishReasons.add("Yap Yap");
         finishReasons.add("Yap Yap");
         finishReasons.add("Yap Yap");
-        finishReasons.add("Yap Yap");
         ArrayList<String> finishReasons2 = new ArrayList<>();
-        finishReasons.add("Brrr");
         finishReasons.add("Brrr");
         finishReasons.add("Brrr");
         finishReasons.add("Brrr");

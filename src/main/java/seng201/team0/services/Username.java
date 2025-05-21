@@ -43,10 +43,6 @@ public class Username {
         else{money =250;}
     }
     public void addMoney(int change){money += change;}
-    public void changeCurrentMap(Map map){currentMap = map;}
-    public void changeCurrentRoute(Route route){currentRoute = route;}
-    public Map getCurrentMap(){return currentMap;}
-    public Route getCurrentRoute(){return currentRoute;}
     public void addTime(double time){currentTime += time;}
     public double getTime(){return currentTime;}
     public void resetTime(){currentTime = 0;}

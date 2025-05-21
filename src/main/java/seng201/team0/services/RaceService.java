@@ -339,13 +339,16 @@ public class RaceService {
     private void handleSceneSwitching() throws IOException {
         MapRouteDataService.updateToNextStage();
         // if it is the final race switch to the leaderboard
-        if (!raceCar.doesHaveFuel()) {
+        if (!raceCar.doesHaveFuel()) { // Player runs out of fuel
             DataServiceController.User.addTime(9999);
             SceneSwitcher.switchToPostRace();
-        } else if (MapRouteDataService.isOnLastStage()) {
+        } else if (randomEventID == 3) { // Player finished due to severe weather
+            DataServiceController.User.addTime(9999);
+            SceneSwitcher.switchToPostRace();
+        } else if (MapRouteDataService.isOnLastStage()) { // Player made at to the last race route/stage
             DataServiceController.User.addTime(stopwatchTimer);
             SceneSwitcher.switchToPostRace();
-        } else {
+        } else { // Player finished race go to next route/stage
             // else go to the route
             SceneSwitcher.switchToRoute();
             DataServiceController.User.addTime(stopwatchTimer);
@@ -415,7 +418,9 @@ public class RaceService {
                         .toFront("randomEventText")
                         .toFront("randomEventAcceptDecline");
             }
-            if (randomizer.nextInt(200000) < 10 * MapRouteDataService.getCurrentlyPlayingRoute().getWeather().getWeatherDouble()) {
+
+            int difficulty = DataServiceController.User.getDifficulty(); // 1-3
+            if (randomizer.nextInt((int) (200000/difficulty)) < 10 * MapRouteDataService.getCurrentlyPlayingRoute().getWeather().getWeatherDouble()) {
                 randomEventID = 3;
 
                 System.out.println("SEVER WEATHER!!!");
