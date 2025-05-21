@@ -58,17 +58,30 @@ public class LeaderboardTests {
         epsilonTimes.add(18.0);
         epsilonTimes.add(19.0);
 
-        Leaderboard alpha = new Leaderboard(alphaNames, alphaTimes);
-        Leaderboard beta = new Leaderboard(betaNames, betaTimes);
-        Leaderboard gamma = new Leaderboard(gammaNames, gammaTimes);
-        Leaderboard delta = new Leaderboard(deltaNames, deltaTimes);
-        Leaderboard epsilon = new Leaderboard(epsilonNames, epsilonTimes);
+        ArrayList<String> finishReasons = new ArrayList<>();
+        finishReasons.add("Yap Yap");
+        finishReasons.add("Yap Yap");
+        finishReasons.add("Yap Yap");
+        finishReasons.add("Yap Yap");
+        ArrayList<String> finishReasons2 = new ArrayList<>();
+        finishReasons.add("Brrr");
+        finishReasons.add("Brrr");
+        finishReasons.add("Brrr");
+        finishReasons.add("Brrr");
+
+        Leaderboard alpha = new Leaderboard(alphaNames, alphaTimes, finishReasons);
+        Leaderboard beta = new Leaderboard(betaNames, betaTimes, finishReasons);
+        Leaderboard gamma = new Leaderboard(gammaNames, gammaTimes, finishReasons);
+        Leaderboard delta = new Leaderboard(deltaNames, deltaTimes, finishReasons);
+        Leaderboard epsilon = new Leaderboard(epsilonNames, epsilonTimes, finishReasons);
+        Leaderboard zeta = new Leaderboard(epsilonNames, epsilonTimes, finishReasons2);
 
         assertTrue(alpha.equals(alpha)); // Check against the exact same object
         assertTrue(alpha.equals(beta)); // Different object, same data
         assertFalse(alpha.equals(gamma)); // One different name
         assertFalse(alpha.equals(delta)); // One different time
         assertFalse(alpha.equals(epsilon)); // Different lengths.
+        assertFalse(alpha.equals(zeta)); // Different finish reasons.
     }
 
     /**
@@ -78,11 +91,11 @@ public class LeaderboardTests {
     void sizeTest(){
         Leaderboard primaryBoard = new Leaderboard();
         assertEquals(0, primaryBoard.size());
-        primaryBoard.addUserTime("Amanda", 10d);
+        primaryBoard.addUserTime("Amanda", 10d, "");
         assertEquals(1, primaryBoard.size());
-        primaryBoard.addUserTime("Beck", 15d);
+        primaryBoard.addUserTime("Beck", 15d, "");
         assertEquals(2, primaryBoard.size());
-        primaryBoard.addUserTime("Cloe", 20d);
+        primaryBoard.addUserTime("Cloe", 20d, "");
         assertEquals(3, primaryBoard.size());
     }
 
@@ -92,13 +105,13 @@ public class LeaderboardTests {
     @Test
     void addUserToSecondPlace(){
         Leaderboard primaryBoard = new Leaderboard();
-        primaryBoard.addUserTime("Amanda", 10d);
-        primaryBoard.addUserTime("Beck", 15d);
-        primaryBoard.addUserTime("Cloe", 20d);
+        primaryBoard.addUserTime("Amanda", 10d, "");
+        primaryBoard.addUserTime("Beck", 15d, "");
+        primaryBoard.addUserTime("Cloe", 20d, "");
         assertEquals(3, primaryBoard.size());
 
         // Add someone in second place
-        primaryBoard.addUserTime("Daniel", 12d);
+        primaryBoard.addUserTime("Daniel", 12d, "");
         assertEquals(4, primaryBoard.size());
         assertEquals(1,primaryBoard.getIndexOfUsername("Daniel")); // Check that he was added in second place.
         assertEquals(2,primaryBoard.getIndexOfUsername("Beck")); // Check that existing second got bumped.
@@ -110,10 +123,10 @@ public class LeaderboardTests {
     @Test
     void addUserWithOverlappingTime(){
         Leaderboard primaryBoard = new Leaderboard();
-        primaryBoard.addUserTime("Amanda", 10d);
-        primaryBoard.addUserTime("Beck", 15d);
-        primaryBoard.addUserTime("Cloe", 20d);
-        primaryBoard.addUserTime("Daniel", 15d);
+        primaryBoard.addUserTime("Amanda", 10d, "");
+        primaryBoard.addUserTime("Beck", 15d, "");
+        primaryBoard.addUserTime("Cloe", 20d, "");
+        primaryBoard.addUserTime("Daniel", 15d, "");
 
         assertEquals(2, primaryBoard.getIndexOfUsername("Daniel")); // Should be
         assertEquals(1, primaryBoard.getIndexOfUsername("Beck")); // Should be same place
@@ -126,17 +139,17 @@ public class LeaderboardTests {
     @Test
     void areLeaderboardsSorting(){
         Leaderboard primaryBoard = new Leaderboard();
-        primaryBoard.addUserTime("Amanda", 10d);
-        primaryBoard.addUserTime("Beck", 15d);
-        primaryBoard.addUserTime("Cloe", 20d);
-        primaryBoard.addUserTime("Daniel", 15d);
+        primaryBoard.addUserTime("Amanda", 10d, "");
+        primaryBoard.addUserTime("Beck", 15d, "");
+        primaryBoard.addUserTime("Cloe", 20d, "");
+        primaryBoard.addUserTime("Daniel", 15d, "");
 
         Leaderboard secondaryBoard = new Leaderboard();
-        secondaryBoard.addUserTime("Beck", 15d);
+        secondaryBoard.addUserTime("Beck", 15d, "");
         // Daniel must always be after beck though because of shared time.
-        secondaryBoard.addUserTime("Daniel", 15d);
-        secondaryBoard.addUserTime("Cloe", 20d);
-        secondaryBoard.addUserTime("Amanda", 10d);
+        secondaryBoard.addUserTime("Daniel", 15d, "");
+        secondaryBoard.addUserTime("Cloe", 20d, "");
+        secondaryBoard.addUserTime("Amanda", 10d, "");
 
         assertTrue(primaryBoard.equals(secondaryBoard));
     }
@@ -144,12 +157,12 @@ public class LeaderboardTests {
     @Test
     void addUserThatAlreadyExists(){
         Leaderboard primaryBoard = new Leaderboard();
-        primaryBoard.addUserTime("Amanda", 10d);
-        primaryBoard.addUserTime("Beck", 15d);
-        primaryBoard.addUserTime("Cloe", 20d);
-        primaryBoard.addUserTime("Daniel", 15d);
+        primaryBoard.addUserTime("Amanda", 10d, "");
+        primaryBoard.addUserTime("Beck", 15d, "");
+        primaryBoard.addUserTime("Cloe", 20d, "");
+        primaryBoard.addUserTime("Daniel", 15d, "");
 
-        primaryBoard.addUserTime("Beck", 10d);
+        primaryBoard.addUserTime("Beck", 10d, "");
 
         assertEquals(25d, primaryBoard.getTime("Beck"));
     }
@@ -157,20 +170,20 @@ public class LeaderboardTests {
     @Test
     void addNullUsername(){
         Leaderboard primaryBoard = new Leaderboard();
-        primaryBoard.addUserTime("Amanda", 10d);
-        primaryBoard.addUserTime("Beck", 15d);
-        primaryBoard.addUserTime("Cloe", 20d);
+        primaryBoard.addUserTime("Amanda", 10d, "");
+        primaryBoard.addUserTime("Beck", 15d, "");
+        primaryBoard.addUserTime("Cloe", 20d, "");
 
-        assertThrows(NullPointerException.class, () -> primaryBoard.addUserTime(null, 10d));
+        assertThrows(NullPointerException.class, () -> primaryBoard.addUserTime(null, 10d, ""));
     }
     @Test
     void addNullTime(){
         Leaderboard primaryBoard = new Leaderboard();
-        primaryBoard.addUserTime("Amanda", 10d);
-        primaryBoard.addUserTime("Beck", 15d);
-        primaryBoard.addUserTime("Cloe", 20d);
+        primaryBoard.addUserTime("Amanda", 10d, "");
+        primaryBoard.addUserTime("Beck", 15d, "");
+        primaryBoard.addUserTime("Cloe", 20d, "");
 
-        assertThrows(NullPointerException.class, () -> primaryBoard.addUserTime("Daniel", null));
+        assertThrows(NullPointerException.class, () -> primaryBoard.addUserTime("Daniel", null, ""));
     }
 
 }

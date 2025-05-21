@@ -146,7 +146,7 @@ public class RaceService {
 
             // Check if player has run out of fuel
             if (!this.raceCar.doesHaveFuel()) {
-                terminateRace("Player has ran out of fuel");
+                terminateRace("Ran out of fuel");
             }
 
             // Check if player has reached the end of the race
@@ -154,7 +154,7 @@ public class RaceService {
                 if (!hasFinishedGame) {
                     hasFinishedRace = true;
                     this.raceCar.brake(5);
-                    terminateRace("You finished the race!");
+                    terminateRace("");
                 }
             }
         }
@@ -266,9 +266,9 @@ public class RaceService {
         if (userKeyboardInputService.isKeyPressed("SPACE") && hasFinishedGame) {
             // Switch scene
             if (!finishedSceneChangeDebounce) {
-                System.out.println("Attempting to switch to post race scene");
+                System.out.println("Attempting to switch scene");
                 finishedSceneChangeDebounce = true;
-                userKeyboardInputService.keyDown("SPACE");
+                userKeyboardInputService.keyUp("SPACE");
                 handleSceneSwitching();
             }
         }
@@ -384,8 +384,6 @@ public class RaceService {
         if (this.stopwatchTimer > 30 && !inMenu) {
             if (randomizer.nextInt(100000) < 10) {
                 randomEventID = 1;
-
-                System.out.println("STRANDED TRAVELLER!");
                 System.out.println("Passenger event");
                 labelService.updateLabelText("randomEventText", String.format(
                                 "You have stumbled on a stranded traveller! %s will you lend them a hand?",
@@ -400,7 +398,6 @@ public class RaceService {
             }
             if (randomizer.nextInt(200000) < 15*DataServiceController.User.getCurrentCar().getBaseReliability()) {
                 randomEventID = 2;
-
                 System.out.println("Car broken down");
                 int raceCarCost = DataServiceController.User.getCurrentCar().getRepairCost();
                 DataServiceController.User.getCurrentCar().breakDownCar();
@@ -444,6 +441,9 @@ public class RaceService {
         hasFinishedGame = true;
         raceFinishTime = lastPhysicsNano;
         System.out.println("Player has finished the race with time: " + raceFinishTime + " seconds\nReason:" + reason);
+
+        DataServiceController.User.setRaceFinishReason(reason);
+
 
         //Update labels
         labelService.updateLabelText("finishReason", reason)

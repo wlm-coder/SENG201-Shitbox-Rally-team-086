@@ -16,6 +16,9 @@ public class DataParserService {
      * Reads all lines of a file on the classpath relative to /gameData.
      * @param resourcePath e.g. "/gameData/Roads/jpR1DR.txt"
      */
+
+    private static final String LEADERBOARD_DELIMITER = ","; // ripoff csv
+
     public static List<String> loadLinesFromFile(String resourcePath) {
         try (InputStream in = DataParserService.class.getResourceAsStream(resourcePath)) {
             if (in == null) {
@@ -91,13 +94,20 @@ public class DataParserService {
         ArrayList<String> fileLines = new ArrayList<>(rawLines);
 
         ArrayList<String> names = new ArrayList<>();
+        ArrayList<String> reasons = new ArrayList<>();
         ArrayList<Double> times = new ArrayList<>();
 
         for (String line : fileLines) {
-            String[] parts = line.split("\\s+");
+            String[] parts = line.split(LEADERBOARD_DELIMITER);
             names.add(parts[0]);
             times.add(Double.parseDouble(parts[1]));
+
+            if (parts.length == 3) {
+                reasons.add(parts[2]);
+            } else {
+                reasons.add("");
+            }
         }
-        return new Leaderboard(names, times);
+        return new Leaderboard(names, times, reasons);
     }
 }

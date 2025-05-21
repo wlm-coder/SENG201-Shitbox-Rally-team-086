@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class Leaderboard {
-    private ArrayList<BoardPlacement> placements;
+    private final ArrayList<BoardPlacement> placements;
     private int listSize;
 
     public Leaderboard() {
@@ -21,16 +21,22 @@ public class Leaderboard {
      * @param times an ArrayList of finish times corresponding to each username
      * @throws RuntimeException throws an exception if the names and times ArrayList.size()'s don't match.
      */
-    public Leaderboard(ArrayList<String> names, ArrayList<Double> times) throws RuntimeException {
+    public Leaderboard(ArrayList<String> names, ArrayList<Double> times, ArrayList<String> reasons) throws RuntimeException {
         this.placements = new ArrayList<BoardPlacement>();
         if (names.size() != times.size()) {
             throw new RuntimeException("There should be as many names as there are times!");
         }
         for (int i = 0; i < names.size(); i++) {
-            addUserTime(names.get(i), times.get(i));
+            addUserTime(names.get(i), times.get(i), reasons.get(i));
         }
         this.listSize = names.size();
     }
+
+    public Leaderboard(ArrayList<String> names, ArrayList<Double> times) throws RuntimeException {
+        this(names, times, new ArrayList<String>());
+    }
+
+
 
     /**
      * Returns the total number of entries in the leaderboard.
@@ -101,27 +107,32 @@ public class Leaderboard {
      * @param username The user's name
      * @param userTime The time the user scored.
      */
-    public void addUserTime(String username, Double userTime) {
+    public void addUserTime(String username, Double userTime, String reason) {
 
         // Handle null cases
-        if (username == null) {throw new NullPointerException();}
-        if (userTime == null) {throw new NullPointerException();}
+        if (username == null) {
+            throw new NullPointerException();
+        }
+        if (userTime == null) {
+            throw new NullPointerException();
+        }
 
         //Check if the user is not already in the leaderboard
         for (int i = 0; i < listSize; i++) {
             if (placements.get(i).username.equals(username)) {
                 placements.get(i).time += userTime;
+                placements.get(i).reason = reason;
                 return;
             }
         }
         for (int i = 0; i < listSize; i++) {
             if (placements.get(i).time > userTime) {
-                placements.add(i, new BoardPlacement(username, userTime));
+                placements.add(i, new BoardPlacement(username, userTime, reason));
                 listSize++;
                 return;
             }
         }
-        placements.add(new BoardPlacement(username, userTime));
+        placements.add(new BoardPlacement(username, userTime, reason));
         listSize++;
     }
 
@@ -146,9 +157,9 @@ public class Leaderboard {
         for (int i = 0; i < listSize; i++) {
             double time = placements.get(i).time;
             if (time >= 9999) {
-                displayedPlacements.add(getUsername(i) + ": DNF");
+                displayedPlacements.add(getUsername(i) + ": DNF " + placements.get(i).reason);
             } else {
-                displayedPlacements.add(getUsername(i) + ": " + time);
+                displayedPlacements.add(getUsername(i) + ": " + time + placements.get(i).reason);
             }
         }
         return displayedPlacements;
@@ -180,9 +191,10 @@ public class Leaderboard {
         Double time;
         String reason;
 
-        BoardPlacement(String username, Double time) {
+        BoardPlacement(String username, Double time, String reason) {
             this.username = username;
             this.time = time;
+            this.reason = reason;
         }
 
         /**
@@ -192,7 +204,8 @@ public class Leaderboard {
          * @return True if they have equal attributes. False if at least one of the attributes are different.
          */
         public boolean equals(BoardPlacement other) {
-            return (this.username.equals(other.username) && Objects.equals(this.time, other.time));
+            return (this.username.equals(other.username) && Objects.equals(this.time, other.time)
+                    && Objects.equals(this.reason, other.reason));
         }
     }
 }
