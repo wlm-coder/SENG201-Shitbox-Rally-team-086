@@ -98,7 +98,7 @@ public class Car {
     public int getSellPrice() {return sellPrice;}
     public String getFlavourText() {return flavourText;}
     public void breakDownCar(){isBroken = true;}
-    public void fixCar(){isBroken = true;}
+    public void fixCar(){isBroken = false;}
     public Boolean isBroken() {return isBroken;}
 // complex part returns
     public String getInstalledEngine(){return installedEngine.getName();}
