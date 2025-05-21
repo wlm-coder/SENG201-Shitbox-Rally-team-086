@@ -59,6 +59,7 @@
             <AnchorPane layoutX="-273.0" layoutY="3.0" prefHeight="94.0" prefWidth="1938.0">
                <children>
                   <Button fx:id="Retire" blendMode="RED" layoutX="1825.0" layoutY="-3.0" mnemonicParsing="false" onAction="#retireEarly" prefHeight="45.0" prefWidth="91.0" text="Retire Early" />
+                  <Button fx:id="secondRaceButton" layoutX="1463.0" layoutY="7.0" mnemonicParsing="false" onAction="#raceSecond" prefHeight="70.0" prefWidth="156.0" text="Race" />
                </children></AnchorPane>
             <Label fx:id="Current_Car" alignment="CENTER" contentDisplay="CENTER" layoutX="355.0" layoutY="18.0" prefHeight="69.0" prefWidth="586.0" text="Current car" textAlignment="CENTER" textFill="WHITE">
                <font>
@@ -81,7 +82,7 @@
             </AnchorPane>
         </items>
       </SplitPane>
-      <SplitPane dividerPositions="0.4692164179104478" opacity="0.61" prefHeight="160.0" prefWidth="200.0" GridPane.rowIndex="1">
+      <SplitPane dividerPositions="0.5" opacity="0.5" prefHeight="160.0" prefWidth="200.0" GridPane.rowIndex="1">
         <items>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="258.0" prefWidth="69.0">
                <children>
@@ -90,7 +91,7 @@
             </AnchorPane>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
                <children>
-                  <ListView fx:id="Typre_Picker" layoutX="-5.0" layoutY="-2.0" prefHeight="872.0" prefWidth="149.0" />
+                  <ListView fx:id="Typre_Picker" layoutY="-9.0" prefHeight="872.0" prefWidth="149.0" scaleShape="false" />
                </children>
             </AnchorPane>
         </items>

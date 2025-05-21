@@ -40,6 +40,11 @@ public class MapController implements Initializable {
     @FXML
     private ImageView mapImage;
 
+
+    @FXML
+    private Button backButton;
+
+
     private int indexPos = 0;
     private List<Map> maps = getMaps();
 
@@ -101,5 +106,10 @@ public class MapController implements Initializable {
             nz = Map.NZReversed;
         }
         return List.of(ita, jp, nz);
+    }
+
+    @FXML
+    void BackToGarage(ActionEvent event) throws IOException {
+SceneSwitcher.switchToGarage();
     }
 }

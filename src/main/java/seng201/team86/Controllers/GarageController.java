@@ -55,6 +55,8 @@ private Button Retire;
     private ListView<String> stats;
     @FXML
     private Label Flavour_txt;
+    @FXML
+    private Button secondRaceButton;
     private String imagePathString;
 
 
@@ -262,6 +264,12 @@ private Button Retire;
     void retireEarly(ActionEvent event) throws IOException {
         DataServiceController.gameOverService.updateReasonForGameOver("You Chose to Retire");
         SceneSwitcher.switchToGameOver();
+    }
+    @FXML
+    void raceSecond(ActionEvent event) throws IOException {
+        if (DataServiceController.User.getCurrentCar()!=(DataServiceController.Stock_Car)) {
+            SceneSwitcher.switchToMap();
+        }
     }
 
 
