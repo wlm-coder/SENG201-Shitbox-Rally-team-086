@@ -1,6 +1,6 @@
 package seng201.team86.RaceSimulation;
 
-public class Line2 {
+public abstract class Line2 {
     protected Vector2 pt1;
     protected Vector2 pt2;
     protected final Vector2 center;

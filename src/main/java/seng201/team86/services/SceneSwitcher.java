@@ -8,7 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
-import seng201.team86.Controllers.RaceController;
+import seng201.team86.Controllers.RaceSimulationController;
 /**HOW THIS WORKS: copy and paste the code, swap the name and the FXML directory to what you want
  /*all of these methods are pretty self explanatory, so just follow what they say
  @author sam
@@ -44,7 +44,7 @@ public class SceneSwitcher {
         stage.setFullScreen(true);
         stage.setResizable(false);
 
-        RaceController raceController = fxmlLoader.getController();
+        RaceSimulationController raceController = fxmlLoader.getController();
 
         scene.setOnKeyPressed(new EventHandler<KeyEvent>() {
             @Override
