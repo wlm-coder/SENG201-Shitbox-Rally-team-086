@@ -13,7 +13,6 @@ import java.util.ResourceBundle;
 /**
  * the final screen the player should ever see
  * will show the average placement, the total money won and their username
- *
  */
 public class GameOverController implements Initializable {
     @FXML
@@ -34,17 +33,19 @@ public class GameOverController implements Initializable {
     @FXML
     private Label username;
 
-@Override
+    @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-username.setText("Name: "+DataServiceController.User.getName());
-avPlacing.setText(String.valueOf("Average Placing: "+DataServiceController.gameOverService.getAveragePlacing()));
-seasonLen.setText(String.valueOf("Season Length: "+DataServiceController.User.getNoOfRaces()));
-reason.setText(DataServiceController.gameOverService.getReasonForGameOver());
-if (DataServiceController.gameOverService.getNoOfCompleted()==0){noOFCompleted.setText("Number of Completed: 0");
-}
-else{
-noOFCompleted.setText("Number of Completed: "+String.valueOf(DataServiceController.gameOverService.getNoOfCompleted()));}
-totalPriceMoney.setText("Total Money: "+ String.valueOf(DataServiceController.gameOverService.getTotalMoney()));
+        username.setText("Name: " + DataServiceController.User.getName());
+        avPlacing.setText(String.valueOf("Average placing: " + DataServiceController.gameOverService.getAveragePlacing()));
+        seasonLen.setText(String.valueOf("Season length: " + DataServiceController.User.getNoOfRaces()));
+        reason.setText(DataServiceController.gameOverService.getReasonForGameOver());
+
+        if (DataServiceController.gameOverService.getNoOfCompleted() == 0) {
+            noOFCompleted.setText("Number of Completed races: 0");
+        } else {
+            noOFCompleted.setText("Number of completed races: " + String.valueOf(DataServiceController.gameOverService.getNoOfCompleted()));
+        }
+        totalPriceMoney.setText("Total Money: " + String.valueOf(DataServiceController.gameOverService.getTotalMoney()));
 
 
     }

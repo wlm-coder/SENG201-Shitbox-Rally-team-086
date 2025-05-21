@@ -337,11 +337,13 @@ public class RaceService {
     private void handleSceneSwitching() throws IOException {
         MapRouteDataService.updateToNextStage();
         // if it is the final race switch to the leaderboard
-        if (MapRouteDataService.isOnLastStage() || !raceCar.doesHaveFuel()) {
+        if (!raceCar.doesHaveFuel()) {
+            DataServiceController.User.addTime(9999);
             SceneSwitcher.switchToPostRace();
+        } else if (MapRouteDataService.isOnLastStage()) {
             DataServiceController.User.addTime(stopwatchTimer);
-        }
-        else {
+            SceneSwitcher.switchToPostRace();
+        } else {
             // else go to the route
             SceneSwitcher.switchToRoute();
             DataServiceController.User.addTime(stopwatchTimer);

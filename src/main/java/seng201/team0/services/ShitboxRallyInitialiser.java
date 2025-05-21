@@ -28,7 +28,7 @@ public class ShitboxRallyInitialiser extends Application {
         // Setup the scene and main window.
         primaryStage.setTitle("Shitbox Rally");
         Scene scene = new Scene(root, 1920, 1080);
-        primaryStage.setFullScreen(true);
+        primaryStage.setFullScreen(false);
         primaryStage.setScene(scene);
         primaryStage.show();
     }

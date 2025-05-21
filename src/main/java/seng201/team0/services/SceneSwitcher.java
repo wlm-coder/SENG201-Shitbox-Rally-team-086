@@ -27,8 +27,9 @@ public class SceneSwitcher {
         stage = primaryStage;
         scene = new Scene(root, 1920, 1080);
         stage.setResizable(false);
-        stage.setScene(scene);
         stage.setFullScreen(true);
+        scene.setRoot(root);
+        stage.setScene(scene);
         stage.show();
     }
 
@@ -59,6 +60,7 @@ public class SceneSwitcher {
             }
         });
 
+        scene.setRoot(root);
         stage.setScene(scene);
         stage.show();
 
@@ -70,6 +72,7 @@ public class SceneSwitcher {
         scene = new Scene(root, 1920, 1080);
         stage.setFullScreen(true);
         stage.setResizable(false);
+        scene.setRoot(root);
         stage.setScene(scene);
         stage.show();
         System.out.println("End of switchToPostRace");
@@ -81,6 +84,7 @@ public class SceneSwitcher {
         scene = new Scene(root, 1920, 1080);
         stage.setFullScreen(true);
         stage.setResizable(false);
+        scene.setRoot(root);
         stage.setScene(scene);
         stage.show();
     }
@@ -92,6 +96,7 @@ public class SceneSwitcher {
         scene = new Scene(root, 1920, 1080);
         stage.setFullScreen(true);
         stage.setResizable(false);
+        scene.setRoot(root);
         stage.setScene(scene);
         stage.show();
     }
@@ -102,8 +107,9 @@ public class SceneSwitcher {
         stage = primaryStage;
         scene = new Scene(root, 1920, 1080);
         stage.setResizable(false);
-        stage.setScene(scene);
         stage.setFullScreen(true);
+        scene.setRoot(root);
+        stage.setScene(scene);
         stage.show();
     }
     public static void switchToTutorial() throws IOException {
@@ -113,8 +119,9 @@ public class SceneSwitcher {
         stage = primaryStage;
         scene = new Scene(root, 1920, 1080);
         stage.setResizable(false);
-        stage.setScene(scene);
         stage.setFullScreen(true);
+        scene.setRoot(root);
+        stage.setScene(scene);
         stage.show();
     }
     public static void setPrimaryStage(Stage primaryStage) {

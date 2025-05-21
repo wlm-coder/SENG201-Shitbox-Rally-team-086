@@ -39,28 +39,34 @@ public class PostRaceController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-Reason.setText(String.valueOf(DataServiceController.User.getTime()));
+        double userTime = DataServiceController.User.getTime();
+        if (userTime >= 9999){
+            Reason.setText("DNF");
+        } else {
+            Reason.setText(String.valueOf(DataServiceController.User.getTime()));
+        }
 
-Car car = DataServiceController.User.getCurrentCar();
-Leaderboard leaderBoardOfMap =  MapRouteDataService.getCurrentlySelectedMap().getLeaderboard();
-System.out.println(leaderBoardOfMap);
-leaderBoardOfMap.addUserTime(DataServiceController.User.getName(),DataServiceController.User.getTime());
+
+        Car car = DataServiceController.User.getCurrentCar();
+        Leaderboard leaderBoardOfMap = MapRouteDataService.getCurrentlySelectedMap().getLeaderboard();
+        System.out.println(leaderBoardOfMap);
+        leaderBoardOfMap.addUserTime(DataServiceController.User.getName(), DataServiceController.User.getTime());
         List<String> carInfo = List.of(car.getCarName(), car.getInstalledEngine(), car.getInstalled_suspension(), car.getInstalledBrakes(), car.getInstalledFueltanks(), car.getInstalledTyres());
         carStats.getItems().addAll(carInfo);
         LeaderBoard.getItems().clear();
         LeaderBoard.getItems().addAll(leaderBoardOfMap.getPlacings());
-        Placement.setText("Your Placement: "+(String.valueOf(leaderBoardOfMap.calculatePlacing(DataServiceController.User.getName()))));
+        Placement.setText("Your Placement: " + (String.valueOf(leaderBoardOfMap.calculatePlacing(DataServiceController.User.getName()))));
     }
+
     @FXML
     void continuePress(ActionEvent event) throws Exception {
 
-        if (DataServiceController.User.getCurrentRaceNumber()<DataServiceController.User.getNoOfRaces()) {
+        if (DataServiceController.User.getCurrentRaceNumber() < DataServiceController.User.getNoOfRaces()) {
             DataServiceController.gameOverService.updateGamerOver(score, placing);
             DataServiceController.garageServices.updateShop();
             DataServiceController.User.updateRaceNumber();
-        SceneSwitcher.switchToGarage();
-        }
-        else{
+            SceneSwitcher.switchToGarage();
+        } else {
             DataServiceController.gameOverService.updateGamerOver(score, placing);
             DataServiceController.gameOverService.updateReasonForGameOver("You have Finished All Races");
             SceneSwitcher.switchToGameOver();

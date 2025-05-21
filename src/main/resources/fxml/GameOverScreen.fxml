@@ -7,32 +7,32 @@
 
 <AnchorPane fx:id="season" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.GameOverController">
    <children>
-      <Text layoutX="803.0" layoutY="126.0" strokeType="OUTSIDE" strokeWidth="0.0" text="GAME OVER" textAlignment="CENTER" wrappingWidth="407.927001953125">
+      <Text layoutX="-433.0" layoutY="165.0" strokeType="OUTSIDE" strokeWidth="0.0" text="GAME OVER" textAlignment="CENTER" translateX="960.0" wrappingWidth="891.927001953125">
          <font>
-            <Font size="50.0" />
+            <Font size="96.0" />
          </font>
       </Text>
-      <Label fx:id="reason" alignment="CENTER" layoutX="858.0" layoutY="183.0" text="reason for ending">
+      <Label fx:id="reason" alignment="CENTER" layoutY="200.0" maxHeight="50.0" maxWidth="1920.0" minHeight="50.0" minWidth="1920.0" prefHeight="50.0" prefWidth="1920.0" text="reason for ending">
          <font>
             <Font size="30.0" />
          </font></Label>
-      <Label fx:id="username" alignment="CENTER" layoutX="562.0" layoutY="249.0" prefHeight="44.0" prefWidth="812.0" text="username">
+      <Label fx:id="username" alignment="CENTER" layoutY="275.0" maxHeight="50.0" maxWidth="1920.0" minHeight="50.0" minWidth="1920.0" prefHeight="50.0" prefWidth="1920.0" text="username">
          <font>
             <Font size="31.0" />
          </font></Label>
-      <Label fx:id="seasonLen" alignment="CENTER" layoutX="718.0" layoutY="314.0" prefHeight="42.0" prefWidth="508.0" text="season length">
+      <Label fx:id="seasonLen" alignment="CENTER" layoutY="350.0" maxHeight="50.0" maxWidth="1920.0" minHeight="50.0" minWidth="1920.0" prefHeight="50.0" prefWidth="1920.0" text="season length">
          <font>
             <Font size="26.0" />
          </font></Label>
-      <Label fx:id="noOFCompleted" alignment="CENTER" layoutX="721.0" layoutY="395.0" prefHeight="34.0" prefWidth="553.0" text="number of races competed in" textAlignment="CENTER">
+      <Label fx:id="noOFCompleted" alignment="CENTER" layoutY="425.0" maxHeight="50.0" maxWidth="1920.0" minHeight="50.0" minWidth="1920.0" prefHeight="50.0" prefWidth="1920.0" text="number of races competed in" textAlignment="CENTER">
          <font>
             <Font size="25.0" />
          </font></Label>
-      <Label fx:id="avPlacing" alignment="CENTER" layoutX="703.0" layoutY="461.0" prefHeight="52.0" prefWidth="565.0" text="average placing" textAlignment="CENTER">
+      <Label fx:id="avPlacing" alignment="CENTER" layoutY="500.0" maxHeight="50.0" maxWidth="1920.0" minHeight="50.0" minWidth="1920.0" prefHeight="50.0" prefWidth="1920.0" text="average placing" textAlignment="CENTER">
          <font>
             <Font size="36.0" />
          </font></Label>
-      <Label fx:id="totalPriceMoney" alignment="CENTER" layoutX="811.0" layoutY="593.0" prefHeight="84.0" prefWidth="349.0" text="total prize money" textAlignment="CENTER">
+      <Label fx:id="totalPriceMoney" alignment="CENTER" layoutY="575.0" maxHeight="50.0" maxWidth="1920.0" minHeight="50.0" minWidth="1920.0" prefHeight="50.0" prefWidth="1920.0" text="total prize money" textAlignment="CENTER">
          <font>
             <Font size="35.0" />
          </font></Label>
