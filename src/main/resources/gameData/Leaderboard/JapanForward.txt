@@ -1,6 +1,7 @@
-SpeedDemon2000 100
-ZippyZane 500
-Sonic 1000
-RocketRaccoon 1200
-ChickenJockey 600
-TurboTaco 500
+SpeedDemon2000,100,
+ZippyZane,500,
+Sonic,1000,
+RocketRaccoon,1200,
+ChickenJockey,600,
+TurboTaco,500,
+GasBusterDan,9999,Ran out of fuel

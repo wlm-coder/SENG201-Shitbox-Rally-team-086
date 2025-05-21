@@ -3,11 +3,9 @@ package seng201.team0.gui;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.Button;
-import javafx.stage.Stage;
 import seng201.team0.models.Car;
 import seng201.team0.race.Leaderboard;
 import seng201.team0.services.*;
@@ -25,7 +23,7 @@ public class PostRaceController implements Initializable {
     private Label Placement;
 
     @FXML
-    private Label Reason;
+    private Label FinishTimeLabel;
 
     @FXML
     private Button contiue;
@@ -34,28 +32,36 @@ public class PostRaceController implements Initializable {
     private ListView<String> carStats;
 
     private int placing;
-    private String reason;
     private double score;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         double userTime = DataServiceController.User.getTime();
-        if (userTime >= 9999){
-            Reason.setText("DNF");
-        } else {
-            Reason.setText(String.valueOf(DataServiceController.User.getTime()));
+
+        String finishTimeText = "DNF";
+        if (userTime < 9999) {
+            finishTimeText = String.valueOf(DataServiceController.User.getTime());
         }
 
+        FinishTimeLabel.setText(finishTimeText);
 
         Car car = DataServiceController.User.getCurrentCar();
         Leaderboard leaderBoardOfMap = MapRouteDataService.getCurrentlySelectedMap().getLeaderboard();
         System.out.println(leaderBoardOfMap);
-        leaderBoardOfMap.addUserTime(DataServiceController.User.getName(), DataServiceController.User.getTime());
+
+        leaderBoardOfMap.addUserTime(
+                DataServiceController.User.getName(),
+                DataServiceController.User.getTime(),
+                DataServiceController.User.getRaceFinishReason());
+
         List<String> carInfo = List.of(car.getCarName(), car.getInstalledEngine(), car.getInstalled_suspension(), car.getInstalledBrakes(), car.getInstalledFueltanks(), car.getInstalledTyres());
         carStats.getItems().addAll(carInfo);
         LeaderBoard.getItems().clear();
         LeaderBoard.getItems().addAll(leaderBoardOfMap.getPlacings());
-        Placement.setText("Your Placement: " + (String.valueOf(leaderBoardOfMap.calculatePlacing(DataServiceController.User.getName()))));
+
+        // Get the user's name, get their placing as an int, then set the label to the user's placing.
+        int usersPlacing = leaderBoardOfMap.calculatePlacing(DataServiceController.User.getName());
+        Placement.setText("Your Placement: " + usersPlacing);
     }
 
     @FXML

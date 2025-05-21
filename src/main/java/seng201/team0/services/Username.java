@@ -9,7 +9,6 @@ import seng201.team0.models.Car;
  */
 
 public class Username {
-
     private String name;
     private int difficulty;
     private int noOfRaces;
@@ -18,7 +17,8 @@ public class Username {
     private int money;
     private Route currentRoute;
     private Map currentMap;
-private double currentTime;
+    private double currentTime;
+    private String raceFinishReason; // The reason they finished the race I.E "Reached end", "Ran out of fuel", etc
 
     public Username( String name, int difficulty, int noOfRaces){
         this.name = name;
@@ -33,10 +33,8 @@ private double currentTime;
     public int getNoOfRaces() {return noOfRaces;}
     public int getCurrentRaceNumber() {return currentRaceNumber;}
     public int getMoney() {return money;}
-    public Car getCurrentCar() {
-        return currentCar;}
-    public void changeCurrentCar(Car car){
-        currentCar =car;}
+    public Car getCurrentCar() {return currentCar;}
+    public void changeCurrentCar(Car car){currentCar = car;}
     // more complex return function
     public void difficulty_init(int difficulty){
         if (difficulty == 1){money = 1000;}
@@ -53,4 +51,8 @@ private double currentTime;
     public double getTime(){return currentTime;}
     public void resetTime(){currentTime = 0;}
     public void updateRaceNumber(){currentRaceNumber++;}
+
+    public void setRaceFinishReason(String reason){raceFinishReason = reason;}
+    public String getRaceFinishReason(){return raceFinishReason;}
+
 }
