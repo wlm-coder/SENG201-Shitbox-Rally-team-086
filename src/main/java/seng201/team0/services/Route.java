@@ -156,7 +156,7 @@ public enum Route {
             }
             case itaR1TRreversed -> {
                 String difficulty = "Difficulty: easy";
-                String flavour = "st italian route";
+                String flavour = "1st italian route reversed";
                 String roadType = "Road Type: Asphalt";
                 String Weather = "Weather: " + this.getWeatherString();
                 String Length = "Length: 60KM";
