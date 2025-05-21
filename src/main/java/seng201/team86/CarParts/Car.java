@@ -87,9 +87,7 @@ public class Car {
     public double getBaseHandling() {return baseHandling;}
     public double getBaseOffRoad() {return baseOffRoad;}
     public double getBaseOnRoad() {return baseOnRoad;}
-    public int getBaseFuelTankSize() {return baseFuelTankSize;}
     public double getBaseReliability() {return baseReliability;}
-    public int getBaseWeight() {return baseWeight;}
     public String getImagePath() {return imagePath;}
     public String getTopImagePath(){return topImagePath;}
     //garage returns
@@ -137,12 +135,7 @@ public double getBraking(){
         return installedBrakes.getDecelMod();
 }
 // changable things
-    public void change_fuel_amounnt(double amount){
-        currentFuel +=amount;
-        if (currentFuel <=0){
-            throw new GameOver("fuel is below zero, end race");
-        }
-    }
+
     public void changeBoughtState(){
         //changes if its bought or not
         if (!isitBought()){
@@ -150,6 +143,12 @@ public double getBraking(){
         else{
             isBought =false;}
     }
+
+    /**
+     * swaps out the new part for the old one. to remove a part use the stock part as a null pointer to stop problems
+     * @author sam
+     * @param part
+     */
     public void changePart(Engine part){
         installedEngine.changeLinkedCar(DataServiceController.Stock_Car);
         installedEngine = (Engine) part;

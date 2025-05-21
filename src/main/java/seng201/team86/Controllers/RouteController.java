@@ -39,6 +39,8 @@ public class RouteController implements Initializable {
 
 
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        System.out.println(MapRouteDataService.getRouteOptions());
+        System.out.println(MapRouteDataService.getRouteOptions().stream().map(Route::getName).toList());
         routeList.getItems().addAll(MapRouteDataService.getRouteOptions().stream().map(Route::getName).toList());
         changeMap(0);
         routeList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {

@@ -540,9 +540,9 @@ public enum Route {
             case nzR1GR -> "NZ R1 gravel";
             case nzR1GRreversed -> "NZ R1 gravel reversed";
             case nzR1GR2 -> "NZ R1 gravel option 2";
-            case nzR1GR2reversed -> "NZ R1 gravel reversed";
-            case nzR2DR2 -> "NZ R2 Dirt 2";
-            case nzR2DR2reversed -> "NZ R2 Dirt 2 reversed";
+            case nzR1GR2reversed -> "NZ R1 gravel reversed Option 2";
+            case nzR2DR2 -> "NZ R2 Dirt option 2";
+            case nzR2DR2reversed -> "NZ R2 Dirt option 2 reversed";
             case nzR2GR -> "NZ R2 gravel";
             case nzR2GRreversed -> "NZ R2 gravel reversed";
             case nzR2TR -> "NZ R2 Ashpalt";
@@ -551,8 +551,8 @@ public enum Route {
             case nzR3GRreversed -> "NZ R3 gravel reversed";
             case nzR3TR -> "NZ R3 Ashpalt";
             case nzR3TRreversed -> "NZ R3 Ashpalt reversed";
-            case nzR3TR2 -> "NZ R3 Ashpalt 2";
-            case nzR3TR2reversed -> "NZ R3 Ashpalt  2reversed";
+            case nzR3TR2 -> "NZ R3 Ashpalt option 2";
+            case nzR3TR2reversed -> "NZ R3 Ashpalt reversed option 2";
         };
     }
 
