@@ -3,6 +3,7 @@ package seng201.team86.RaceSimulation;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
+import seng201.team86.Enums.Material;
 
 import java.util.ArrayList;
 
@@ -56,10 +57,10 @@ public class Road {
     public RoadSegment getClosestRoadToPosition(Vector2 position) {
         // Get the closest road to a location by checking the distance to all roads.
         RoadSegment closestSegment = roads.getFirst();
-        double closestDistance = closestSegment.getDistanceToCentriod(position);
+        double closestDistance = closestSegment.getDistanceToCentroid(position);
 
         for (RoadSegment segment: roads) {
-            double testDistance = segment.getDistanceToCentriod(position);
+            double testDistance = segment.getDistanceToCentroid(position);
             if (testDistance < closestDistance) {
                 closestSegment = segment;
                 closestDistance = testDistance;

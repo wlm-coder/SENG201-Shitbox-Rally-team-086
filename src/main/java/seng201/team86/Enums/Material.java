@@ -1,4 +1,4 @@
-package seng201.team86.RaceSimulation;
+package seng201.team86.Enums;
 
 import javafx.scene.paint.Color;
 

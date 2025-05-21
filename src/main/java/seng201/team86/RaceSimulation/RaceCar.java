@@ -5,6 +5,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
+import seng201.team86.Enums.Material;
 import seng201.team86.services.DataServiceController;
 import seng201.team86.CarParts.Car;
 
