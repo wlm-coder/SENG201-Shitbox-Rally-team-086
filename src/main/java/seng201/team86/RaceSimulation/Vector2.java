@@ -266,4 +266,11 @@ public class Vector2 {
     public static Double lookAngle(Vector2 position, Vector2 lookingAt){
         return Vector2.angle(Vector2.sub(lookingAt,position));
     }
+
+    public Vector2 rotate(double theta){
+        Vector2 newVec = Vector2.rotated(this, theta);
+        this.x = newVec.getX();
+        this.y = newVec.getY();
+        return this;
+    }
 }
