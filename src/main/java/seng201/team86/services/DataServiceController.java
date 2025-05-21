@@ -27,11 +27,11 @@ public class DataServiceController {
      */
 
     // initialising all the STOCK parts
-    public static Engine Stock_Engine = new Engine("Stock engine", "stock engine", 0, 0, 0, 1, 1, 1, "location");
+    public static Engine Stock_Engine = new Engine("Stock engine", "stock engine", 0, 0, 0, 1.5, 1.5, 1, "location");
     public static Suspension Stock_Suspension = new Suspension("Stock Suspension", "stock Suspension", 0, 0, 0, 1, "location");
-    public static Tyres Stock_Tyres = new Tyres("Stock Tyres", "stock Tyres", 0, 0, 0, 1, 1, "location");
+    public static Tyres Stock_Tyres = new Tyres("Stock Tyres", "stock Tyres", 0, 0, 0, 1.5, 1.5, "location");
     public static Fuel_tanks Stock_Fuel_Tanks = new Fuel_tanks("Stock Fuel tanks", "stock Fuel tanks", 0, 0, 0, 0, "location");
-    public static brakes Stock_brakes = new brakes("Stock brakes", "stock brakes", 0, 0, 0, 1, "location");
+    public static brakes Stock_brakes = new brakes("Stock brakes", "stock brakes", 0, 0, 0, 2, "location");
     // this is used in case the current car is null
     public static Car Stock_Car = new Car("No car", "No car", 0, 0, 0, 0, 0, 0, 0, 0, 0, "location","location");
     // initialising all the CARS
@@ -47,23 +47,23 @@ public class DataServiceController {
             270, 3, 3, 3, 150, 0.9, 146, 1000, 750, "/ImageIcons/Materials/Subaru_Image.png", "/ImageIcons/Materials/Legacy_topdown.png");
     // initialising all the ENGINES
     public static Engine V6 = new Engine("Inline V6", "the most basic engine you could think of, thrown into pretty much every car you could think of.",
-            100, 90, 20, 1.5, 1, 1.5, "/ImageIcons/Materials/v6_image.png");
+            100, 90, 20, 1.5, 1, 1.1, "/ImageIcons/Materials/v6_image.png");
     public static Engine V8 = new Engine("Inline V8", "now this packs some serious power, mainly seen in Muscle cars and JDM but at a higher fuel consumption than a V6"
-            , 250, 225, 25, 2, 0.9, 2, "/ImageIcons/Materials/v8_image.png");
+            , 250, 225, 25, 2, 0.9, 1.5, "/ImageIcons/Materials/v8_image.png");
     public static Engine V10 = new Engine("Inline V10", "Aproaching Supercar levels of power, might be hard to control in the wrong car.",
-            600, 500, 30, 5, 0.8, 3, "/ImageIcons/Materials/V10_image.png");
+            600, 500, 30, 5, 0.8, 2, "/ImageIcons/Materials/V10_image.png");
     public static Engine Two_Rotor = new Engine("Two Rotor", "The spinning doritos sacrifices all resemblance of fuel efficiency for maximum power output.\n"
-            , 150, 125, 10, 4, 0.8, 2, "/ImageIcons/Materials/R1.png");
+            , 150, 125, 10, 4, 0.8, 1.5, "/ImageIcons/Materials/R1.png");
     public static Engine Three_Rotor = new Engine("Three Rotor", "More rotors, more power, more fuel burnt\n"
-            , 300, 200, 15, 5, 0.75, 3.5, "/ImageIcons/Materials/R2.png");
+            , 300, 200, 15, 5, 0.75, 2, "/ImageIcons/Materials/R2.png");
     public static Engine Four_Rotor = new Engine("Four Rotor", "This engine Won the 1991 Le Man with its eye watering power, so just be a bit careful with it\n"
-            , 1000, 600, 20, 6, 0.7, 5, "/ImageIcons/Materials/R3.png");
+            , 1000, 600, 20, 6, 0.7, 3, "/ImageIcons/Materials/R3.png");
     public static Engine Hybrid = new Engine("Straight 4 Hybrid", "if you want fuel efficiency, go with a hybrid\n",
             75, 25, 25, 1, 2, 1, "/ImageIcons/Materials/hybrid_base_image.png");
     public static Engine EE_Hybrid = new Engine("Straight 4 EE", "an even more efficient variant of the Straight 4\n",
-            150, 75, 30, 1, 3, 1.5, "/ImageIcons/Materials/hybrid_V2_image.png");
+            150, 75, 30, 1, 3, 1.1, "/ImageIcons/Materials/hybrid_V2_image.png");
     public static Engine Max_Hybrid = new Engine("Straight 6 Hybrid:\n", "The most efficient Hybrid engine on the market right now\n"
-            , 500, 250, 35, 1, 4, 2, "/ImageIcons/Materials/hybrid_V3_image.png");
+            , 500, 250, 35, 1, 4, 1.5, "/ImageIcons/Materials/hybrid_V3_image.png");
     // initialising all the TYRES
     public static Tyres gen_tyres = new Tyres("General Purpose Tyres", "Nice, well made tyres for wherever you want to drive\n"
             , 250, 50, 5, 2, 2, "/ImageIcons/Materials/general_tyre.png");
@@ -91,7 +91,7 @@ public class DataServiceController {
     public static brakes disc_brakes = new brakes("Disc Brakes", "more modern, efficient brakes that allow for faster decceleration\n",
             50, 45, 5, 4, "/ImageIcons/Materials/disc_brakes.png");
     public static brakes elec_brakes = new brakes("electric disk brakes", "highly complicated, perfectly engineered brakes\n",
-            100, 80, 5, 8, "/ImageIcons/Materials/electric_brakes.png");
+            100, 80, 5, 6, "/ImageIcons/Materials/electric_brakes.png");
 
     //any other things that will be initialised
     public static Username User;

@@ -3,6 +3,7 @@ package seng201.team86.CarParts;
 import seng201.team86.services.DataServiceController;
 import seng201.team86.services.Username;
 
+import java.lang.Math;
 import java.util.List;
 
 /**
@@ -107,7 +108,7 @@ public class Car {
 //car final stat returns
     public int getRepairCost(){return buyPrice/4;}
     public double getFinalMaxSpeed(){
-        return ((baseSpeed * installedEngine.getSpeedMod())/2);
+        return ((baseSpeed * installedEngine.getSpeedMod()));
     }
     public double getFinalMaxAccel(){
         return (installedEngine.getAccelMod());
@@ -184,7 +185,8 @@ public double getBraking(){
         String on_road = "On road: ".concat(String.valueOf(getFinalOnRoad()));
         String off_road = "Off road: ".concat(String.valueOf(getFinalOffRoad()));
         String range = "Range: ".concat(String.valueOf(getFinalFuelTankSize()*installedEngine.getFuelConMod())+" KM");
-        return List.of(owned,weight,Handling,fuel,range,speed,accel,brakes,reliability,on_road,off_road);
+        String repair = "Repair Cost" .concat(String.valueOf(getRepairCost()));
+        return List.of(owned,weight,Handling,fuel,range,speed,accel,brakes,reliability,on_road,off_road,repair);
 
 
     }
