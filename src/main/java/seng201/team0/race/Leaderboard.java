@@ -113,6 +113,8 @@ public class Leaderboard {
                 placements.get(i).time += userTime;
                 return;
             }
+        }
+        for (int i = 0; i < listSize; i++) {
             if (placements.get(i).time > userTime) {
                 placements.add(i, new BoardPlacement(username, userTime));
                 listSize++;
@@ -143,7 +145,7 @@ public class Leaderboard {
         List<String> displayedPlacements = new ArrayList<>();
         for (int i = 0; i < listSize; i++) {
             double time = placements.get(i).time;
-            if (time >= 999) {
+            if (time >= 9999) {
                 displayedPlacements.add(getUsername(i) + ": DNF");
             } else {
                 displayedPlacements.add(getUsername(i) + ": " + time);
@@ -176,6 +178,7 @@ public class Leaderboard {
     public class BoardPlacement {
         String username;
         Double time;
+        String reason;
 
         BoardPlacement(String username, Double time) {
             this.username = username;
