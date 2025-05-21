@@ -57,17 +57,17 @@ public String getDifficulty(){
 }
     public int getNumberOfEntries(){
         return switch (this){
-            case NZForward -> 6;
-            case NZReversed -> 6;
-            case ItalyForward -> 6;
-            case ItalyReversed -> 6;
-            case JapanForward -> 6;
-            case JapanReversed -> 6;
+            case NZForward -> 7;
+            case NZReversed -> 7;
+            case ItalyForward -> 7;
+            case ItalyReversed -> 7;
+            case JapanForward -> 7;
+            case JapanReversed -> 7;
         };
     }
 
 
-    public double getMaxPrizeMoney(){
+    public int getMaxPrizeMoney(){
         return switch (this){
             case NZForward, NZReversed -> 2000;
             case ItalyForward, ItalyReversed -> 1000;

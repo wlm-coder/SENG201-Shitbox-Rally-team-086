@@ -18,16 +18,14 @@ public class PostRaceController implements Initializable {
 
     @FXML
     private ListView<String> LeaderBoard;
-
     @FXML
-    private Label Placement;
-
+    private Label PlacementLabel;
     @FXML
     private Label FinishTimeLabel;
-
     @FXML
-    private Button contiue;
-
+    private Label PrizeMoneyLabel;
+    @FXML
+    private Button ContinueButton;
     @FXML
     private ListView<String> carStats;
 
@@ -38,11 +36,11 @@ public class PostRaceController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         double userTime = DataServiceController.User.getTime();
 
+        //
         String finishTimeText = "DNF";
         if (userTime < 9999) {
             finishTimeText = String.valueOf(DataServiceController.User.getTime());
         }
-
         FinishTimeLabel.setText(finishTimeText);
 
         Car car = DataServiceController.User.getCurrentCar();
@@ -61,7 +59,19 @@ public class PostRaceController implements Initializable {
 
         // Get the user's name, get their placing as an int, then set the label to the user's placing.
         int usersPlacing = leaderBoardOfMap.calculatePlacing(DataServiceController.User.getName());
-        Placement.setText("Your Placement: " + usersPlacing);
+        int maxPrizeMoney = MapRouteDataService.getCurrentlySelectedMap().getMaxPrizeMoney();
+        int userPrizeMoney = switch (usersPlacing){
+            case 1 -> maxPrizeMoney;
+            case 2 -> maxPrizeMoney/2;
+            case 3 -> maxPrizeMoney/4;
+            default -> maxPrizeMoney/8;
+        };
+
+        DataServiceController.User.addMoney(userPrizeMoney);
+        DataServiceController.gameOverService.updateGamerOver(usersPlacing,userPrizeMoney);
+
+        PlacementLabel.setText("Your Placement: " + usersPlacing);
+        PrizeMoneyLabel.setText("Prize money: " + userPrizeMoney);
     }
 
     @FXML
