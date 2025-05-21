@@ -48,12 +48,9 @@ public enum Map {
     }
 public String getDifficulty(){
         return switch(this){
-            case NZForward -> "Hard";
-            case NZReversed -> "Hard";
-            case ItalyForward -> "Easy";
-            case ItalyReversed -> "Easy";
-            case JapanForward -> "Medium";
-            case JapanReversed -> "Medium";
+            case NZForward, NZReversed -> "Hard";
+            case ItalyForward, ItalyReversed -> "Easy";
+            case JapanForward, JapanReversed -> "Medium";
 
         };
 }
@@ -71,12 +68,9 @@ public String getDifficulty(){
 
     public double getMaxPrizeMoney(){
         return switch (this){
-            case NZForward -> 2000;
-            case NZReversed -> 2000;
-            case ItalyForward -> 1000;
-            case ItalyReversed -> 1000;
-            case JapanForward -> 1500;
-            case JapanReversed -> 1500;
+            case NZForward, NZReversed -> 2000;
+            case ItalyForward, ItalyReversed -> 1000;
+            case JapanForward, JapanReversed -> 1500;
         };
     }
 
