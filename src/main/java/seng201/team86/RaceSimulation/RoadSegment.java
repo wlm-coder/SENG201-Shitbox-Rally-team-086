@@ -3,6 +3,7 @@ package seng201.team86.RaceSimulation;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
+import seng201.team86.Enums.Material;
 
 public class RoadSegment extends Line2{
     final double radius;
@@ -52,11 +53,11 @@ public class RoadSegment extends Line2{
         return (isOnCircle1 || isOnCircle2 ||
                 (isNearLine && isOnLargeCircle1&&isOnLargeCircle2));
     }
-    public double getDistanceToCentriod(Vector2 location){
+    public double getDistanceToCentroid(Vector2 location){
         return Vector2.distance(location,super.center);
     }
 
-    public RoadSegment updateSpriteScreenLocation(Vector2 cameraLocation) {
+    public void updateSpriteScreenLocation(Vector2 cameraLocation) {
         double midX = (super.pt1.getX() + super.pt2.getX()) / 2 - cameraLocation.getX();
         double midY = (super.pt1.getY() + super.pt2.getY()) / 2 - cameraLocation.getY();
         rectangleSprite.setX(midX - nodeLength / 2);
@@ -70,7 +71,6 @@ public class RoadSegment extends Line2{
         circle1Sprite.setCenterY(super.pt1.getY() - cameraLocation.getY());
         circle2Sprite.setCenterX(super.pt2.getX() - cameraLocation.getX());
         circle2Sprite.setCenterY(super.pt2.getY() - cameraLocation.getY());
-        return this;
     }
 
     public int getRoad_id(){

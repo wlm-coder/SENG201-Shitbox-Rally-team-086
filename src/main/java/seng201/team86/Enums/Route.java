@@ -540,7 +540,7 @@ public enum Route {
             case nzR1GR -> "NZ R1 gravel";
             case nzR1GRreversed -> "NZ R1 gravel reversed";
             case nzR1GR2 -> "NZ R1 gravel option 2";
-            case nzR1GR2reversed -> "NZ R1 gravel reversed";
+            case nzR1GR2reversed -> "NZ R1 gravel reversed option 2";
             case nzR2DR2 -> "NZ R2 Dirt 2";
             case nzR2DR2reversed -> "NZ R2 Dirt 2 reversed";
             case nzR2GR -> "NZ R2 gravel";

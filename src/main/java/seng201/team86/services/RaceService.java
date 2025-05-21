@@ -334,7 +334,8 @@ public class RaceService {
 
     /**
      * Handles switching to the next scene and deciding which scene to switch to.
-     * @throws IOException      from the sceneSwitcher. For illegal scene switches.
+     *
+     * @throws IOException from the sceneSwitcher. For illegal scene switches.
      */
     private void handleSceneSwitching() throws IOException {
         MapRouteDataService.updateToNextStage();
@@ -342,7 +343,7 @@ public class RaceService {
         if (!raceCar.doesHaveFuel()) { // Player runs out of fuel
             DataServiceController.User.addTime(9999);
             SceneSwitcher.switchToPostRace();
-        } else if (randomEventID == 3) { // Player finished due to severe weather
+        } else if ((randomEventID == 2) || (randomEventID == 3)) { // Player finished due to severe weather
             DataServiceController.User.addTime(9999);
             SceneSwitcher.switchToPostRace();
         } else if (MapRouteDataService.isOnLastStage()) { // Player made at to the last race route/stage
@@ -360,13 +361,13 @@ public class RaceService {
             this.raceCar.accelerateForwards(60000.0 * deltaPhysicsTime);
         }
         if (userKeyboardInputService.isKeyPressed("S")) {
-            this.raceCar.accelerateForwards(220 * -1.25 * deltaPhysicsTime);
+            this.raceCar.accelerateForwards(-20000.0* deltaPhysicsTime);
         }
         if (userKeyboardInputService.isKeyPressed("A")) {
-            this.raceCar.addTurnAngle(220 * -.014 * deltaPhysicsTime);
+            this.raceCar.addTurnAngle(220 * -.010 * deltaPhysicsTime);
         }
         if (userKeyboardInputService.isKeyPressed("D")) {
-            this.raceCar.addTurnAngle(220 * +.014 * deltaPhysicsTime);
+            this.raceCar.addTurnAngle(220 * +.010 * deltaPhysicsTime);
         }
         if (userKeyboardInputService.isKeyPressed("Q")) {
             this.raceCar.addTurnAngle(220 * -.024 * deltaPhysicsTime);
@@ -375,7 +376,7 @@ public class RaceService {
             this.raceCar.addTurnAngle(220 * +.024 * deltaPhysicsTime);
         }
         if (userKeyboardInputService.isKeyPressed("SHIFT")) {
-            this.raceCar.brake(220 * .023 * deltaPhysicsTime);
+            this.raceCar.brake(200 * .023 * deltaPhysicsTime);
         }
     }
 
@@ -385,7 +386,7 @@ public class RaceService {
     public void handleRandomEvents() {
         // Only do random events after 10 seconds, because that would be hella annoying before that.
         if (this.stopwatchTimer > 30 && !inMenu) {
-            if (randomizer.nextInt(100000) < 10) {
+            if (randomizer.nextInt(50000) < 10) {
                 randomEventID = 1;
                 System.out.println("Passenger event");
                 labelService.updateLabelText("randomEventText", String.format(
@@ -399,7 +400,7 @@ public class RaceService {
                         .toFront("randomEventText")
                         .toFront("randomEventAcceptDecline");
             }
-            if (randomizer.nextInt(200000) < 15*DataServiceController.User.getCurrentCar().getBaseReliability()) {
+            if (randomizer.nextInt(100000) < 15 * DataServiceController.User.getCurrentCar().getBaseReliability()) {
                 randomEventID = 2;
                 System.out.println("Car broken down");
                 int raceCarCost = DataServiceController.User.getCurrentCar().getRepairCost();
@@ -420,7 +421,7 @@ public class RaceService {
             }
 
             int difficulty = DataServiceController.User.getDifficulty(); // 1-3
-            if (randomizer.nextInt((int) (200000/difficulty)) < 10 * MapRouteDataService.getCurrentlyPlayingRoute().getWeather().getWeatherDouble()) {
+            if (randomizer.nextInt(1000 / difficulty) < 10 * MapRouteDataService.getCurrentlyPlayingRoute().getWeather().getWeatherDouble()) {
                 randomEventID = 3;
 
                 System.out.println("SEVER WEATHER!!!");
