@@ -525,7 +525,7 @@ public enum Route {
             case itaR3TRreversed -> "Ita R3 Ashpalt reversed";
             case jpR1DR -> "JP R1 Dirt";
             case jpR1DRreversed -> "JP R1 Dirt reversed";
-            case jpR1GR -> "JP R1 gravel reversed";
+            case jpR1GR -> "JP R1 gravel";
             case jpR1GRreversed -> "JP R1 gravel reversed";
             case jpR1TR -> "JP R1 Ashpalt";
             case jpR1TRreversed -> "JP R1 Ashpalt reversed";
