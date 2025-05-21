@@ -269,7 +269,7 @@ public class RaceCar {
 
     public void accelerateForwards(double forceMagnitude) {
         double accelMagnitude = forceMagnitude / mass;
-        double fuelDepletion = .001 * Math.abs(accelMagnitude) * this.fuelEffeciency; // The amount of fuel that will be consumed by this action
+        double fuelDepletion = .005 * Math.abs(accelMagnitude) * this.fuelEffeciency; // The amount of fuel that will be consumed by this action
 
         if (this.currentFuel > fuelDepletion) {
             requestedLongitudinalAccel += accelMagnitude;

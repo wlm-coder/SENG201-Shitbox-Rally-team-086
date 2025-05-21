@@ -217,6 +217,10 @@ private Button Retire;
             Switch_buttons(DataServiceController.User.getCurrentCar());
         } else if ((Part_Type == parts.car) && RaceButton.getText().equals("Race")) {
             SceneSwitcher.switchToMap();
+        } else if (RaceButton.getText().equals("Repair")) {
+            DataServiceController.garageServices.repairCar(Cars_List.get(Index_Pos));
+            Switch_buttons(Cars_List.get(Index_Pos));
+
         } else {
             try {
                 switch (Part_Type) {
@@ -297,6 +301,8 @@ SceneSwitcher.switchToGameOver();
             BuySell.setText("Sell (" + car.getSellPrice() + ")");
             RaceButton.setDisable(false);
             try {
+
+
                 if (DataServiceController.User.getCurrentCar() == car) {
                     RaceButton.setText("Race");
                     BuySell.setText("Cannot Sell Current Car");
@@ -309,7 +315,11 @@ SceneSwitcher.switchToGameOver();
                 RaceButton.setText("Select");
                 BuySell.setDisable(false);
             }
-        } else {
+            if (car.isBroken()){
+RaceButton.setText("Repair");
+            }
+        }
+        else {
             BuySell.setText("Buy (" + car.getBuyPrice() + ")");
             BuySell.setDisable(false);
             RaceButton.setText("Buy First");

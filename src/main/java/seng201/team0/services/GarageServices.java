@@ -49,6 +49,12 @@ public class GarageServices {
             }
         }
     }
+    public void repairCar(Car car){
+        if (car.getRepairCost()<DataServiceController.User.getMoney()){
+            DataServiceController.User.addMoney(-car.getRepairCost());
+            car.fixCar();
+        }
+    }
 
     /**
      * updates the prices in all parts of the shop after the leaderboard is shown.
