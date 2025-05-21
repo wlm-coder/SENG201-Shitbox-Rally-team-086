@@ -191,6 +191,9 @@ public class RaceCar {
         // Apply tyre road friction for opposing direction of motion
         velocity.scale(Math.clamp(1-.0065*(1-getDriftCoefficient()),0,1));
 
+        // Align the vector
+        alignVelocityToDirection(deltaTime, 0.01);
+
         // Make sure the car can't go faster than it's rating.
         double ratedMaxSpeed = 10*DataServiceController.User.getCurrentCar().getFinalMaxSpeed();
         if (velocity.magnitude() > ratedMaxSpeed){
@@ -213,6 +216,33 @@ public class RaceCar {
         acceleration.set(0.0, 0.0);
     }
 
+    public void alignVelocityToDirection(double deltaTime, double maxOmega) {
+        double speed = velocity.magnitude();
+        if (speed < 1e-6) {
+            return; // No significant velocity to align
+        }
+
+        // Unit vectors for velocity and direction
+        Vector2 V = new Vector2(velocity).scale(1.0 / speed);
+        Vector2 D = Vector2.fromAngle(frontAngle, 1.0); // Assuming frontAngle defines the car's facing direction
+
+        // Calculate angle difference and rotation direction
+        double dot = V.dot(D);
+        double angleDiff = Math.acos(dot); // Angle in [0, pi] radians
+        double cross = V.getX() * D.getY() - V.getY() * D.getX();
+        double sign = (cross > 0) ? 1 : (cross < 0) ? -1 : 0;
+
+        // Determine rotation rate based on drift coefficient
+        double driftCoefficient = getDriftCoefficient();
+        double omega = maxOmega * (1 - driftCoefficient); // Higher misalignment -> faster rotation
+
+        // Calculate rotation angle, capped by the actual difference
+        double rotationAngle = Math.min(omega * deltaTime, angleDiff) * sign;
+
+        // Rotate velocity and update
+        Vector2 newVelocity = Vector2.rotated(velocity, rotationAngle);
+        velocity.set(newVelocity);
+    }
 
     private double calculateEffectiveMaxAccel() {
         double maxAccel;
