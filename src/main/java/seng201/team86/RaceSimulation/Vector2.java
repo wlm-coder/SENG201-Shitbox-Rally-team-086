@@ -38,7 +38,7 @@ public class Vector2 {
      * @return The angle as a double in radians.
      */
     public static double angle(Vector2 position) {
-        return Math.atan2(position.getX(),position.getY());
+        return Math.atan2(position.getY(),position.getX());
     }
 
     public double getX() {return this.x;}
