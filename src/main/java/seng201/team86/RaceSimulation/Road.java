@@ -90,6 +90,10 @@ public class Road {
 
     public Vector2 getStartPosition(){return startPosition;}
 
+    public Vector2 getSecondPosition(){
+        return this.roads.getFirst().pt2;
+    }
+
     public double getRoadRadius(){
         return roadRadius;
     }

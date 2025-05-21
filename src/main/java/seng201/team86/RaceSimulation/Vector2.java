@@ -263,13 +263,6 @@ public class Vector2 {
         return Vector2.fromAngle(angle+theta, magnitude);
     }
 
-    public Vector2 rotate(double theta){
-        double angle = Vector2.angle(this);
-        double magnitude = Math.sin(angle);
-        Vector2 rotated = Vector2.fromAngle(angle+theta, magnitude);
-        return rotated;
-    }
-
     public static Double lookAngle(Vector2 position, Vector2 lookingAt){
         return Vector2.angle(Vector2.sub(lookingAt,position));
     }

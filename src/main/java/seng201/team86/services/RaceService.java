@@ -79,7 +79,8 @@ public class RaceService {
         // Create the race car
         racecarImage.setImage(new Image(DataServiceController.User.getCurrentCar().getTopImagePath()));
 
-        this.raceCar = new RaceCar(trackRoute.getStartPosition(), 0, plane, racecarImage, this.trackRoute);
+        Double lookDirection = Vector2.lookAngle(trackRoute.getStartPosition(),trackRoute.getSecondPosition());
+        this.raceCar = new RaceCar(trackRoute.getStartPosition(), lookDirection, plane, racecarImage, this.trackRoute);
 
         this.load();
     }

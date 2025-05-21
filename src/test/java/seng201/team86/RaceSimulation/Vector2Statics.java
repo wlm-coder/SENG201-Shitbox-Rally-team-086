@@ -167,6 +167,24 @@ public class Vector2Statics {
         Vector2 target = new Vector2(20,0);
 
         Double angle = Vector2.lookAngle(origin,target);
-        assertEquals(Math.PI/2, angle, 0.001); // 90 Degrees from the positive y-axis
+        assertEquals(0, angle, 0.001); // 90 Degrees from the positive y-axis
+    }
+    @Test void negativeHorizontalLookAngle(){
+        Vector2 origin = new Vector2(10,0);
+        Vector2 target = new Vector2(-10,0);
+
+        Double angle = Vector2.lookAngle(origin,target);
+        assertEquals(Math.PI, angle, 0.001); // 90 Degrees from the positive y-axis
+    }
+
+    @Test void stepInLookDirection(){
+        Vector2 origin = new Vector2(10,0);
+        Vector2 target = new Vector2(20,0);
+        Double angle = Vector2.lookAngle(origin,target);
+        Double distanceBetween = Vector2.distance(origin,target);
+
+        Vector2 steppedInLookDirection = Vector2.add(origin, Vector2.fromAngle(angle,distanceBetween));
+        assertTrue(Vector2.approximatelyEquals(steppedInLookDirection,target));
+
     }
 }
