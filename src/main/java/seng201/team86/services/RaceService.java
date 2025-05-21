@@ -36,8 +36,8 @@ public class RaceService {
     private double physicsClockTime;
     private static final int RENDER_FPS_SAMPLES = 200;
     private static final int PHYSICS_FPS_SAMPLES = 200;
-    private final ArrayDeque<Double> render_frameTimes = new ArrayDeque<>(RENDER_FPS_SAMPLES);
-    private final ArrayDeque<Double> physics_frameTimes = new ArrayDeque<>(PHYSICS_FPS_SAMPLES);
+    private final ArrayDeque<Double> renderFrameTimes = new ArrayDeque<>(RENDER_FPS_SAMPLES);
+    private final ArrayDeque<Double> physicsFrameTimes = new ArrayDeque<>(PHYSICS_FPS_SAMPLES);
     double stopwatchTimer = 0; // The timer for the currently playing user's time.
 
     // GUI
@@ -116,16 +116,16 @@ public class RaceService {
             lastPhysicsNano = newNano;
             physicsClockTime += physicFrameStepSize;
             // Update the frametime history
-            if (physics_frameTimes.size() > PHYSICS_FPS_SAMPLES) {
-                physics_frameTimes.removeFirst();
+            if (physicsFrameTimes.size() > PHYSICS_FPS_SAMPLES) {
+                physicsFrameTimes.removeFirst();
             }
             if (!inMenu) {
                 updatePhysics();
             }
         }
         // Update the frametime history
-        if (render_frameTimes.size() > RENDER_FPS_SAMPLES) {
-            render_frameTimes.removeFirst();
+        if (renderFrameTimes.size() > RENDER_FPS_SAMPLES) {
+            renderFrameTimes.removeFirst();
         }
         updateRender();
 
@@ -219,7 +219,7 @@ public class RaceService {
         labelService.updateLabelText("gasDistance", String.format("Closest Gas: %.1f km", raceCar.getDistanceToGasStation() / 1000));
 
         // Update render fps label
-        double avgRenderDelta = render_frameTimes.stream()
+        double avgRenderDelta = renderFrameTimes.stream()
                 .mapToDouble(Double::doubleValue)
                 .average()
                 .orElse(deltaRenderTime);  // fallback
@@ -227,7 +227,7 @@ public class RaceService {
         labelService.updateLabelText("renderFPS", String.format("Render FPS: %.1f", avgRenderFps));
 
         // Update physics fps label
-        double avgPhysicsDelta = physics_frameTimes.stream()
+        double avgPhysicsDelta = physicsFrameTimes.stream()
                 .mapToDouble(Double::doubleValue)
                 .average()
                 .orElse(deltaPhysicsTime);  // fallback
@@ -353,8 +353,8 @@ public class RaceService {
             SceneSwitcher.switchToPostRace();
         } else { // Player finished race go to next route/stage
             // else go to the route
-            SceneSwitcher.switchToRoute();
             DataServiceController.User.addTime(stopwatchTimer);
+            SceneSwitcher.switchToRoute();
         }
     }
 
