@@ -235,4 +235,42 @@ public class Vector2 {
         if (v1 == null || v2 == null) return false;
         return ((v1.getX()==v2.getX()) && (v1.getY()==v2.getY()));
     }
+
+    /**
+     * Create a new vector that is x rounded and y rounded.
+     * @param v The vector to get the x and y component from.
+     * @return A new object with attributes that are the rounded version of the other vectors.
+     */
+    public static Vector2 round(Vector2 v){
+        return new Vector2(Math.round(v.getX()),Math.round(v.getY()));
+    }
+
+    /**
+     * Check if two vectors rounded are equal.
+     * @param v1 The first vector to compare
+     * @param v2 The second vector to compare
+     * @return True if the rounded versions of the vectors are the same. False if they are not.
+     */
+    public static boolean approximatelyEquals(Vector2 v1, Vector2 v2){
+        if (v1 == null && v2 == null) return true;
+        if (v1 == null || v2 == null) return false;
+        return equals(round(v1), round(v2));
+    }
+
+    public static Vector2 rotated(Vector2 v, double theta){
+        double angle = Vector2.angle(v);
+        double magnitude = v.magnitude();
+        return Vector2.fromAngle(angle+theta, magnitude);
+    }
+
+    public Vector2 rotate(double theta){
+        double angle = Vector2.angle(this);
+        double magnitude = Math.sin(angle);
+        Vector2 rotated = Vector2.fromAngle(angle+theta, magnitude);
+        return rotated;
+    }
+
+    public static Double lookAngle(Vector2 position, Vector2 lookingAt){
+        return Vector2.angle(Vector2.sub(lookingAt,position));
+    }
 }

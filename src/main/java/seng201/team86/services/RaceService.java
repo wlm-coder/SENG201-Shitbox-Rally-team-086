@@ -78,6 +78,7 @@ public class RaceService {
 
         // Create the race car
         racecarImage.setImage(new Image(DataServiceController.User.getCurrentCar().getTopImagePath()));
+
         this.raceCar = new RaceCar(trackRoute.getStartPosition(), 0, plane, racecarImage, this.trackRoute);
 
         this.load();
