@@ -269,7 +269,7 @@ public class RaceCar {
 
     public void accelerateForwards(double forceMagnitude) {
         double accelMagnitude = forceMagnitude / mass;
-        double fuelDepletion = .001 * Math.abs(accelMagnitude) * this.fuelEffeciency; // The amount of fuel that will be consumed by this action
+        double fuelDepletion = .005 * Math.abs(accelMagnitude) * this.fuelEffeciency; // The amount of fuel that will be consumed by this action
 
         if (this.currentFuel > fuelDepletion) {
             requestedLongitudinalAccel += accelMagnitude;
@@ -296,15 +296,12 @@ public class RaceCar {
         double cross = velocity.dot(F);
         return Math.pow(Math.abs(cross) / speed,4);
     }
-
     public Vector2 getPosition() {
         return position;
     }
-
     public double getSpeed() {
         return velocity.magnitude();
     }
-
     public Node getSprite() {
         return sprite;
     }
@@ -316,15 +313,12 @@ public class RaceCar {
     public RoadSegment getFurthestTraveledRoad() {
         return this.furthestTraveledRoad;
     }
-
     public boolean doesHaveFuel() {
         return this.currentFuel > 0.1;
     }
-
     public double getCurrentFuel() {
         return this.currentFuel;
     }
-
     public double getMAX_FUEL() {
         return this.MAX_FUEL;
     }
@@ -335,15 +329,12 @@ public class RaceCar {
     public boolean isCarOnTrack() {
         return (this.currentRoadSegment != null);
     }
-
     public boolean isStationary() {
         return (this.velocity.magnitude() < 1);
     }
-
     public void pumpFuel(double fuelAmount) {
         this.currentFuel = Math.clamp(this.currentFuel + fuelAmount, 0, this.MAX_FUEL);
     }
-
     /**
      * Check if the car is ontop of a gas station
      *

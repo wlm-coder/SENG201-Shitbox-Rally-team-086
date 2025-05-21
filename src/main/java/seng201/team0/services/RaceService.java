@@ -277,11 +277,12 @@ public class RaceService {
                 case 1: // Stranded traveller
                     if (userKeyboardInputService.isKeyPressed("Y")) {
                         System.out.println("Rescued stranded traveller");
-                        timePenalty(5.0, "Stranded traveller");
+                        timePenalty(5.0, "Stranded traveller: +500 coins");
                         labelService
                                 .setOpacity("randomEventText", 0)
                                 .setOpacity("randomEventAcceptDecline", 0);
                         inMenu = false;
+                        DataServiceController.User.addMoney(500);
                     } else if (userKeyboardInputService.isKeyPressed("N")) {
                         System.out.println("Abondoned stranded traveller");
                         labelService
@@ -296,7 +297,8 @@ public class RaceService {
                         double raceCarCost = DataServiceController.User.getCurrentCar().getRepairCost();
                         if (raceCarCost <= DataServiceController.User.getMoney()) {
                             System.out.println("Repaired car");
-                            timePenalty(5.0, "Car repair");
+                            timePenalty(5.0, "Car repaired - +5 seconds");
+                            DataServiceController.User.getCurrentCar().fixCar();
                             DataServiceController.User.addMoney((int) -raceCarCost);
                             labelService
                                     .setOpacity("randomEventText", 0)
@@ -394,10 +396,11 @@ public class RaceService {
                         .toFront("randomEventText")
                         .toFront("randomEventAcceptDecline");
             }
-            if (randomizer.nextInt(200000) < 10) {
+            if (randomizer.nextInt(200000) < 15*DataServiceController.User.getCurrentCar().getBaseReliability()) {
                 randomEventID = 2;
                 System.out.println("Car broken down");
-                int raceCarCost = DataServiceController.User.getCurrentCar().getBuyPrice() / 2;
+                int raceCarCost = DataServiceController.User.getCurrentCar().getRepairCost();
+                DataServiceController.User.getCurrentCar().breakDownCar();
                 labelService
                         .updateLabelText("randomEventText", String.format(
                                 "You have hit a pot hole and broken down! You can repair your car for $%s",

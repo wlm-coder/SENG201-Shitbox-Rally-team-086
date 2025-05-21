@@ -44,7 +44,7 @@ public class DataServiceController {
     public static Car Quatro = new Car("Antons Quatro", "Once a Group B legend, Now your friends main car. works most of the time, and still can rally the windy gravel farm roads you always dreamed about",
             180, 1.5, 1, 2, 125, 0.75, 129, 300, 125, "/ImageIcons/Materials/quatro_garage.png", "/ImageIcons/Materials/Quatro_topdown.png");
     public static Car Mirage = new Car("Mums Mirage", "Somehow this old thing Still works. Rolled at least once, and has more holes than rust. Not advised to be taken off paved roads for safety reasons",
-            100, 3, 0.5, 1, 75, 0.5, 75, 150, 50, "/ImageIcons/Materials/Mirage_image.png", "/ImageIcons/Materials/mirage_topdown.png");
+            100, 3, 1, 1.5, 100, 0.3, 75, 150, 50, "/ImageIcons/Materials/Mirage_image.png", "/ImageIcons/Materials/mirage_topdown.png");
     public static Car Porche = new Car("Dads 924", "Found in an old shed and running a Van engine, this thing is not the fastest car on the road, however it is a sports car, and still is a menace behind the right driver."
             , 200, 2, 3, 1.25, 140, 0.8, 124, 500, 300, "/ImageIcons/Materials/924_image.png", "/ImageIcons/Materials/porche_topdown.png");
     public static Car Supra = new Car("Marks Supra", "Famous through both a Movie series and an Anime, this thing packs one serious punch. Best driven to girlypop "
@@ -63,7 +63,7 @@ public class DataServiceController {
     public static Engine Three_Rotor = new Engine("Three Rotor", "More rotors, more power, more fuel burnt\n"
             , 300, 200, 15, 5, 0.75, 3.5, "/ImageIcons/Materials/R2.png");
     public static Engine Four_Rotor = new Engine("Four Rotor", "This engine Won the 1991 Le Man with its eye watering power, so just be a bit careful with it\n"
-            , 800, 600, 20, 6, 0.7, 5, "/ImageIcons/Materials/R3.png");
+            , 1000, 600, 20, 6, 0.7, 5, "/ImageIcons/Materials/R3.png");
     public static Engine Hybrid = new Engine("Straight 4 Hybrid", "if you want fuel efficiency, go with a hybrid\n",
             75, 25, 25, 1, 2, 1, "/ImageIcons/Materials/hybrid_base_image.png");
     public static Engine EE_Hybrid = new Engine("Straight 4 EE", "an even more efficient variant of the Straight 4\n",
@@ -74,9 +74,9 @@ public class DataServiceController {
     public static Tyres gen_tyres = new Tyres("General Purpose Tyres", "Nice, well made tyres for wherever you want to drive\n"
             , 250, 50, 5, 2, 2, "/ImageIcons/Materials/general_tyre.png");
     public static Tyres off_tyres = new Tyres("Off-Road Tyres", "If your not too sure if theres even going to be a road where your going, take these\n",
-            300, 25, 5, 0.5, 5, "/ImageIcons/Materials/off_road_tyre.png");
+            300, 25, 3, 1.5, 5, "/ImageIcons/Materials/off_road_tyre.png");
     public static Tyres on_tyres = new Tyres("Street tyres", "When you need grip, speed and not a lot of potholes\n",
-            300, 50, 5, 5, 0.5, "/ImageIcons/Materials/Street_tyre_image.png");
+            300, 50, 5, 3, 1.5, "/ImageIcons/Materials/Street_tyre_image.png");
     // initialising all the FUEL TANKS
     public static Fuel_tanks tank = new Fuel_tanks("Fuel Tanks", "An extra tank or two in the back cant hurt!\n",
             50, 25, 10, 50, "/ImageIcons/Materials/fuel_can_base.png");

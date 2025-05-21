@@ -217,7 +217,12 @@ private Button Retire;
             Switch_buttons(DataServiceController.User.getCurrentCar());
         } else if ((Part_Type == parts.car) && RaceButton.getText().equals("Race")) {
             SceneSwitcher.switchToMap();
-        } else {
+        }
+        else if (RaceButton.getText().equals("Repair")) {
+            DataServiceController.garageServices.repairCar(Cars_List.get(Index_Pos));
+            Switch_buttons(Cars_List.get(Index_Pos));
+        }
+        else {
             try {
                 switch (Part_Type) {
                     case parts.engine: {
@@ -250,12 +255,13 @@ private Button Retire;
         }
 
 
+
     }
 
     @FXML
     void retireEarly(ActionEvent event) throws IOException {
-        DataServiceController.gameOverService.updateReasonForGameOver("You Chose to Reture");
-SceneSwitcher.switchToGameOver();
+        DataServiceController.gameOverService.updateReasonForGameOver("You Chose to Retire");
+        SceneSwitcher.switchToGameOver();
     }
 
 
@@ -297,6 +303,8 @@ SceneSwitcher.switchToGameOver();
             BuySell.setText("Sell (" + car.getSellPrice() + ")");
             RaceButton.setDisable(false);
             try {
+
+
                 if (DataServiceController.User.getCurrentCar() == car) {
                     RaceButton.setText("Race");
                     BuySell.setText("Cannot Sell Current Car");
@@ -309,11 +317,17 @@ SceneSwitcher.switchToGameOver();
                 RaceButton.setText("Select");
                 BuySell.setDisable(false);
             }
-        } else {
+
+        }
+        else {
             BuySell.setText("Buy (" + car.getBuyPrice() + ")");
             BuySell.setDisable(false);
             RaceButton.setText("Buy First");
             RaceButton.setDisable(true);
+        }
+        //the car brake down is seperated as it can ovverite the select and race button
+        if (car.isBroken()){
+            RaceButton.setText("Repair");
         }
 
     }

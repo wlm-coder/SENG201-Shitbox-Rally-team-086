@@ -35,6 +35,7 @@ public class Car {
     private final String flavourText;
     private final String imagePath;
     private final String topImagePath;
+    private boolean isBroken = false;
 
     //init
 
@@ -96,6 +97,9 @@ public class Car {
     public int getBuyPrice() {return buyPrice;}
     public int getSellPrice() {return sellPrice;}
     public String getFlavourText() {return flavourText;}
+    public void breakDownCar(){isBroken = true;}
+    public void fixCar(){isBroken = false;}
+    public Boolean isBroken() {return isBroken;}
 // complex part returns
     public String getInstalledEngine(){return installedEngine.getName();}
     public String getInstalledTyres(){return installedTyres.getName();}
