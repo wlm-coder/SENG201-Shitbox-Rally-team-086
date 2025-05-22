@@ -4,6 +4,12 @@ import javafx.scene.input.KeyEvent;
 
 import java.util.HashMap;
 
+
+/**
+ * Converts various keyboard inputs into usable information for easy coding
+ * E.g Ypressed = "Y"
+ */
+
 public class UserKeyboardInputService {
     HashMap<String, Boolean> keysPressed;
 

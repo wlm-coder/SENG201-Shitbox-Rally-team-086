@@ -5,6 +5,11 @@ import java.util.HashMap;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 
+/**
+ * used for holding all the vaarious FXML labels in the race scene
+ * Basically a very fancy dictionary
+ */
+
 public class LabelService {
     private final HashMap<String, Label> labelKey;
 

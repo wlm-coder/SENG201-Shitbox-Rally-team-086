@@ -6,6 +6,12 @@ import seng201.team86.Enums.Route;
 
 import java.util.List;
 
+/**
+ * The MRDS controlls all of the map and route data flow so it is help in between scenes.
+ * uses mainly the map and route Enums, but also makes use of the DataParser Service
+ *
+ */
+
 public class MapRouteDataService {
     private static Map currentlySelectedMap;
     private static int currentStageID;
