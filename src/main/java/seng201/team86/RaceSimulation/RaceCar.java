@@ -107,6 +107,8 @@ public class RaceCar {
         this.velocityXDebugLine.setStroke(Color.RED);
         this.velocityYDebugLine.setStroke(Color.RED);
         this.LookDirectionDebugLine.setStroke(Color.BLUE);
+        this.velocityXDebugLine.setOpacity(0);// Turn them off (transparent) for final release.
+        this.velocityYDebugLine.setOpacity(0);// Turn them off (transparent) for final release.
         plane.getChildren().addAll(this.sprite, velocityXDebugLine, velocityYDebugLine, LookDirectionDebugLine);
 
         this.fuelEffeciency = 1/currentCarData.getFuelEfficiency(); // Get the fuel efficiency (0.7-4) Higher is better economy
