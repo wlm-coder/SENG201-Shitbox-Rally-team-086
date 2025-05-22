@@ -11,6 +11,12 @@ import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.Random;
 
+
+/**
+ * Controls all of the backend for the raceCar  Controller.
+ * so it will change the car image, set up the points correctly and check for random events.
+ */
+
 public class RaceService {
     // References to other services
     private final LabelService labelService;
