@@ -1,5 +1,8 @@
 package seng201.team86.RaceSimulation;
 
+/**
+ * Vector2 is a 2-dimensional vector implementation with many helper methods for algebra.
+ */
 public class Vector2 {
     private double x;
     private double y;
@@ -152,7 +155,7 @@ public class Vector2 {
      * @param v2 The second vector2
      * @param bias1 How much weight/precedence the first vector2 has/holds.
      * @param bias2 How much weight/precedence the second vector2 has/holds.
-     * @return The biased average/middle point of the two vector2s. As a new Vector2 object.
+     * @return The biased average/middle point of the two vectors. As a new Vector2 object.
      */
     public static Vector2 biassedAverage(Vector2 v1, Vector2 v2, double bias1, double bias2) {
         return new Vector2(
@@ -218,16 +221,36 @@ public class Vector2 {
         return equals(round(v1), round(v2));
     }
 
+    /**
+     * Create a copy object of the original vector but rotated theta radians.
+     * @param v The original vector to copy
+     * @param theta How much the vector should be rotated in radians.
+     * @return
+     */
     public static Vector2 rotated(Vector2 v, double theta){
         double angle = Vector2.angle(v);
         double magnitude = v.magnitude();
         return Vector2.fromAngle(angle+theta, magnitude);
     }
 
+    /**
+     * Get a bearing (in radians) from one location to another.
+     * @param position The origin to take the bearing form.
+     * @param lookingAt The location to take the bearing towards.
+     * @return The bearing (in radians)
+     */
     public static Double lookAngle(Vector2 position, Vector2 lookingAt){
         return Vector2.angle(Vector2.sub(lookingAt,position));
     }
 
+    /**
+     * Find the middle point between two vectors. With a parameter t
+     * NOTE - This is different to a weighted average as it only has one parameter for finding a middle point.
+     * @param v1 The origin/location to start from.
+     * @param v2 The end/location to move toward as t goes to 1
+     * @param t Value  (0-1) that influences the location of the middle point. t=0 => v1, t=1 => v2 t=.5 => Center
+     * @return The location in between v1 and v2 as a factor of t.
+     */
     public static Vector2 interpolate(Vector2 v1, Vector2 v2, double t) {
         return new Vector2(
                 v1.getX() + t * (v2.getX() - v1.getX()),
@@ -235,6 +258,12 @@ public class Vector2 {
         );
     }
 
+    /**
+     * Get a unit vector version of the vector.
+     * Get a copy of the vector, but length = 1.
+     * @param v The vector to base the direction from
+     * @return The unit vector.
+     */
     public static Vector2 unitVector(Vector2 v){
         return new Vector2(v.getX()/v.magnitude(),v.getY()/v.magnitude());
     }

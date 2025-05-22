@@ -9,6 +9,10 @@ import seng201.team86.Enums.Material;
 
 import java.util.ArrayList;
 
+/**
+ * RoadSegment is an individual stretch of Road from one Corner to another.
+ * You are able to check if a location is on the segment using is isPointOnRoad(Vector2 location).
+ */
 public class RoadSegment extends Line2{
     final double radius;
     final double nodeLength;

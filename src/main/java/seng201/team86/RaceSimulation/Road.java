@@ -7,6 +7,10 @@ import seng201.team86.Enums.Material;
 
 import java.util.ArrayList;
 
+/**
+ * Road manages a list of the RoadSegments and a list of the GasStations for RaceServices.
+ * Also has helper methods for getting specific road segments for the RaceCar traction.
+ */
 public class Road {
     protected final double roadRadius;
     private final AnchorPane plane;

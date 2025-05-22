@@ -9,6 +9,10 @@ import seng201.team86.Enums.Material;
 import seng201.team86.services.DataServiceController;
 import seng201.team86.CarParts.Car;
 
+/**
+ * RaceCar is the game object that represents the car in game.
+ * This class stores and physically simulated the position, velocity, acceleration and many of the forces appled to the car.
+ */
 public class RaceCar {
     // Other stuff references (reduce arguements in methods)
     private final Road road;

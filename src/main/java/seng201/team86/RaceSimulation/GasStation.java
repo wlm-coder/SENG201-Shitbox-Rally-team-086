@@ -4,6 +4,10 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
+/**
+ * Gas station class. Stores the position, and sprite for gas stations.
+ * Also had a helper method for checking if a Vector2 location (such as the RaceCar) is on top of the GasStation.
+ */
 public class GasStation {
 
     private Vector2 position;

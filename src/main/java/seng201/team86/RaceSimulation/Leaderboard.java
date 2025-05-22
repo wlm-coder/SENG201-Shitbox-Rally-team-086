@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Leaderboard is a fancy sorted listed for storing a list of usernames, times, and reason for finish.
+ */
 public class Leaderboard {
     private final ArrayList<BoardPlacement> placements;
     private int listSize;

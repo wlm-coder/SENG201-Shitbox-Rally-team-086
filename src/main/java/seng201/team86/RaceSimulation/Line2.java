@@ -1,5 +1,8 @@
 package seng201.team86.RaceSimulation;
 
+/**
+ * An abstract class (for RoadSegment to extend) that helps with point-line-algebra.
+ */
 public abstract class Line2 {
     protected Vector2 pt1;
     protected Vector2 pt2;
