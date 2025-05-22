@@ -15,7 +15,7 @@
                   <Image url="@../ImageIcons/Maps/006400.png" />
                </image>
             </ImageView>
-            <Label fx:id="raceNameLabel" alignment="CENTER" layoutX="809.0" layoutY="25.0" prefHeight="55.0" prefWidth="246.0" text="RaceName" textFill="#57575b">
+            <Label fx:id="raceNameLabel" alignment="CENTER" layoutX="654.0" layoutY="25.0" prefHeight="55.0" prefWidth="565.0" text="RaceName" textFill="#57575b">
                <font>
                   <Font size="38.0" />
                </font>
@@ -25,7 +25,7 @@
                   <Font size="38.0" />
                </font>
             </Label>
-            <Label layoutX="30.0" layoutY="250.0" prefHeight="17.0" prefWidth="112.0" text="XY: ## ##" textFill="#57575b" fx:id="xy_position">
+            <Label layoutX="30.0" layoutY="250.0" prefHeight="24.0" prefWidth="190.0" text="XY: ## ##" textFill="#57575b" fx:id="xy_position">
                <font>
                   <Font size="17.0" />
                </font></Label>

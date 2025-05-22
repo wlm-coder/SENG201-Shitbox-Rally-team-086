@@ -49,6 +49,7 @@ public class RaceService {
     private boolean finishedSceneChangeDebounce = false;
     private boolean hasFinishedGame = false;
     private boolean hasFinishedRace = false;
+    private boolean hasBrokenDown = false;
 
 
     /**
@@ -318,6 +319,7 @@ public class RaceService {
                                 .setOpacity("randomEventAcceptDecline", 0);
                         terminateRace("Car broken down. Did not finish.");
                         inMenu = false;
+                        hasBrokenDown = true;
                     }
                     break;
                 case 3: // Severe weather
@@ -341,11 +343,15 @@ public class RaceService {
      */
     private void handleSceneSwitching() throws IOException {
         MapRouteDataService.updateToNextStage();
-        // if it is the final race switch to the leaderboard
+
+        // For random events
+        boolean severeWeatherOccurred = (randomEventID == 3);
+        boolean brokenDownOccurred = ((randomEventID == 2) && hasBrokenDown);
+
         if (!raceCar.doesHaveFuel()) { // Player runs out of fuel
             DataServiceController.User.addTime(9999);
             SceneSwitcher.switchToPostRace();
-        } else if ((randomEventID == 2) || (randomEventID == 3)) { // Player finished due to severe weather
+        } else if (brokenDownOccurred || severeWeatherOccurred) { // Player finished due to random event
             DataServiceController.User.addTime(9999);
             SceneSwitcher.switchToPostRace();
         } else if (MapRouteDataService.isOnLastStage()) { // Player made at to the last race route/stage

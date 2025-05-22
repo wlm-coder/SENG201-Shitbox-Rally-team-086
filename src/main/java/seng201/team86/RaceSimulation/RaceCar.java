@@ -265,10 +265,6 @@ public class RaceCar {
         this.LookDirectionDebugLine.setEndY(centerY + doubleLineLength * Vector2.fromAngle(frontAngle, doubleLineLength).getY());
     }
 
-    public double getRadius() {
-        return radius;
-    }
-
     public double getX() {
         return position.getX();
     }
