@@ -115,6 +115,11 @@ public class RaceCar {
 
     }
 
+    /**
+     * Updates the physics for the car
+     * @author sam
+     * @param deltaTime
+     */
     public void update(double deltaTime) {
         updatePhysics(deltaTime); // Do the physics thing
 
@@ -215,7 +220,10 @@ public class RaceCar {
         acceleration.set(0.0, 0.0);
     }
 
-
+    /**
+     * calculates the maximum acceleration of the given road
+     *
+     */
     private double calculateEffectiveMaxAccel() {
         double maxAccel;
         if (atopGasStation) {
@@ -237,6 +245,9 @@ public class RaceCar {
         this.sprite.toFront();
     }
 
+    /**
+     * will updade the size of the debug vector lines in relation to the size of the vector in the XY directions
+     */
 
     private void updateDebugLines() {
         double doubleLineLength = 0.5;
@@ -288,7 +299,11 @@ public class RaceCar {
         this.velocity.scale(1 / (1 + decelMagnitude * brakingMultiplier * currentSurfaceTractionCoeffecient));
     }
 
-
+    /**
+     * returns the speed off the cars local axis for drifting
+     * @author sam
+     * @return double
+     */
     public double getDriftCoefficient() {
         // Calcualte the drifting coeffecient. (0,1)
         double speed = getSpeed();
@@ -305,17 +320,7 @@ public class RaceCar {
     public double getSpeed() {
         return velocity.magnitude();
     }
-    public Node getSprite() {
-        return sprite;
-    }
 
-    public void setFurthestTraveledRoad(RoadSegment furthestTraveledRoad) {
-        this.furthestTraveledRoad = furthestTraveledRoad;
-    }
-
-    public RoadSegment getFurthestTraveledRoad() {
-        return this.furthestTraveledRoad;
-    }
     public boolean doesHaveFuel() {
         return this.currentFuel > 0.1;
     }
@@ -335,6 +340,11 @@ public class RaceCar {
     public boolean isStationary() {
         return (this.velocity.magnitude() < 1);
     }
+
+    /**
+     * increases the fuel amount in the car
+     * @param fuelAmount
+     */
     public void pumpFuel(double fuelAmount) {
         this.currentFuel = Math.clamp(this.currentFuel + fuelAmount, 0, this.MAX_FUEL);
     }

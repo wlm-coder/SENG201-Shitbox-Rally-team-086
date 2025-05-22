@@ -39,6 +39,11 @@ public class RoadSegment extends Line2{
         this.circle2Sprite.setStroke(clr);
     }
 
+    /**
+     * checks to see if the given point is on a road or not. used for calculating the cars acceleration and road properties
+     * @param location
+     * @return
+     */
     public boolean isPointOnRoad(Vector2 location){
         double d1 = Vector2.distance(super.pt1, location);
         double d2 = Vector2.distance(super.pt2, location);
@@ -57,6 +62,10 @@ public class RoadSegment extends Line2{
         return Vector2.distance(location,super.center);
     }
 
+    /**
+     * updates all of the vector points relative to the camera
+     * @param cameraLocation
+     */
     public void updateSpriteScreenLocation(Vector2 cameraLocation) {
         double midX = (super.pt1.getX() + super.pt2.getX()) / 2 - cameraLocation.getX();
         double midY = (super.pt1.getY() + super.pt2.getY()) / 2 - cameraLocation.getY();

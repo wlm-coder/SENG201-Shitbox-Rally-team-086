@@ -15,6 +15,12 @@ public class GameOverService {
     public GameOverService() {
         averagePlacing = new ArrayList<Double>();
     }
+
+    /**
+     * updates the information for the game over screen. it takes  in the placing and the money from the place and adds it to two lists
+     * @param placing
+     * @param money
+     */
     public void updateGamerOver(double placing, int money){
         averagePlacing.add(placing);
         totalMoney+=money;

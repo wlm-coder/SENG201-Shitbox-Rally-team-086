@@ -23,7 +23,7 @@ public class Leaderboard {
      */
     public Leaderboard(ArrayList<String> names, ArrayList<Double> times, ArrayList<String> reasons) throws RuntimeException {
         this.placements = new ArrayList<BoardPlacement>();
-        if (names.size() != times.size()) {
+        if ((names.size() != times.size())&&(names.size() != reasons.size())) {
             throw new RuntimeException("There should be as many names as there are times!");
         }
         for (int i = 0; i < names.size(); i++) {
@@ -32,9 +32,9 @@ public class Leaderboard {
         this.listSize = names.size();
     }
 
-    public Leaderboard(ArrayList<String> names, ArrayList<Double> times) throws RuntimeException {
-        this(names, times, new ArrayList<String>());
-    }
+//    public Leaderboard(ArrayList<String> names, ArrayList<Double> times) throws RuntimeException {
+//        this(names, times, new ArrayList<String>());
+//    }
 
 
 

@@ -6,7 +6,9 @@ import seng201.team86.services.SceneSwitcher;
 
 import java.io.IOException;
 
-
+/**
+ * the tutorial Screen. it just has a button to go to the garage.
+ */
 public class TutorialController {
 
     @FXML

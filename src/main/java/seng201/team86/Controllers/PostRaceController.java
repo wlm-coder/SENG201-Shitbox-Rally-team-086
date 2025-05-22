@@ -14,6 +14,10 @@ import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
+/**
+ * the leaderboard where it shows you place, money won and your reason for finishing
+ */
+
 public class PostRaceController implements Initializable {
 
     @FXML

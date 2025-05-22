@@ -423,7 +423,7 @@ public class RaceService {
             }
 
             int difficulty = DataServiceController.User.getDifficulty(); // 1-3
-            if (randomizer.nextInt(1000 / difficulty) < 10 * MapRouteDataService.getCurrentlyPlayingRoute().getWeather().getWeatherDouble()) {
+            if (randomizer.nextInt(100000 / difficulty) < 10 * MapRouteDataService.getCurrentlyPlayingRoute().getWeather().getWeatherDouble()) {
                 randomEventID = 3;
 
                 System.out.println("SEVER WEATHER!!!");

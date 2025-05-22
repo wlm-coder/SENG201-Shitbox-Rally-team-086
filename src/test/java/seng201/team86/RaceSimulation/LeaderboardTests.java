@@ -62,17 +62,22 @@ public class LeaderboardTests {
         finishReasons.add("Yap Yap");
         finishReasons.add("Yap Yap");
         finishReasons.add("Yap Yap");
+        ArrayList<String> epsilonFinishReasons = new ArrayList<>();
+        epsilonFinishReasons.add("Yap Yap");
+        epsilonFinishReasons.add("Yap Yap");
+        epsilonFinishReasons.add("Yap Yap");
+        epsilonFinishReasons.add("Yap Yap");
         ArrayList<String> finishReasons2 = new ArrayList<>();
-        finishReasons.add("Brrr");
-        finishReasons.add("Brrr");
-        finishReasons.add("Brrr");
+        finishReasons2.add("Brrr");
+        finishReasons2.add("Brrr");
+        finishReasons2.add("Brrr");
 
         Leaderboard alpha = new Leaderboard(alphaNames, alphaTimes, finishReasons);
         Leaderboard beta = new Leaderboard(betaNames, betaTimes, finishReasons);
         Leaderboard gamma = new Leaderboard(gammaNames, gammaTimes, finishReasons);
         Leaderboard delta = new Leaderboard(deltaNames, deltaTimes, finishReasons);
-        Leaderboard epsilon = new Leaderboard(epsilonNames, epsilonTimes, finishReasons);
-        Leaderboard zeta = new Leaderboard(epsilonNames, epsilonTimes, finishReasons2);
+        Leaderboard epsilon = new Leaderboard(epsilonNames, epsilonTimes, epsilonFinishReasons);
+        Leaderboard zeta = new Leaderboard(alphaNames, alphaTimes, finishReasons2);
 
         assertTrue(alpha.equals(alpha)); // Check against the exact same object
         assertTrue(alpha.equals(beta)); // Different object, same data

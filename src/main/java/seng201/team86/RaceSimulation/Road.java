@@ -45,6 +45,11 @@ public class Road {
         this.startPosition = nodes.getFirst();
     }
 
+    /**
+     * updates the vector locations of all the nodes relative to the car
+     * @param cameraLocation
+     * @return Road
+     */
     public Road updateRoadSegements(Vector2 cameraLocation){
         // Update the sprite location on screen of every road segment (The segment manages the moving of JavaFX shapes)
         for (RoadSegment segment: roads){
@@ -54,6 +59,11 @@ public class Road {
         return this;
     }
 
+    /**
+     * Finds the nearest road node relative to the car
+     * @param position
+     * @return
+     */
     public RoadSegment getClosestRoadToPosition(Vector2 position) {
         // Get the closest road to a location by checking the distance to all roads.
         RoadSegment closestSegment = roads.getFirst();
