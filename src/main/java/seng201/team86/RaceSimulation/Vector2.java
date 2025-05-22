@@ -44,16 +44,6 @@ public class Vector2 {
     public double getX() {return this.x;}
     public double getY() {return this.y;}
 
-    /**
-     * Add the x and y component of another vector to this vector.
-     * @param offset The other vector to add to this vector.
-     * @return The same vector just moved.
-     */
-    public Vector2 move(Vector2 offset){
-        this.x = this.x + offset.getX();
-        this.y = this.y + offset.getY();
-        return this;
-    }
 
     /**
      * Change the x and y component of this vector to another location determined by Vector2 v.
@@ -66,24 +56,6 @@ public class Vector2 {
         return this;
     }
 
-    /**
-     * Set the x component of a v vector.
-     * @param x The new x component as a double.
-     * @return The original vector but now with a new x position.
-     */
-    public Vector2 setX(double x){
-        this.x = x;
-        return this;
-    }
-    /**
-     * Set the y component of a v vector.
-     * @param y The new y component as a double.
-     * @return The original vector but now with a new y position.
-     */
-    public Vector2 setY(double y){
-        this.y = y;
-        return this;
-    }
 
     /**
      * Get the magnitude of the vector (or it's distance from the origin) through pythagoras's theorem.
@@ -103,18 +75,7 @@ public class Vector2 {
         this.y -= otherV.getY();
         return this;
     }
-    /**
-     * Subtract the x and y components of another vector to this vector.
-     * This is non-commutative.
-     * @param x The x component to subtract
-     * @param y The y component to subtract
-     * @return The original vector object. But now with subtracted components.
-     */
-    public Vector2 sub(double x, double y) {
-        this.x -= x;
-        this.y -= y;
-        return this;
-    }
+
 
     /**
      * Scale the x,y components of the vector by a scale. I.E (1,2).scale(2) = (2,4)
@@ -267,10 +228,4 @@ public class Vector2 {
         return Vector2.angle(Vector2.sub(lookingAt,position));
     }
 
-    public Vector2 rotate(double theta){
-        Vector2 newVec = Vector2.rotated(this, theta);
-        this.x = newVec.getX();
-        this.y = newVec.getY();
-        return this;
-    }
 }

@@ -19,9 +19,6 @@ public class MapRouteDataService {
         List<Route> theListOfRoutes = currentlySelectedMap.getRoutes().get(currentStageID);
         return theListOfRoutes;
     }
-    public static int getCurrentStageID(){
-        return currentStageID;
-    }
     public static void setCurrentMap(Map mapChoice){
         DataServiceController.User.resetTime();
         currentlySelectedMap = mapChoice;

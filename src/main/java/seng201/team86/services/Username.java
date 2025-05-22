@@ -17,8 +17,6 @@ public class Username {
     private int currentRaceNumber =1;
     public static Car currentCar = DataServiceController.Stock_Car;
     private int money;
-    private Route currentRoute;
-    private Map currentMap;
     private double currentTime;
     private String raceFinishReason; // The reason they finished the race I.E "Reached end", "Ran out of fuel", etc
 

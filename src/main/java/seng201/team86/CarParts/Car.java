@@ -84,7 +84,6 @@ public class Car {
 
     // basic returns
     public String getCarName() {try{return carName;}catch (NullPointerException e){return "No car";}}
-    public double getBaseSpeed() {return baseSpeed;}
     public double getBaseHandling() {return baseHandling;}
     public double getBaseOffRoad() {return baseOffRoad;}
     public double getBaseOnRoad() {return baseOnRoad;}

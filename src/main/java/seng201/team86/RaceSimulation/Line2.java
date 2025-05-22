@@ -5,18 +5,6 @@ public abstract class Line2 {
     protected Vector2 pt2;
     protected final Vector2 center;
 
-    /**
-     * Initiliase the Line2 class from a start and end point pair
-     * @param x1 X coordinate for the start coordinate
-     * @param y1 Y coordinate for the start coordinate
-     * @param x2 X coordinate for the end coordinate
-     * @param y2 Y coordinate for the end coordinate
-     */
-    public Line2(double x1, double y1, double x2, double y2){
-        this.pt1 = new Vector2(x1,y1);
-        this.pt2 = new Vector2(x2,y2);
-        this.center = Vector2.average(pt1,pt2);
-    }
 
     /**
      * Initilase the Line2 class from a start position and end position
@@ -42,8 +30,6 @@ public abstract class Line2 {
                 Math.pow(this.pt2.getX() - this.pt1.getX(), 2));
         return numerator / denominator;
     }
-
-    public Vector2 getCenter() {return center;}
 
 }
 
