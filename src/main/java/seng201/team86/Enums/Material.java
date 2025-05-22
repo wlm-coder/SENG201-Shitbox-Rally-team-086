@@ -38,7 +38,7 @@ public enum Material {
 
     /**
      * Get the traction coefficient of the material for physics simulations. (Friction coefficient)
-     * @return The coeffecient of traction (friction) of the material. Between 0-1.
+     * @return The coefficient of traction (friction) of the material. Between 0-1.
      */
     public double getTractionCoeffecient(){
         return switch (this) { // 0-1 scale
@@ -49,6 +49,10 @@ public enum Material {
         };
     }
 
+    /**
+     * Check if the Material is an on or off-road type material. (For car modifiers.)
+     * @return Boolean; True if the material is off-road, False if on a road (Like asphalt)
+     */
     public boolean isOffRoad(){
         return switch (this) {
             case DIRT,GRAVEL, OFF_TRACK -> true;
@@ -56,4 +60,16 @@ public enum Material {
         };
     }
 
+    /**
+     * Get the color for the center line of the road.
+     * @return The center line color.
+     */
+    public Color getCetnerLineColor() {
+        return switch (this){
+            case DIRT -> Color.SANDYBROWN;
+            case GRAVEL -> Color.WHITE;
+            case ASPHALT -> Color.YELLOW;
+            case OFF_TRACK -> Color.PURPLE;
+        };
+    }
 }

@@ -12,14 +12,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ *
+ */
 public class DataParserService {
+
+    private static final String LEADERBOARD_DELIMITER = ","; // ripoff csv
+
     /**
      * Reads all lines of a file on the classpath relative to /gameData.
      * @param resourcePath e.g. "/gameData/Roads/jpR1DR.txt"
      */
-
-    private static final String LEADERBOARD_DELIMITER = ","; // ripoff csv
-
     public static List<String> loadLinesFromFile(String resourcePath) {
         try (InputStream in = DataParserService.class.getResourceAsStream(resourcePath)) {
             if (in == null) {

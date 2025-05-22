@@ -39,7 +39,7 @@ public class Road {
             plane.getChildren().addAll(rect, circle1, circle2);
             rect.toBack(); circle1.toBack(); circle2.toBack();
             Material roadMaterial = materials.get(i);
-            this.roads.add(new RoadSegment(i,node1, node2, roadRadius, roadMaterial, rect, circle1, circle2));
+            this.roads.add(new RoadSegment(i,node1, node2, roadRadius, roadMaterial, rect, circle1, circle2, plane));
         }
         this.finishPosition = nodes.getLast();
         this.startPosition = nodes.getFirst();

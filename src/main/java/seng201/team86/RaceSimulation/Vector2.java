@@ -228,4 +228,15 @@ public class Vector2 {
         return Vector2.angle(Vector2.sub(lookingAt,position));
     }
 
+    public static Vector2 interpolate(Vector2 v1, Vector2 v2, double t) {
+        return new Vector2(
+                v1.getX() + t * (v2.getX() - v1.getX()),
+                v1.getY() + t * (v2.getY() - v1.getY())
+        );
+    }
+
+    public static Vector2 unitVector(Vector2 v){
+        return new Vector2(v.getX()/v.magnitude(),v.getY()/v.magnitude());
+    }
+
 }

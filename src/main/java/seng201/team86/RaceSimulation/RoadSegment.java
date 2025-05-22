@@ -1,9 +1,13 @@
 package seng201.team86.RaceSimulation;
 
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import seng201.team86.Enums.Material;
+
+import java.util.ArrayList;
 
 public class RoadSegment extends Line2{
     final double radius;
@@ -16,8 +20,11 @@ public class RoadSegment extends Line2{
     private final Circle circle1Sprite;
     private final Circle circle2Sprite;
 
+    // Road lines
+    ArrayList<RoadLine> RoadLines;
+
     public RoadSegment(int road_id, Vector2 pt1, Vector2 pt2, double radius, Material material,
-                       Rectangle rectangleSprite, Circle circle1Sprite, Circle circle2Sprite) {
+                       Rectangle rectangleSprite, Circle circle1Sprite, Circle circle2Sprite, AnchorPane plane) {
         super(pt1, pt2);
         this.road_id = road_id;
         this.radius = radius;
@@ -27,6 +34,15 @@ public class RoadSegment extends Line2{
         this.circle1Sprite = circle1Sprite;
         this.circle2Sprite = circle2Sprite;
         this.updateMaterial(material);
+
+        this.RoadLines = new ArrayList<RoadLine>();
+        ArrayList<Vector2> roadLinePoints = getRoadLinePoints();
+
+        if (roadLinePoints.size()-1 > 4) {
+            for (int i = 0; i < roadLinePoints.size() - 3; i += 3) {
+                this.RoadLines.add(new RoadLine(roadLinePoints.get(i), roadLinePoints.get(i + 1), plane, material.getCetnerLineColor()));
+            }
+        }
     }
 
     private void updateMaterial(Material material) {
@@ -80,6 +96,11 @@ public class RoadSegment extends Line2{
         circle1Sprite.setCenterY(super.pt1.getY() - cameraLocation.getY());
         circle2Sprite.setCenterX(super.pt2.getX() - cameraLocation.getX());
         circle2Sprite.setCenterY(super.pt2.getY() - cameraLocation.getY());
+
+
+        for (RoadLine roadLine : RoadLines) {
+            roadLine.updateSpriteScreenLocation(cameraLocation);
+        }
     }
 
     public int getRoad_id(){
@@ -88,5 +109,38 @@ public class RoadSegment extends Line2{
 
     public Material getMaterial(){
         return this.material;
+    }
+
+    public ArrayList<Vector2> getRoadLinePoints(){
+        Vector2 directionUnit = Vector2.unitVector(Vector2.sub(super.pt2, super.pt1)); // Pt1 toward pt2
+        ArrayList<Vector2> points = new ArrayList<>();
+        double markerLength = 128;
+        for (double i = 0; i<nodeLength; i+=markerLength){
+            points.add(Vector2.interpolate(super.pt1, super.pt2, i/nodeLength));
+        }
+        return points;
+    }
+
+
+    private class RoadLine{
+        Vector2 pt1;
+        Vector2 pt2;
+        Line line;
+
+        RoadLine(Vector2 pt1, Vector2 pt2, AnchorPane plane, Color color){
+            this.pt1 = pt1;
+            this.pt2 = pt2;
+            line = new Line(pt1.getX(), pt1.getY(), pt2.getX(), pt2.getY());
+            line.setStroke(color);
+            line.setStrokeWidth(5);
+            plane.getChildren().add(line);
+        }
+
+        public void updateSpriteScreenLocation(Vector2 cameraLocation){
+            line.setStartX(pt1.getX() - cameraLocation.getX());
+            line.setStartY(pt1.getY() - cameraLocation.getY());
+            line.setEndX(pt2.getX() - cameraLocation.getX());
+            line.setEndY(pt2.getY() - cameraLocation.getY());
+        }
     }
 }
